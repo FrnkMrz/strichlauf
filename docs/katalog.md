@@ -5,13 +5,13 @@
 
 | Kategorie | Anzahl |
 | --- | ---: |
-| Das Männchen | 133 |
+| Das Männchen | 150 |
 | Menschen | 92 |
 | Am Wegrand | 102 |
 | Landschaft | 69 |
 | Skylines und Heimat-Silhouetten | 112 |
 | Himmel und Raketen | 9 |
-| **Gesamt** | **517** |
+| **Gesamt** | **534** |
 
 ## Das Männchen
 
@@ -20,6 +20,7 @@
 - [Am Esstisch](../src/motive/held/eat.js): `eat`
 - [Am Schreibtisch planen](../src/motive/held/desk.js): `desk`
 - [Ampel](../src/motive/held/light.js): `light`
+- [Anfersen](../src/motive/held/buttKicks.js): `buttKicks`
 - [Armkreisen](../src/motive/held/arms.js): `arms`
 - [Auf dem Kilometerstein](../src/motive/held/statue.js): `statue`
 - [Auf der Bank](../src/motive/held/bench.js): `bench`
@@ -27,6 +28,7 @@
 - [Auf die Uhr schauen](../src/motive/held/watch.js): `watch`
 - [Aufs Handy schauen](../src/motive/held/phone.js): `phone`
 - [Ausfallschritt](../src/motive/held/lunge.js): `lunge`
+- [Ausfallschritt mit Drehung](../src/motive/held/lungeTwist.js): `lungeTwist`
 - [Ausrasten](../src/motive/held/freakOut.js): `freakOut`
 - [Außer Atem](../src/motive/held/spent.js): `spent`
 - [Bäckerei](../src/motive/held/bakery.js): `bakery`, `BAKERY`
@@ -37,6 +39,7 @@
 - [Beinschwingen](../src/motive/held/legSwing.js): `legSwing`
 - [Bergab](../src/motive/held/downhill.js): `downhill`
 - [Bergauf](../src/motive/held/uphill.js): `uphill`
+- [Bergsteiger](../src/motive/held/climbers.js): `climbers`
 - [Blase am Fuß](../src/motive/held/blister.js): `blister`
 - [Blick zurück](../src/motive/held/lookBack.js): `lookBack`
 - [Blumen](../src/motive/held/flowers.js): `flowers`, `FLOWERS`
@@ -63,11 +66,13 @@
 - [Hand an die Stirn](../src/motive/held/slapHead.js): `slapHead`
 - [Handstand](../src/motive/held/handstand.js): `handstand`
 - [Handyempfang suchen](../src/motive/held/phoneSearch.js): `phoneSearch`
+- [Herabschauender Hund](../src/motive/held/downDog.js): `downDog`
 - [Heuballen](../src/motive/held/bales.js): `bales`
 - [Hinter dem Baum](../src/motive/held/behindTree.js): `behindTree`
 - [Hinter dem Busch](../src/motive/held/behindBush.js): `behindBush`
 - [Hochsprung](../src/motive/held/highJump.js): `highJump`, `highbar`, `HIGHJUMP`
 - [Höhenprofil planen](../src/motive/held/heights.js): `heights`
+- [Hüftkreisen](../src/motive/held/hipCircle.js): `hipCircle`
 - [Humpeln](../src/motive/held/limp.js): `limp`
 - [Hund im Kinderwagen](../src/motive/held/pramDog.js): `pramDog`
 - [Hund läuft mit](../src/motive/held/withDog.js): `withDog`
@@ -77,6 +82,7 @@
 - [Jubeln](../src/motive/held/cheer.js): `cheer`
 - [Kaffeemaschine](../src/motive/held/coffee.js): `coffee`, `espresso`
 - [Karte lesen](../src/motive/held/map.js): `map`
+- [Katze-Kuh](../src/motive/held/catCow.js): `catCow`
 - [Kilometerstein](../src/motive/held/stone.js): `stone`
 - [Kinderwagen](../src/motive/held/pram.js): `pram`
 - [Kirche](../src/motive/held/church.js): `church`, `CHURCH`
@@ -94,6 +100,7 @@
 - [Limonade trinken](../src/motive/held/straw.js): `straw`
 - [Massage](../src/motive/held/massage.js): `massage`, `masseurWaits`, `masseur`, `tableSit`, `tableTurn`
 - [Nachdenken](../src/motive/held/think.js): `think`
+- [Nacken dehnen](../src/motive/held/neckStretch.js): `neckStretch`
 - [Oberschenkel dehnen](../src/motive/held/thigh.js): `thigh`
 - [Partydrohne](../src/motive/held/droneParty.js): `droneParty`
 - [Pfütze](../src/motive/held/puddle.js): `puddle`
@@ -105,16 +112,22 @@
 - [Rumpfbeuge](../src/motive/held/bend.js): `bend`
 - [Salto](../src/motive/held/salto.js): `salto`
 - [Satelliten suchen](../src/motive/held/satellite.js): `satellite`
+- [Schattenboxen](../src/motive/held/shadowBox.js): `shadowBox`
 - [Schnelles Laufen](../src/motive/held/run.js): `run`
 - [Schraube](../src/motive/held/twirl.js): `twirl`
 - [Schuh binden](../src/motive/held/lace.js): `lace`
 - [Schuhregal](../src/motive/held/shoes.js): `shoes`
+- [Schulterkreisen](../src/motive/held/shoulderRoll.js): `shoulderRoll`
+- [Seilspringen ohne Seil](../src/motive/held/airRope.js): `airRope`
 - [Seitenstechen](../src/motive/held/stitch.js): `stitch`
 - [Seitlicher Ausfallschritt](../src/motive/held/sideLunge.js): `sideLunge`
+- [Seitstütz](../src/motive/held/sidePlank.js): `sidePlank`
 - [Selfie](../src/motive/held/selfie.js): `selfie`
+- [Skater-Sprünge](../src/motive/held/skaterHops.js): `skaterHops`
 - [Skifahrer](../src/motive/held/skier.js): `ski`, `SKIER`
 - [Spagatsprung](../src/motive/held/splitLeap.js): `splitLeap`
 - [Sprint](../src/motive/held/sprint.js): `sprint`
+- [Sprunggelenk kreisen](../src/motive/held/ankleCircle.js): `ankleCircle`
 - [Stabhochsprung](../src/motive/held/poleVault.js): `poleVault`, `vaultbar`, `POLEVAULT`
 - [Start](../src/motive/held/start.js): `start`
 - [Start vergessen](../src/motive/held/forgotStart.js): `forgotStart`
@@ -122,6 +135,7 @@
 - [Stopp vergessen](../src/motive/held/forgotStop.js): `forgotStop`
 - [Strecke auf die Uhr laden](../src/motive/held/load.js): `load`
 - [Strecke zeichnen](../src/motive/held/draw.js): `draw`
+- [Strecksprung](../src/motive/held/tuckJump.js): `tuckJump`
 - [Tanzen](../src/motive/held/dance.js): `dance`
 - [Telefonieren](../src/motive/held/phoneCall.js): `phoneCall`
 - [Toilettenhäuschen](../src/motive/held/toilet.js): `toilet`, `TOILET`
@@ -131,14 +145,17 @@
 - [Uhr drücken](../src/motive/held/press.js): `press`
 - [Uhr im Laufen drücken](../src/motive/held/pressRunning.js): `pressRunning`
 - [Unter der Glasscheibe durch](../src/motive/held/paneroll.js): `glazierHigh`, `paneHigh`
+- [Unterarmstütz](../src/motive/held/plank.js): `plank`
 - [Vom Gespenst verfolgt](../src/motive/held/haunted.js): `haunted`
 - [Vom Hund verfolgt](../src/motive/held/chased.js): `chased`
+- [Waden dehnen](../src/motive/held/calfStretch.js): `calfStretch`
 - [Warnschild](../src/motive/held/warning.js): `warning`, `WARNING`
 - [Waschmaschine](../src/motive/held/laundry.js): `washer`, `basket`
 - [Wasserstelle](../src/motive/held/water.js): `water`, `WATER`
 - [Wegweiser](../src/motive/held/signpost.js): `signpost`, `SIGNPOST`
 - [Weitsprung](../src/motive/held/longJump.js): `longJump`, `sandpit`, `LONGJUMP`
 - [Werfen](../src/motive/held/toss.js): `toss`
+- [Windmühle (Dehnen)](../src/motive/held/windmillStretch.js): `windmillStretch`
 - [Winken](../src/motive/held/wave.js): `wave`
 - [Yoga](../src/motive/held/yoga.js): `yoga`
 - [Zebrastreifen](../src/motive/held/zebra.js): `zebra`

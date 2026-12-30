@@ -112,8 +112,10 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
       const all=story.round(),at=what=>all.indexOf(what),go=at('START'),stop=at('FINISH');
       const check=(ok,what)=>ok||wrong.push(seed+' '+what+': '+all.join(' '));
       for(const what of all)seen.add(what);
+      const beforeOnly=['think','desk','load','satellite','press',...REGIE.BEFORE.warm.filter(n=>!REGIE.AFTER.cool.includes(n)),...REGIE.BEFORE.strong.filter(n=>!REGIE.AFTER.cool.includes(n))];
+      const allWarm=[...REGIE.BEFORE.warm,...REGIE.BEFORE.strong];
       all.forEach((what,i)=>{
-        if(['think','draw','desk','load','lunge','toes','yoga','thigh','squat','pushup','burpee','jack','bend','arms','sideLunge','knees','legSwing','satellite','press'].includes(what))check(i<go||i>stop&&!['think','desk','load','jack','arms','knees','legSwing','satellite','press'].includes(what),what+' unterwegs');
+        if(['think','draw','desk','load','satellite','press',...allWarm].includes(what))check(i<go||i>stop&&!beforeOnly.includes(what),what+' unterwegs');
         if(['LIGHT','RED','GREEN','CROSSING','BARRIER','TRAIN','XMAS','BRIDGE','TUNNEL','SKIER','HILL','FAR','GROUP','puddle','log','barrier','bales','drone','cup','STONE','urgent','LEAP','VAULT','PANE','PANEROLL','UNDERPASS','twirl','LEMONADE','LONGJUMP','HIGHJUMP','POLEVAULT','HURDLES'].includes(what))check(i>go&&i<stop,what+' nicht beim Lauf');
         if(['selfie','won','dance','kiss','massage','shower','flat','house','bed','eat'].includes(what))check(i>stop,what+' vor dem Ziel');
         if(what==='cup')check(all[i-1]==='WATER','Becher ohne Wasser');
@@ -155,7 +157,7 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
       check(busy(second,go+(stop-go)/2)<busy(go+(stop-go)/2,stop),'es wird nicht mehr');
       // The way leads into the depth from the very beginning, and again later.
       check(all.indexOf('FAR')<at('STONE')&&all.filter(what=>what==='FAR').length>1,'zu wenig Tiefe');
-      const stretches=all.slice(0,go).filter(what=>['lunge','toes','yoga','thigh','squat','pushup','burpee','jack','bend','arms','sideLunge','knees','legSwing'].includes(what)),after=all.slice(stop).filter(what=>['lunge','toes','yoga','thigh','squat','pushup','bend','sideLunge'].includes(what));
+      const stretches=all.slice(0,go).filter(what=>allWarm.includes(what)),after=all.slice(stop).filter(what=>REGIE.AFTER.cool.includes(what));
       check([4,5].includes(stretches.length)&&new Set(stretches).size===stretches.length&&[0,2,3].includes(after.length)&&new Set(after).size===after.length,'Dehnen');
       check(!all.includes('GAP')||all.includes('draw')&&all.lastIndexOf('draw')>stop,'Lücke nicht repariert');
       const gaps=all.flatMap((what,i)=>what==='GAP'?[all[i-1]==='STOP'?all[i-2]:all[i-1]]:[]);
