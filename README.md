@@ -20,6 +20,8 @@ Dann <http://localhost:8010> öffnen. Jeder Lauf hat eine Startnummer. Dieselbe 
 `npm run build` legt `dist/strichlauf.js` und `dist/strichlauf.css` an, ohne weitere Abhängigkeiten.
 
 ```html
+<link rel="stylesheet" href="strichlauf.css">
+<link rel="stylesheet" href="seite.css">
 <div class="platz">
   <button type="button" class="strichlauf" id="lauf"></button>
 </div>
@@ -32,7 +34,12 @@ Dann <http://localhost:8010> öffnen. Jeder Lauf hat eine Startnummer. Dieselbe 
 const lauf = strichlauf({strip: document.getElementById('lauf')});
 ```
 
-Das Element um den Knopf braucht `display:flex` und `position:relative`. Mehr ist möglich:
+```css
+/* seite.css */
+.platz { display: flex; position: relative; }
+```
+
+Mehr ist möglich:
 
 | Angabe | Bedeutung |
 | --- | --- |

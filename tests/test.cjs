@@ -1,5 +1,5 @@
 // The rules of the story, in a real browser: ENGINE=chromium, firefox or webkit.
-const assert=require('node:assert/strict'),fs=require('node:fs'),server=require('../demo/server.cjs');
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),server=require('../demo/server.cjs');
 const engine=process.env.ENGINE||'chromium',{[engine]:launcher}=require('playwright');
 const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
 (async()=>{
@@ -52,6 +52,23 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
   for(const reducedMotion of ['no-preference','reduce']){
     const page=await open('tests/einbinden.html',{reducedMotion},()=>document.getElementById('lauf').title);
     assert.deepEqual(await page.evaluate(()=>{lauf.restart(7);const s=lauf.advance(60000);return [s.told.length>0,s.watch,document.getElementById('lauf').title]}),[true,'',reducedMotion==='reduce'?'Geschichte weitererzählen':'Geschichte anhalten']);
+    await page.close();
+  }
+  // The example in the README, taken from there word for word.
+  {
+    const readme=fs.readFileSync(path.join(__dirname,'../README.md'),'utf8'),block=kind=>readme.match(new RegExp('```'+kind+'\\n([^]*?)```'))[1];
+    const files={'index.html':['text/html','<!doctype html><html lang="de"><title>Beispiel</title><link rel="icon" href="data:,">'+block('html')],'seite.js':['text/javascript',block('js')],'seite.css':['text/css',block('css')]};
+    for(const [name,kind] of [['strichlauf.js','text/javascript'],['strichlauf.css','text/css']])files[name]=[kind,fs.readFileSync(path.join(__dirname,'../dist',name),'utf8')];
+    const page=await browser.newPage({viewport:{width:900,height:400}}),missing=[];
+    page.on('pageerror',e=>{if(!/^ResizeObserver loop completed/.test(e.message))errors.push(e.message)});
+    await page.route('**/*',route=>{
+      const name=new URL(route.request().url()).pathname.slice(1)||'index.html',file=files[name];
+      if(!file)missing.push(name);
+      return file?route.fulfill({contentType:file[0]+'; charset=utf-8',body:file[1]}):route.fulfill({status:404});
+    });
+    await page.goto(home);await page.waitForFunction(()=>document.querySelector('#lauf[title] svg[viewBox]'));
+    assert.deepEqual(await page.evaluate(()=>{const b=document.getElementById('lauf').getBoundingClientRect(),s=document.querySelector('#lauf svg').getBoundingClientRect();return [b.width>850,b.height,s.width===b.width,s.height]}),[true,71,true,71]);
+    assert.deepEqual(missing,[]);
     await page.close();
   }
   // A number given right at the beginning is kept, also when the strip becomes visible only later.
