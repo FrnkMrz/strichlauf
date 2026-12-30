@@ -1,231 +1,69 @@
-(() => {
-  const host = document.getElementById('engineHost');
-  const engine = strichlauf({ strip: host, calm: true });
-  const {
-    FIGS, poseAt, bodyPath, draw, animate, piece, line,
-    REGIONS, WARM, WINTER, STREETS, HALF
-  } = engine.inside;
-
-  const landscapeSet = new Set([
-    ...REGIONS.flat(), ...WARM.flat(), ...WINTER.flat(),
-    ...STREETS, ...Object.keys(HALF)
-  ]);
-  landscapeSet.delete('CITY');
-
-  const skySet = new Set([
-    'glider', 'jet', 'heli', 'aerobat', 'aerobatRoll',
-    'starship', 'falcon', 'catcher', 'capsule',
-    'hotAir', 'plane', 'rainbow', 'ufo', 'cloud'
-  ]);
-
-  const skylineSet = new Set([
-    'skyline', 'rothenberg', 'glatzenstein', 'schnaittach',
-    'hohenstein', 'moritzberg', 'lauf', 'nuernberg'
-  ]);
-  const isSkyline = name => skylineSet.has(name) || /^sky[A-Z]/.test(name);
-
-  const CATEGORIES = [
-    { id: 'all', label: 'Alle' },
-    { id: 'figure', label: 'Figuren' },
-    { id: 'skyline', label: 'Skylines' },
-    { id: 'landscape', label: 'Hintergründe' },
-    { id: 'sky', label: 'Himmel & Raketen' },
-    { id: 'thing', label: 'Orte & Dinge' }
-  ];
-
-  const items = [];
-  for (const name of Object.keys(STORY_FIGURES)) {
-    items.push({ name, kind: 'figure', category: 'figure', label: 'Figur' });
+// Every motif as a card with its drawings. A click plays it alone in the strip above. #wegrand/bank in the address chooses one.
+const $=id=>document.getElementById(id),KINDS={held:'Das Männchen',menschen:'Menschen',wegrand:'Am Wegrand',landschaft:'Landschaft',skylines:'Skylines',himmel:'Himmel'};
+const story=strichlauf({strip:$('story'),label:playing=>playing?'Vorschau anhalten':'Vorschau weiterspielen'}),{FIGS,poseAt,bodyPath,draw,animate,piece,line}=story.inside;
+const WEATHER={sun:'Sonne',mixed:'wechselhaftem Wetter',rain:'Regen',winter:'Schnee'},walk=poseAt(FIGS.walk,0);
+// Where there is no drawing of its own, the scene borrows some.
+const borrowed=motif=>[...new Set(motif.rules.flatMap(name=>[...String(STORY_RULES[name].scene||'').matchAll(/things\.(\w+)|'(\w+)'/g)].map(m=>m[1]||m[2])))].filter(name=>name in STORY_FIGURES||name in STORY_THINGS);
+const names=motif=>[...motif.rules,...motif.figures,...motif.things];
+const rules=motif=>{
+  const all=motif.rules.map(name=>STORY_RULES[name]),has=key=>all.some(rule=>rule[key]),weather=all.find(rule=>rule.weather)?.weather;
+  return [weather&&'nur bei '+weather.map(kind=>WEATHER[kind]).join(' oder '),has('dark')&&!has('sights')&&!has('people')&&'nur nachts',has('day')&&'nicht im Dunkeln',has('once')&&'höchstens einmal je Lauf'].filter(Boolean).join(', ');
+};
+const cards=STORY_MOTIFS.map(motif=>{
+  const button=document.createElement('button'),canvas=document.createElement('span'),svg=piece('svg',{'aria-hidden':'true'}),meta=document.createElement('span'),title=document.createElement('b'),badge=document.createElement('span'),kind=motif.file.split('/')[0];
+  button.type='button';button.className='card';button.setAttribute('aria-pressed','false');canvas.className='canvas';meta.className='meta';badge.className='badge';title.textContent=motif.title;badge.textContent=KINDS[kind]||kind;
+  canvas.append(svg);meta.append(title,badge);button.append(canvas,meta);$('grid').append(button);
+  const card={motif,button,svg,kind,text:[motif.title,motif.file,...names(motif)].join(' ').toLowerCase(),parts:null,visible:false};
+  button.onclick=()=>{history.replaceState(null,'','#'+motif.file);choose(card)};
+  return card;
+});
+// The drawings side by side, made only when the card comes into view.
+function fillIn(card){
+  let all=[...card.motif.figures,...card.motif.things];if(!all.length)all=borrowed(card.motif);
+  card.parts=[];let at=0,top=-46;
+  for(const name of all.slice(0,4)){
+    const g=piece('g',{}),inner=piece('g',{}),f=FIGS[name];let part;
+    if(f){
+      const body=line('#20242f',3.6),head=piece('circle',{r:5,fill:'#d6006e'}),extra=draw(f.floor+f.air,piece('g',{}));
+      inner.append(body,head,extra);part=t=>{const joints=poseAt(f,t);body.setAttribute('d',bodyPath(joints));head.setAttribute('cx',joints[0][0]);head.setAttribute('cy',joints[0][1]);animate(extra,joints,t)};
+    }else{draw(STORY_THINGS[name],inner);part=t=>animate(inner,walk,t%12000)}
+    g.append(inner);card.svg.append(g);part(1200);card.parts.push(part);
+    const box=inner.getBBox();g.setAttribute('transform',`translate(${(at-box.x).toFixed(1)} 0)`);at+=box.width+8;top=Math.min(top,box.y);
   }
-  for (const name of Object.keys(STORY_THINGS)) {
-    let category = 'thing';
-    let label = 'Ding';
-    if (skySet.has(name)) {
-      category = 'sky';
-      label = 'Himmel';
-    } else if (isSkyline(name)) {
-      category = 'skyline';
-      label = 'Skyline';
-    } else if (landscapeSet.has(name)) {
-      category = 'landscape';
-      label = 'Hintergrund';
-    }
-    items.push({ name, kind: 'thing', category, label });
-  }
+  card.svg.prepend(piece('path',{d:`M-4 1.5H${Math.max(66,at).toFixed(1)}`,stroke:'var(--ground,#c3c7d0)','stroke-width':1.6}));
+  card.svg.setAttribute('viewBox',`-4 ${(top-3).toFixed(1)} ${Math.max(70,at).toFixed(1)} ${(8-top).toFixed(1)}`);
+}
+const watcher=new IntersectionObserver(all=>{for(const {target,isIntersecting} of all){const card=cards.find(card=>card.button===target);card.visible=isIntersecting;if(isIntersecting&&!card.parts)fillIn(card)}},{rootMargin:'200px'});
+for(const card of cards)watcher.observe(card.button);
 
-  const grid = document.getElementById('grid');
-  const filtersEl = document.getElementById('filters');
-  const searchEl = document.getElementById('search');
-  const summaryEl = document.getElementById('summary');
-  const toggleMotion = document.getElementById('toggleMotion');
-  const toggleNight = document.getElementById('toggleNight');
+let paused=matchMedia('(prefers-reduced-motion: reduce)').matches,elapsed=1200,last=performance.now();
+const motion=()=>{$('toggleMotion').setAttribute('aria-pressed',paused);$('toggleMotion').textContent=paused?'Abspielen':'Anhalten'};motion();
+$('toggleMotion').onclick=()=>{paused=!paused;motion();if(story.playing===paused)$('story').click()};
+$('toggleNight').onclick=()=>{const night=document.body.classList.toggle('night');$('toggleNight').setAttribute('aria-pressed',night);$('toggleNight').textContent=night?'Tagansicht':'Nachtansicht'};
+requestAnimationFrame(function tick(now){
+  if(!paused){elapsed+=Math.min(50,now-last);for(const card of cards)if(card.visible&&!card.button.hidden)for(const part of card.parts||[])part(elapsed)}
+  last=now;requestAnimationFrame(tick);
+});
 
-  const visibleCards = new Set();
-  const cards = [];
+function choose(card){
+  for(const other of cards)other.button.setAttribute('aria-pressed',other===card);
+  const {motif}=card,shown=names(motif).some(name=>story.show(name)),more=rules(motif);
+  // Without motion there is a picture of the right moment instead.
+  if(shown&&!story.playing)for(let i=0;i<80;i++)if(story.advance(400).near.some(name=>motif.figures.includes(name)||motif.things.includes(name))){story.advance(2400);break}
+  $('about').textContent=`${motif.title}${more?' – '+more:''} – src/motive/${motif.file}.js${shown?'':' – kommt nicht einzeln vor'}`;
+}
 
-  const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      const rec = entry.target._rec;
-      if (!rec) continue;
-      if (entry.isIntersecting) visibleCards.add(rec);
-      else visibleCards.delete(rec);
-    }
-  }, { rootMargin: '200px' });
-
-  const walkPose = poseAt(FIGS.walk, 0);
-
-  function buildCard(item, index) {
-    const card = document.createElement('article');
-    card.className = index >= 24 ? 'card deferred' : 'card';
-    card.dataset.category = item.category;
-    card.dataset.name = item.name.toLowerCase();
-
-    const canvas = document.createElement('div');
-    canvas.className = 'canvas';
-
-    const svg = piece('svg', { 'aria-hidden': 'true' });
-    const g = piece('g', {});
-    const extra = piece('g', {});
-    let body = null;
-    let head = null;
-    let fig = null;
-
-    if (item.kind === 'figure') {
-      fig = FIGS[item.name];
-      const joints = poseAt(fig, 0);
-      body = line('#20242f', 3.6);
-      body.setAttribute('d', bodyPath(joints));
-      head = piece('circle', { r: 5, fill: '#d6006e', cx: joints[0][0], cy: joints[0][1] });
-      draw(fig.floor + fig.air, extra);
-      g.append(body, head, extra);
-      animate(extra, joints, 0);
-    } else {
-      draw(STORY_THINGS[item.name], extra);
-      g.append(extra);
-      animate(extra, walkPose, 1200);
-    }
-
-    svg.append(g);
-    canvas.append(svg);
-
-    const meta = document.createElement('div');
-    meta.className = 'meta';
-    const code = document.createElement('code');
-    code.textContent = item.name;
-    const badge = document.createElement('span');
-    badge.className = 'badge';
-    badge.textContent = item.label;
-    meta.append(code, badge);
-
-    card.append(canvas, meta);
-    grid.append(card);
-
-    let box = { x: -30, y: -50, width: 60, height: 55 };
-    try {
-      const measured = g.getBBox();
-      if (measured.width > 0 || measured.height > 0) box = measured;
-    } catch (_) {
-      // Fallback box if hidden
-    }
-    const padX = Math.max(8, Math.min(20, box.width * 0.12));
-    const minX = Math.min(-32, box.x - padX);
-    const maxX = Math.max(32, box.x + box.width + padX);
-    const minY = Math.min(-62, box.y - 6);
-    const maxY = Math.max(10, box.y + box.height + 6);
-    svg.prepend(piece('path', {
-      d: `M${minX.toFixed(1)} 1.5H${maxX.toFixed(1)}`,
-      stroke: 'var(--ground,#c3c7d0)',
-      'stroke-width': '1.6',
-      'stroke-linecap': 'round'
-    }));
-    svg.setAttribute('viewBox', `${minX.toFixed(1)} ${minY.toFixed(1)} ${(maxX - minX).toFixed(1)} ${(maxY - minY).toFixed(1)}`);
-
-    const rec = { item, card, fig, body, head, extra, svg };
-    card._rec = rec;
-    cards.push(rec);
-    observer.observe(card);
-  }
-
-  items.forEach(buildCard);
-
-  let activeCategory = 'all';
-  const counts = Object.fromEntries(CATEGORIES.map(c => [c.id, 0]));
-  for (const it of items) {
-    counts.all++;
-    counts[it.category]++;
-  }
-
-  const filterButtons = [];
-  for (const cat of CATEGORIES) {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.textContent = `${cat.label} (${counts[cat.id]})`;
-    btn.setAttribute('aria-pressed', cat.id === activeCategory ? 'true' : 'false');
-    btn.addEventListener('click', () => {
-      activeCategory = cat.id;
-      for (const b of filterButtons) b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
-      applyFilter();
-    });
-    filterButtons.push(btn);
-    filtersEl.append(btn);
-  }
-
-  function applyFilter() {
-    const q = searchEl.value.trim().toLowerCase();
-    let shown = 0;
-    for (const rec of cards) {
-      const catOk = activeCategory === 'all' || rec.item.category === activeCategory;
-      const qOk = !q || rec.card.dataset.name.includes(q) || rec.item.label.toLowerCase().includes(q);
-      const match = catOk && qOk;
-      rec.card.hidden = !match;
-      if (match) shown++;
-    }
-    summaryEl.textContent = `${shown} von ${items.length} Motiven sichtbar`;
-  }
-
-  searchEl.addEventListener('input', applyFilter);
-  applyFilter();
-
-  let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function syncMotionButton() {
-    toggleMotion.setAttribute('aria-pressed', paused ? 'true' : 'false');
-    toggleMotion.textContent = paused ? 'Abspielen' : 'Anhalten';
-  }
-  syncMotionButton();
-  toggleMotion.addEventListener('click', () => {
-    paused = !paused;
-    syncMotionButton();
-  });
-
-  toggleNight.addEventListener('click', () => {
-    const night = !document.body.classList.contains('night');
-    document.body.classList.toggle('night', night);
-    toggleNight.setAttribute('aria-pressed', night ? 'true' : 'false');
-    toggleNight.textContent = night ? 'Tagansicht' : 'Nachtansicht';
-  });
-
-  let elapsed = 1200;
-  let last = performance.now();
-  function tick(now) {
-    const dt = Math.min(50, now - last);
-    last = now;
-    if (!paused) {
-      elapsed += dt;
-      for (const rec of visibleCards) {
-        if (rec.card.hidden) continue;
-        if (rec.fig) {
-          const t = elapsed % rec.fig.time;
-          const joints = poseAt(rec.fig, t);
-          rec.body.setAttribute('d', bodyPath(joints));
-          rec.head.setAttribute('cx', joints[0][0].toFixed(1));
-          rec.head.setAttribute('cy', joints[0][1].toFixed(1));
-          animate(rec.extra, joints, t);
-        } else if (rec.extra.moving?.length) {
-          animate(rec.extra, walkPose, elapsed % 12000);
-        }
-      }
-    }
-    requestAnimationFrame(tick);
-  }
-  requestAnimationFrame(tick);
-})();
+let kind='';
+const filter=()=>{
+  const words=$('search').value.toLowerCase().split(/\s+/).filter(Boolean);let shown=0;
+  for(const card of cards){card.button.hidden=!!kind&&card.kind!==kind||words.some(word=>!card.text.includes(word));if(!card.button.hidden)shown++}
+  $('summary').textContent=`${shown} von ${cards.length} Motiven sichtbar`;$('none').hidden=shown>0;
+};
+for(const [value,label] of [['','Alle'],...Object.entries(KINDS)]){
+  const button=document.createElement('button');button.type='button';button.textContent=`${label} (${value?cards.filter(card=>card.kind===value).length:cards.length})`;button.setAttribute('aria-pressed',value===kind);
+  button.onclick=()=>{kind=value;for(const other of $('filters').children)other.setAttribute('aria-pressed',other===button);filter()};
+  $('filters').append(button);
+}
+$('search').oninput=filter;filter();
+const hash=()=>{const card=cards.find(card=>card.motif.file===decodeURIComponent(location.hash.slice(1)));if(card){choose(card);card.button.scrollIntoView({block:'center'})}};
+onhashchange=hash;hash();

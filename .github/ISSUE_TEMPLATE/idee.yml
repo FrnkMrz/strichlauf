@@ -1,0 +1,49 @@
+name: Idee für eine Szene
+description: Eine neue Figur, Szene oder Landschaft vorschlagen. Zeichnen oder programmieren muss man dafür nicht.
+title: "Idee: "
+body:
+  - type: markdown
+    attributes:
+      value: Bitte vorher im Katalog (`npm start`, dann `demo/katalog.html`) oder in `docs/katalog.md` nachsehen, ob es das schon gibt.
+  - type: textarea
+    id: was
+    attributes:
+      label: Was ist zu sehen?
+      description: Ein oder zwei Sätze. Woran erkennt man es, und was ist daran lustig?
+    validations:
+      required: true
+  - type: dropdown
+    id: art
+    attributes:
+      label: Wo kommt es vor?
+      options:
+        - Das Männchen tut es selbst
+        - Menschen am Weg
+        - Dinge, Tiere oder Fahrzeuge am Weg
+        - Landschaft im Hintergrund
+        - Am Himmel
+        - Weiß ich nicht
+    validations:
+      required: true
+  - type: checkboxes
+    id: wann
+    attributes:
+      label: Wann passt es?
+      options:
+        - label: Sonne
+        - label: Regen
+        - label: Winter
+        - label: auch oder nur nachts
+        - label: nur vor dem Start oder nach dem Ziel
+  - type: textarea
+    id: skizze
+    attributes:
+      label: Skizze
+      description: Freiwillig. Bitte nur eigene Bilder, keine Marken und keine erkennbaren Personen.
+  - type: checkboxes
+    id: rechte
+    attributes:
+      label: Rechte
+      options:
+        - label: Idee und Skizze stammen von mir, und ich stimme der [Beitragsvereinbarung](https://github.com/FrnkMrz/strichlauf/blob/main/BEITRAGSVEREINBARUNG.md) zu.
+          required: true

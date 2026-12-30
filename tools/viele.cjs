@@ -30,7 +30,7 @@ require('./seite.cjs')(async({strip})=>{
     if(width<600&&r.bad.length>Math.max(1,r.runs/50))process.exitCode=1;
   }));
   if(process.exitCode)console.log('Zu viele auffällige Läufe.');
-  const never=[];await strip(503).then(async page=>{for(const n of await page.evaluate(()=>[...new Set([...story.inside.RUN.people,...story.inside.RUN.sights,...story.inside.RUN.dark])]))if(!seen[n])never.push(n)});
+  const never=[];await strip(503).then(async page=>{for(const n of await page.evaluate(()=>[...new Set([...story.inside.PEOPLE.run,...story.inside.SIGHTS,...story.inside.DARK])]))if(!seen[n])never.push(n)});
   console.log(`\nIn ${runs} Läufen getroffen, je hundert Läufe:\n`+Object.entries(seen).sort((a,b)=>a[1]-b[1]).map(([n,k])=>`${n} ${(k/runs*100).toFixed(1)}`).join(', '));
   if(never.length)console.log('\nNie getroffen: '+never.join(', '));
 }).catch(e=>{console.error(e);process.exit(1)});
