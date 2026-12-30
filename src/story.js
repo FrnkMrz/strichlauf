@@ -249,7 +249,8 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
   let width=600,heroX=250;
   const svg=piece('svg',{'aria-hidden':'true'}),clip=piece('clipPath',{id:'strichlaufFloor'}),world=piece('g',{'clip-path':'url(#strichlaufFloor)'}),ground=piece('path',{fill:'#c3c7d0'}),recorded=piece('g',{}),missing=piece('path',{class:'missed',fill:'#d6006e'}),tipDot=piece('circle',{r:4.2,fill:'#d6006e'});
   const stage=piece('g',{'clip-path':'url(#strichlaufFloor)'}),hero=piece('g',{}),effects=piece('g',{}),body=line('#20242f',3.6),head=piece('circle',{r:5,fill:'#d6006e'});
-  clip.append(piece('rect',{x:-50,y:-90,width:4000,height:92.6}));
+  const clipRect=piece('rect',{x:-50,y:-90,width:4000,height:92.6});
+  clip.append(clipRect);
   hero.append(body,head,effects);stage.append(hero);
   // In front of the hero: a bush to sit behind, a hill to run through.
   const land=piece('g',{});
@@ -416,9 +417,9 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
       if(d<=0||d>=h.length)continue;
       if(h.bridge)return [17*Math.sin(d/h.length*Math.PI),0,1];
       if(h.dip){
-        if(d<60)return [-d*.45,-1,1];
-        if(d<120)return [-27,0,1];
-        return [-(h.length-d)*.45,1,1];
+        if(d<60)return [-d*.3,-1,1];
+        if(d<120)return [-18,0,1];
+        return [-(h.length-d)*.3,1,1];
       }
       if(h.far){
         // From one depth to the next in waves, nowhere straight.
@@ -1059,6 +1060,9 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
     body.setAttribute('d',bodyPath(pose));
     head.setAttribute('cx',pose[0][0].toFixed(1));head.setAttribute('cy',pose[0][1].toFixed(1));
     hero.setAttribute('transform',`translate(${(heroX+aside()).toFixed(1)} ${(-lift+(1-up)**2*RISE).toFixed(1)}) scale(${heightAt(X)[2].toFixed(3)})`);
+    const dip=hills.some(h=>h.dip&&h.x<left+width+40&&h.x+h.length>left-40)?22:0,cam=Math.max(0,-lift);
+    clipRect.setAttribute('height',(92.6+dip).toFixed(1));
+    svg.setAttribute('viewBox',`0 ${(-60.5+cam).toFixed(1)} ${width} ${HEIGHT/SCALE}`);
     hero.style.opacity=visible&&(!logo||opening>=opened&&!closing)?1:0;
     effects.style.opacity=mix;
     animate(effects,pose,time);
