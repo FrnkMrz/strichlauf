@@ -101,6 +101,8 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
         if(a&&b){const q=(at-a[0])/(b[0]-a[0]),[x,y,turn]=[1,2,3].map(k=>(a[k]+(b[k]-a[k])*q).toFixed(1));e.setAttribute('transform',`translate(${x} ${y}) rotate(${turn})`)}
       }
       else if(what==='phase')e.style.opacity=t%d.t>=d.a&&t%d.t<d.b?1:0;
+      else if(what==='sink'){const at=t%d.t,q=at>=d.a?Math.min(1,(at-d.a)/650):0;e.setAttribute('transform',`translate(0 ${(q*13).toFixed(1)}) rotate(${(q*18).toFixed(1)})`)}
+      else if(what==='wobble'){const at=t%d.t,q=at>=d.a&&at<d.b?Math.sin((at-d.a)/45)*(1-(at-d.a)/(d.b-d.a)):0;e.setAttribute('transform',`rotate(${(q*9).toFixed(1)})`)}
       // The pole goes through both hands and down to the ground. It is let go as soon as they part.
       else if(what==='pole'){
         const [x,y]=joints[4],[u,v]=joints[6],far=Math.hypot(u-x,v-y)||1,long=v>y?Math.min(52,-y*far/(v-y)):48;
@@ -357,8 +359,16 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
   const BUILD=[1,.95,1.05,.92,1.02,.98];
   const overtaker=()=>behind(pick('runners',RUNNERS),88+random()*28,pick('build',BUILD)),oncoming=x=>person(x+90,pick('runners',RUNNERS),{v:-42-random()*26,left:true,size:pick('build',BUILD)});
   const mirrored=html=>'<g transform="scale(-1 1)">'+html+'</g>';
-  // Whoever throws and whoever judges behind the thrower, with the same clock.
-  const throwing=(x,name,far)=>{person(x+8,'judge',{shift:0});person(x+32,name,{shift:0});return far+68};
+  // Whoever throws and whoever judges behind the thrower, with the same clock. Reserve the full flight & landing zone, plus a synchronized slapstick target.
+  const throwing=(x,name,far)=>{
+    person(x+8,'judge',{shift:0});
+    person(x+32,name,{shift:0});
+    const hit=typeof COMBOS!=='undefined'?COMBOS.pick(name,weather,pick):null;
+    const span=Math.max(far,hit?hit.at+(hit.room||44)/2:far);
+    if(hit)put(x+32+hit.at,hit.svg,{back:true,shift:0,room:hit.room||44,name:'combo_'+hit.id});
+    put(x+32+span/2,'',{back:true,minor:true,room:span});
+    return span+68;
+  };
   // What a scene in a file of its own may use. `edge` is just out of the picture behind the hero, `close` a little nearer.
   const helpers={put,person,behind,throwing,overtaker,oncoming,mirrored,random,pick,some,BUILD,figs:FIGS,things:STORY_THINGS,get edge(){return X-heroX},get close(){return X-heroX*.8},get raining(){return raining}};
   const scene_=(name,x)=>STORY_RULES[name].scene(x,helpers);
