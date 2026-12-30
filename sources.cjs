@@ -9,5 +9,5 @@ const bundle=names=>motifs().map(name=>{
   return (names?`motif.file=${JSON.stringify(name.slice(0,-3))};\n`:'')+code;
 }).join('');
 const read=name=>fs.readFileSync(path.join(src,name),'utf8');
-const all=()=>['figures.js','stick.js','motif.js'].map(read).join('')+bundle()+['regie.js','story.js'].map(read).join('');
+const all=()=>['figures.js','stick.js','motif.js'].map(read).join('')+bundle()+['regie.js','combos.js','story.js'].map(read).join('');
 module.exports={motifs,bundle,all,read};
