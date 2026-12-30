@@ -359,7 +359,7 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
       let hit=false,ended=false;
       for(let i=0,s;i<130&&!(hit&&ended);i++){
         s=story.advance(500);
-        hit||=drawn.some(name=>s.near.includes(name))||!drawn.length&&s.met.length>0||m.rules.some(rule=>s.told.includes(rule))||s.rockets+s.landings>0;
+        hit||=drawn.some(name=>s.near.includes(name))||!drawn.length&&s.met.length>0||m.rules.some(rule=>s.told.includes(rule))||s.rockets>0&&drawn.includes(s.ship)||s.landings>0&&drawn.includes(s.ship==='falcon'?'capsule':'catcher');
         ended||=s.told.includes('END');
       }
       if(!hit)wrong.push(m.file+': nicht zu sehen');if(!ended)wrong.push(m.file+': hört nicht auf');

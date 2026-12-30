@@ -756,7 +756,7 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
     const run=(what,more)=>{const weather=more?.weather||(kind(what)==='mixed'?'sun':kind(what));return {name,weather:what.some(it=>UNFIT[weather].has(it))?kind(what):weather,plan:['START','RECORD',...({sun:['SUN'],rain:['WET'],winter:['SNOW']}[weather]||[]),...(more?.night?['NIGHT']:[]),...what,'RUN','END'],...more}};
     if(name==='RUN')return run(['RUN']);
     if(name==='eclipse')return run(['RUN','RUN'],{weather:'sun'});
-    if(['starship','falcon','catcher','capsule'].includes(name))return run(['RUN','RUN','RUN','RUN']);
+    if(['starship','falcon','catcher','capsule'].includes(name))return run(['RUN','RUN','RUN','RUN'],{bags:{rockets:name}});
     if(rules.sky)return run(['RUN'],{sky:true,bags:{sky:name}});
     if(LANDS.includes(name)||rules.half)return run(['RUN','RUN'],{land:name,weather:[...REGIONS,STREETS].flat().includes(name)?'sun':WINTER.flat().includes(name)&&!WARM.flat().includes(name)?'winter':'sun'});
     if(rules.leap&&!rules.sights)return run(['LEAP'],{bags:{leap:name}});
