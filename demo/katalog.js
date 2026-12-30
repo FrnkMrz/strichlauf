@@ -18,9 +18,16 @@
     'hotAir', 'plane', 'rainbow', 'ufo', 'cloud'
   ]);
 
+  const skylineSet = new Set([
+    'skyline', 'rothenberg', 'glatzenstein', 'schnaittach',
+    'hohenstein', 'moritzberg', 'lauf', 'nuernberg'
+  ]);
+  const isSkyline = name => skylineSet.has(name) || /^sky[A-Z]/.test(name);
+
   const CATEGORIES = [
     { id: 'all', label: 'Alle' },
     { id: 'figure', label: 'Figuren' },
+    { id: 'skyline', label: 'Skylines' },
     { id: 'landscape', label: 'Hintergründe' },
     { id: 'sky', label: 'Himmel & Raketen' },
     { id: 'thing', label: 'Orte & Dinge' }
@@ -36,6 +43,9 @@
     if (skySet.has(name)) {
       category = 'sky';
       label = 'Himmel';
+    } else if (isSkyline(name)) {
+      category = 'skyline';
+      label = 'Skyline';
     } else if (landscapeSet.has(name)) {
       category = 'landscape';
       label = 'Hintergrund';
