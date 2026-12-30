@@ -5,13 +5,13 @@
 
 | Kategorie | Anzahl |
 | --- | ---: |
-| Das Männchen | 163 |
+| Das Männchen | 174 |
 | Menschen | 188 |
 | Am Wegrand | 222 |
 | Landschaft | 201 |
 | Skylines und Heimat-Silhouetten | 113 |
 | Himmel und Raketen | 17 |
-| **Gesamt** | **904** |
+| **Gesamt** | **915** |
 
 ## Das Männchen
 
@@ -27,6 +27,7 @@
 - [Auf der Bank](../src/motive/held/bench.js): `bench`
 - [Auf die Uhr hämmern](../src/motive/held/hammerWatch.js): `hammerWatch`
 - [Auf die Uhr schauen](../src/motive/held/watch.js): `watch`
+- [Aufblasbarer Start- und Zielbogen](../src/motive/held/balloonArch.js): `startBalloon`, `finishBalloon`
 - [Aufs Handy schauen](../src/motive/held/phone.js): `phone`
 - [Ausfallschritt](../src/motive/held/lunge.js): `lunge`
 - [Ausfallschritt mit Drehung](../src/motive/held/lungeTwist.js): `lungeTwist`
@@ -136,6 +137,12 @@
 - [Sprunggelenk kreisen](../src/motive/held/ankleCircle.js): `ankleCircle`
 - [Stabhochsprung](../src/motive/held/poleVault.js): `poleVault`, `vaultbar`, `POLEVAULT`
 - [Start](../src/motive/held/start.js): `start`
+- [Start am Brandenburger Tor](../src/motive/held/brandenburg.js): `brandenburg`
+- [Start am Felsbogen](../src/motive/held/felsbogen.js): `felsbogen`
+- [Start am Holstentor](../src/motive/held/holstentor.js): `holstentor`
+- [Start am Yongdingmen in Peking](../src/motive/held/yongdingmen.js): `yongdingmen`
+- [Start und Ziel beim Dorflauf](../src/motive/held/bunting.js): `startBunting`, `finishBunting`
+- [Start und Ziel beim großen Marathon](../src/motive/held/gantry.js): `startGantry`, `finishGantry`
 - [Start vergessen](../src/motive/held/forgotStart.js): `forgotStart`
 - [Stolpern](../src/motive/held/trip.js): `trip`
 - [Stopp vergessen](../src/motive/held/forgotStop.js): `forgotStop`
@@ -174,6 +181,10 @@
 - [Zebrastreifen](../src/motive/held/zebra.js): `zebra`
 - [Zehen berühren](../src/motive/held/toes.js): `toes`
 - [Ziel](../src/motive/held/finish.js): `finish`, `finishBanner`
+- [Ziel am goldenen Rahmen in Dubai](../src/motive/held/goldrahmen.js): `goldrahmen`
+- [Ziel am Tempeltor auf Bali](../src/motive/held/baliTor.js): `baliTor`
+- [Ziel am Torii von Kyoto](../src/motive/held/torii.js): `torii`
+- [Ziel am Triumphbogen in Paris](../src/motive/held/triumphbogen.js): `triumphbogen`
 - [Zu Hause](../src/motive/held/house.js): `house`
 - [Zug](../src/motive/held/train.js): `train`
 - [Zugreifen](../src/motive/held/reach.js): `reach`

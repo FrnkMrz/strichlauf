@@ -1,0 +1,7 @@
+// Trusses with a wide banner, as at the big city marathons.
+motif('Start und Ziel beim großen Marathon',{
+  things:{
+    startGantry:'<path d="M-45 1V-44M-38 1V-44M38 1V-44M45 1V-44" fill="none" stroke="#20242f" stroke-width="1.6"/><path d="M-45 1l7-6-7-6M-45 -11l7-6-7-6M-45 -23l7-6-7-6M38 1l7-6-7-6M38 -11l7-6-7-6M38 -23l7-6-7-6" fill="none" stroke="#8b90a0" stroke-width="1.2"/><rect x="-49" y="-58" width="98" height="16" rx="1.5" fill="#3a45d6" stroke="#20242f" stroke-width="1.8"/><text x="0" y="-46.2" text-anchor="middle" font-size="11.5" font-weight="800" letter-spacing="3" fill="white">START</text>',
+    finishGantry:'<path d="M-45 1V-44M-38 1V-44M38 1V-44M45 1V-44" fill="none" stroke="#20242f" stroke-width="1.6"/><path d="M-45 1l7-6-7-6M-45 -11l7-6-7-6M-45 -23l7-6-7-6M38 1l7-6-7-6M38 -11l7-6-7-6M38 -23l7-6-7-6" fill="none" stroke="#8b90a0" stroke-width="1.2"/><rect x="-49" y="-58" width="98" height="16" rx="1.5" fill="#d6006e" stroke="#20242f" stroke-width="1.8"/><path d="M-44 -56h88v12h-88Z" fill="white"/><path d="M-44 -56h4v4h-4ZM-36 -56h4v4h-4ZM-28 -56h4v4h-4ZM-20 -56h4v4h-4ZM-12 -56h4v4h-4ZM-4 -56h4v4h-4ZM4 -56h4v4h-4ZM12 -56h4v4h-4ZM20 -56h4v4h-4ZM28 -56h4v4h-4ZM36 -56h4v4h-4ZM-40 -52h4v4h-4ZM-32 -52h4v4h-4ZM-24 -52h4v4h-4ZM-16 -52h4v4h-4ZM-8 -52h4v4h-4ZM0 -52h4v4h-4ZM8 -52h4v4h-4ZM16 -52h4v4h-4ZM24 -52h4v4h-4ZM32 -52h4v4h-4ZM40 -52h4v4h-4ZM-44 -48h4v4h-4ZM-36 -48h4v4h-4ZM-28 -48h4v4h-4ZM-20 -48h4v4h-4ZM-12 -48h4v4h-4ZM-4 -48h4v4h-4ZM4 -48h4v4h-4ZM12 -48h4v4h-4ZM20 -48h4v4h-4ZM28 -48h4v4h-4ZM36 -48h4v4h-4Z" fill="#20242f"/>'
+  }
+});
