@@ -61,10 +61,11 @@ Mehr ist möglich:
 | `src/stick.js` | Zeichnet einzelne Figuren |
 | `src/strichlauf.css` | Aussehen von Streifen und Uhr |
 | `tests/test.cjs` | Prüft die Regeln der Geschichte im Browser |
+| `tools/` | Bilder von Motiven und Szenen, Prüfung über viele Läufe |
 
 `npm test` prüft in Chromium, mit `ENGINE=firefox` oder `ENGINE=webkit` in den anderen Browsern. Die Browser holt einmalig `npx playwright install`.
 
-Als Nächstes bekommt jedes Motiv eine eigene Datei, dazu kommen eine Galerie und eine Vorschau für einzelne Szenen. Wer mitmachen will, liest [CONTRIBUTING.md](CONTRIBUTING.md).
+Als Nächstes bekommt jedes Motiv eine eigene Datei, dazu kommen eine Galerie und eine Vorschau für einzelne Szenen. Wer mitmachen will, liest [CONTRIBUTING.md](CONTRIBUTING.md) und für neue Szenen [docs/szenen-bauen.md](docs/szenen-bauen.md).
 
 ## Lizenz
 
