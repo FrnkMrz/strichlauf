@@ -15,6 +15,8 @@ npm start
 
 Dann <http://localhost:8010> öffnen. Jeder Lauf hat eine Startnummer. Dieselbe Nummer ergibt bei gleich breitem Bild immer denselben Lauf, `?lauf=7` in der Adresse zeigt ihn direkt. Mit `?ohne` läuft das Männchen von links herein, statt aus dem Zeichen aufzustehen.
 
+Alle Motive mit Suche und Vorschau stehen auf <http://localhost:8010/galerie.html>.
+
 ## Einbinden
 
 `npm run build` legt `dist/strichlauf.js` und `dist/strichlauf.css` an, ohne weitere Abhängigkeiten.
@@ -49,15 +51,17 @@ Mehr ist möglich:
 | `label` | Funktion für die Beschriftung des Knopfs, bekommt `true`, solange es läuft |
 | `calm` | `true` zeigt nur ein stehendes Bild, bis jemand klickt. Ohne Angabe entscheidet die Einstellung des Geräts |
 
-`lauf.restart(7)` beginnt einen bestimmten Lauf, `lauf.advance(1000)` rückt ihn um eine Sekunde weiter.
+`lauf.restart(7)` beginnt einen bestimmten Lauf, `lauf.advance(1000)` rückt ihn um eine Sekunde weiter, `lauf.show('BANK')` zeigt nur ein Motiv und wiederholt es bis zum nächsten `restart`.
 
 ## Aufbau
 
 | Datei | Inhalt |
 | --- | --- |
-| `src/story-figures.js` | Figuren und Dinge der Geschichte |
+| `src/motive/` | Alle Motive, jedes in einer eigenen Datei mit Zeichnung, Regeln und Szene |
+| `src/regie.js` | Was auf was folgt und welche Landschaften zusammengehören |
 | `src/figures.js` | Einzelne Figuren für andere Stellen einer Seite |
-| `src/story.js` | Ablauf: was wann kommt und wie es sich bewegt |
+| `src/story.js` | Technik: Ablauf und Bewegung |
+| `galerie.html` | Alle Motive mit Suche und Vorschau |
 | `src/stick.js` | Zeichnet einzelne Figuren |
 | `src/strichlauf.css` | Aussehen von Streifen und Uhr |
 | `tests/test.cjs` | Prüft die Regeln der Geschichte im Browser |
@@ -65,13 +69,13 @@ Mehr ist möglich:
 
 `npm test` prüft in Chromium, mit `ENGINE=firefox` oder `ENGINE=webkit` in den anderen Browsern. Die Browser holt einmalig `npx playwright install`.
 
-Als Nächstes bekommt jedes Motiv eine eigene Datei, dazu kommen eine Galerie und eine Vorschau für einzelne Szenen. Wer mitmachen will, liest [CONTRIBUTING.md](CONTRIBUTING.md) und für neue Szenen [docs/szenen-bauen.md](docs/szenen-bauen.md).
+Wer mitmachen will, liest [CONTRIBUTING.md](CONTRIBUTING.md) und für neue Szenen [docs/szenen-bauen.md](docs/szenen-bauen.md).
 
 ## Lizenz
 
 | Was | Lizenz |
 | --- | --- |
 | Programmcode, alles außer den Zeichnungen | [AGPL-3.0](LICENSE) |
-| Zeichnungen: `src/figures.js` und `src/story-figures.js` | [CC BY 4.0](LICENSE-ZEICHNUNGEN.txt), bitte mit „Strichlauf, Frank März und Mitwirkende“ nennen |
+| Zeichnungen: `src/figures.js` und in `src/motive/` alles unter `figures` und `things` | [CC BY 4.0](LICENSE-ZEICHNUNGEN.txt), bitte mit „Strichlauf, Frank März und Mitwirkende“ nennen |
 
 Name und Logo von MissingMile gehören nicht dazu.

@@ -1,0 +1,9 @@
+// Where electric cars have a coffee.
+motif('Ladepark',{
+  things:{
+    chargers:'<path d="M-76-41 72-47V-43L-76-37Z" fill="#c3c7d0"/><path d="M-62-38V0M58-43V0" fill="none" stroke="#c3c7d0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M-58-42-54-38M-40-43-36-39M-22-44-18-40M-4-44 0-40M14-45 18-41M32-46 36-42M50-46 54-42" fill="none" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-49 1V-22H-43V1Z" fill="#c3c7d0"/><path d="M-45.2-20 -48-15H-46L-47-11 -43.6-16.5H-45.6Z" fill="white"/><circle data-do="pulse" data-p="0" cx="-46" cy="-25" r="1.8" fill="#8fcfa6"/><path d="M-11 1V-22H-5V1Z" fill="#c3c7d0"/><path d="M-7.2-20 -10-15H-8L-9-11 -5.6-16.5H-7.6Z" fill="white"/><circle data-do="pulse" data-p="0.35" cx="-8" cy="-25" r="1.8" fill="#8fcfa6"/><path d="M27 1V-22H33V1Z" fill="#c3c7d0"/><path d="M30.8-20 28-15H30L29-11 32.4-16.5H30.4Z" fill="white"/><circle data-do="pulse" data-p="0.7" cx="30" cy="-25" r="1.8" fill="#8fcfa6"/><path d="M-43-14Q-39-3-37-8M-5-14Q-1-3 1-8" fill="none" stroke="#c3c7d0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(-23 0)"><path d="M-15-3V-9Q-15-11-12-11L-8-17H5L10-11 14-10Q16-9 16-6V-3Z" fill="#c3c7d0"/><path d="M-6-11-4-15H3L6-11Z" fill="white"/><circle cx="-8" cy="-2.5" r="3" fill="#8b90a0"/><circle cx="9" cy="-2.5" r="3" fill="#8b90a0"/></g><g transform="translate(15 0)"><path d="M-15-3V-9Q-15-11-12-11L-8-17H5L10-11 14-10Q16-9 16-6V-3Z" fill="#dfe2ea"/><path d="M-6-11-4-15H3L6-11Z" fill="white"/><circle cx="-8" cy="-2.5" r="3" fill="#8b90a0"/><circle cx="9" cy="-2.5" r="3" fill="#8b90a0"/></g><path d="M-74 1H72" fill="none" stroke="#c3c7d0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>'
+  },
+  rules:{
+    chargers:{half:80}
+  }
+});

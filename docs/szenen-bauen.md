@@ -7,9 +7,9 @@ Vorher lesen: [AGENTS.md](../AGENTS.md) (Branch, Pull Request, kein eigener Merg
 ## 1. Ablauf in Kürze
 
 1. `git fetch && git switch -c feature/<name> origin/main && npm ci && npx playwright install chromium firefox webkit`
-2. Art des Motivs bestimmen (Abschnitt 4), zeichnen, in **alle** genannten Listen eintragen.
+2. Art des Motivs bestimmen (Abschnitt 4), **eine neue Datei** in `src/motive/` anlegen, zeichnen und die Regeln dazuschreiben.
 3. `npm run motive -- <name>` und `bilder/motive.png` **ansehen**. Verbessern, bis man es ohne Erklärung erkennt.
-4. `npm run szenen -- <name>` und `bilder/szenen.png` **ansehen**: Steht es richtig, passt die Größe zu den Figuren, ist etwas davor?
+4. `npm start`, dann das Motiv in der Galerie <http://localhost:8010/galerie.html> anklicken. Für ein Bild aus einem echten Lauf `npm run szenen -- <name>` und `bilder/szenen.png` **ansehen**: Steht es richtig, passt die Größe zu den Figuren, ist etwas davor?
 5. `npm test` in allen drei Browsern, `npm run viele` (Abschnitt 8).
 6. Pull Request gegen `main` mit Bild, Startnummer der gezeigten Szene und Ergebnis der Prüfungen.
 
@@ -17,15 +17,35 @@ Bilder ansehen ist kein Schritt zum Weglassen. Fast jeder Fehler in Zeichnungen 
 
 ## 2. Wo was steht
 
-| Datei | Inhalt |
+| Ort | Inhalt |
 | --- | --- |
-| `src/story-figures.js` | **Nur Zeichnungen.** `STORY_FIGURES`: Menschen mit Haltungen. `STORY_THINGS`: alles andere, auch Tiere, Fahrzeuge und Landschaft |
-| `src/story.js` | Ablauf, Listen, Bewegungen. Hier wird eingetragen, was wann kommt |
-| `src/figures.js`, `src/stick.js` | Einzelfiguren für andere Seiten. Mit der Geschichte haben sie nur die Buchstaben für das Aussehen (`FIGURE_LOOK`) gemeinsam |
-| `tests/test.cjs` | Regeln der Geschichte und Vollständigkeit der Listen |
-| `tools/` | `motive`, `szenen`, `viele` |
+| `src/motive/<ordner>/<name>.js` | **Ein Motiv je Datei:** Titel, Zeichnungen, Regeln und Szene. Fast alles Neue entsteht nur hier |
+| `src/regie.js` | Reihenfolgen: welcher Halt auf welchen Ort folgt und welche Landschaften nebeneinanderstehen |
+| `src/story.js` | Technik: Ablauf, Bewegungen, besondere Ereignisse. Für neue Motive meist nicht nötig |
+| `src/motif.js` | Sammelt die Motive ein |
+| `galerie.html` | Alle Motive mit Suche und Vorschau |
+| `tests/test.cjs`, `tools/` | Prüfungen und Bilder |
 
-Zeilen sind lang, deshalb mit Namen suchen statt mit Zeilennummern: `grep -n "const REGIONS" src/story.js`.
+Ordner: `held` (was das Männchen tut), `menschen`, `wegrand` (Dinge, Tiere, Fahrzeuge, Stände), `landschaft`, `himmel`. Neue Dateien werden von selbst gefunden, sie müssen nirgends angemeldet werden. Zwei Dateien dürfen sich nicht nur in der Groß- und Kleinschreibung unterscheiden.
+
+### Aufbau einer Datei
+
+```js
+// Ein Satz auf Englisch, was die Szene erzählt.
+motif('Bank',{                          // deutscher Titel für die Galerie, einmalig
+  figures:{mechanic:{time:…,poses:[…]}}, // Menschen
+  things:{bank:'<path …/>'},             // alles andere
+  rules:{                                // was wann vorkommt, nach Namen
+    BANK:{sights:2,once:true,wide:true,
+      scene(x,{put,things}){put(x+30,things.bank,{room:80});return 120}
+    }
+  }
+});
+```
+
+Alle drei Teile sind freiwillig. Großgeschriebene Namen (`BANK`) bezeichnen eine Szene oder ein Ereignis, kleingeschriebene (`hydrant`) direkt eine Zeichnung. Jeder Name von Figur, Ding oder Regel ist über alle Dateien hinweg nur einmal vergeben, sonst bricht das Laden mit einer Meldung ab. Eine Figur und ein Ding dürfen sich denselben Namen teilen, besser ist es ohne.
+
+Zeichnungen anderer Dateien darf jede Szene mitbenutzen, etwa `person(x,'farmer')` oder `things.tractor`. Vor dem Zeichnen in der Galerie nachsehen, was es schon gibt.
 
 ## 3. Zeichnen
 
@@ -73,17 +93,21 @@ Statt Farbe und Strich geht ein Buchstabe als Klasse. Eigene Angaben am Element 
 ### Ein Ding
 
 ```js
-// in STORY_THINGS
-mailbox:'<path class="x" d="M0 0V-20"/><path d="M-9-34H9V-20H-9Z" fill="#f2c230" stroke="#20242f" stroke-width="2" stroke-linejoin="round"/>',
+// src/motive/wegrand/mailbox.js
+motif('Paketkasten',{
+  things:{
+    mailbox:'<path class="x" d="M0 0V-20"/><path d="M-9-34H9V-20H-9Z" fill="#f2c230" stroke="#20242f" stroke-width="2" stroke-linejoin="round"/>'
+  },
+  rules:{mailbox:{sights:1}}
+});
 ```
-
-Der Schlüssel steht **mit zwei Leerzeichen eingerückt am Zeilenanfang**, ein Motiv je Zeile. Namen sind einmalig über `STORY_FIGURES` und `STORY_THINGS` hinweg.
 
 ### Eine Figur
 
 ```js
-// in STORY_FIGURES
-wave:{time:900,poses:['…elf Punkte…','…elf Punkte…'],floor:'…',air:'…'},
+figures:{
+  wave:{time:900,poses:['…elf Punkte…','…elf Punkte…'],floor:'…',air:'…'}
+}
 ```
 
 - `poses`: jede Haltung besteht aus **genau elf Punkten** `x,y`, getrennt durch Leerzeichen:
@@ -131,60 +155,70 @@ Die übrigen Angaben in `animate` (`ship`, `stack`, `cups`, `disc` und andere) s
 
 Regeln für Bewegung: Räder drehen sich, wenn etwas fährt. Beine bewegen sich, wenn jemand geht. Was an der Ampel wartet, steht still. Das erledigt das Programm, solange `follow` und `spin` benutzt werden.
 
-## 4. Eintragen, je nach Art
+## 4. Regeln, je nach Art
 
-Alle Listen stehen in `src/story.js`. Großgeschriebene Namen (`BANK`) bezeichnen eine Szene mit eigener Funktion, kleingeschriebene (`hydrant`) direkt eine Zeichnung.
+Alle Regeln stehen unter `rules` beim jeweiligen Namen. Eine Zahl sagt, wie oft der Name im Beutel liegt: `2` kommt doppelt so häufig wie `1`, mehr braucht es nie.
 
 ### A. Landschaft im Hintergrund
 
-Blass, weit weg, niemand geht hin.
+Blass, weit weg, niemand geht hin. Ordner `landschaft`.
 
-1. Zeichnung in `STORY_THINGS`, **nur** `#dfe2ea`, `#c3c7d0`, `white`, `#cfd8f7`, `#8b90a0` und zarte Töne. Kein Dunkel, kein Pink, kein Blau, keine Klassen.
-2. `HALF`: halbe Breite, wenn sie größer als 30 ist. Danach richtet sich der Abstand zum Nachbarn.
-3. In eine Gegend eintragen:
+1. Ein Ding, **nur** `#dfe2ea`, `#c3c7d0`, `white`, `#cfd8f7`, `#8b90a0` und zarte Töne. Kein Dunkel, kein Pink, kein Blau, keine Klassen.
+2. `half`: halbe Breite, wenn sie größer als 30 ist. Danach richtet sich der Abstand zum Nachbarn.
+3. In `src/regie.js` in eine Gegend eintragen:
    - `REGIONS`: geht bei jedem Wetter außer Winter
-   - `WARM`: nur bei Sonne oder gemischtem Wetter, etwa Strand und Palmen
-   - `WINTER`: nur bei Schnee. Wer im Winter passt, muss hier **zusätzlich** stehen
+   - `WARM`: nur bei Sonne oder wechselhaftem Wetter, etwa Strand und Palmen
+   - `WINTER`: nur bei Schnee. Was im Winter passt, muss hier **zusätzlich** stehen
 
    Eine Gegend ist eine Liste von Stücken, die zusammenpassen. Aus Gegenden mit mehr als drei Stücken werden drei oder vier ausgelost, kürzere kommen ganz und in dieser Reihenfolge. Lieber eine vorhandene ergänzen oder ein kurzes neues Paar anlegen: `['greenhouse','fields']`.
 
-Häuser, die dicht an dicht in der Stadt stehen, gehören nach `STREETS`. Sie dürfen höchstens 56 zu jeder Seite breit sein.
+Häuser, die dicht an dicht in der Stadt stehen, gehören dort nach `STREETS`. Sie dürfen höchstens 56 zu jeder Seite breit sein.
 
 ### B. Ding oder Tier am Wegesrand
 
-1. Zeichnung in `STORY_THINGS`, in vollen Farben.
-2. Name in `RUN.sights` und, wenn es im Dunkeln passt, auch in `RUN.dark`.
-3. Bewegt es sich langsam, Tempo in `ROAM` (Einheiten je Sekunde, negativ heißt entgegen).
+1. Ein Ding in vollen Farben, Ordner `wegrand`.
+2. `sights:1` und, wenn es im Dunkeln passt, auch `dark:1`.
+3. Bewegt es sich langsam: `roam` mit dem Tempo in Einheiten je Sekunde, negativ heißt entgegen.
 4. Regeln aus Abschnitt 5.
-
-Mehrfaches Eintragen macht es häufiger. Höchstens zweimal.
 
 ### C. Fahrzeug
 
-Wie B, dazu Tempo in `DRIVE`. Richtwerte: Traktor 84, Bus 125, Auto 210, Feuerwehr 260. Es kommt dann von selbst manchmal gespiegelt entgegen und bekommt 120 Platz an der Ampel. Fahrende sind als Kopf (`#d6006e`, Radius etwa 3.6) im Fenster zu sehen.
+Wie B, aber mit `drive` statt `roam`. Richtwerte: Traktor 84, Bus 125, Auto 210, Feuerwehr 260. Es kommt dann von selbst manchmal gespiegelt entgegen und bekommt 120 Platz an der Ampel. Fahrende sind als Kopf (`#d6006e`, Radius etwa 3.6) im Fenster zu sehen.
 
 ### D. Mensch am Wegesrand oder unterwegs
 
-1. Figur in `STORY_FIGURES`.
-2. Name in `RUN.people`. Nur vor dem Lauf `BEFORE.people`, nur im Ziel `AFTER.people`.
-3. `PACE`, wenn die Person geht (8 bis 18), `FACING`, wenn sie sich dem Männchen zuwendet, also nach links schaut.
-4. Überholt sie das Männchen oder kommt sie entgegen, gehört sie als Szene nach `ONES`: `NAME:()=>behind('figur',92)` von hinten, `NAME:x=>person(x+90,'figur',{v:-42,left:true})` von vorn. Dann den Namen zusätzlich in die Aufzählung in `moves` eintragen, sonst drängen sich zu viele an der Ampel.
-5. Wer zu Fuß geht oder läuft und keine Räder hat, kommt nach `ON_FOOT`. Dann bleibt die Figur beim Warten ordentlich stehen.
+1. Eine Figur, Ordner `menschen`.
+2. `people:1`. Nur vor dem Lauf `before:1`, nur im Ziel `after:1`.
+3. `walk`, wenn die Person geht (8 bis 18). `faces:true`, wenn sie sich dem Männchen zuwendet, also nach links schaut.
+4. Überholt sie das Männchen oder kommt sie entgegen, braucht sie eine Szene unter einem großgeschriebenen Namen und dort `moves:true`, sonst drängen sich zu viele an der Ampel. Von hinten: `scene(x,{behind}){behind('figur',92)}`. Von vorn: `scene(x,{person}){person(x+90,'figur',{v:-42,left:true})}`.
+5. Wer zu Fuß geht oder läuft und keine Räder hat, bekommt beim Namen der **Figur** `foot:true`. Dann bleibt sie beim Warten ordentlich stehen.
 
-### E. Mehrere zusammen
+### E. Mehrere zusammen: `scene`
 
-Als Funktion. `x` ist der Platz, den der Ablauf vergibt.
+`scene(x,hilfen)` baut alles auf. `x` ist der Platz, den der Ablauf vergibt.
 
 ```js
-// in ONES: Menschen, ohne Rückgabe
-CHESS:x=>{person(x-22,'think');put(x,STORY_THINGS.chess);person(x+22,'listen',{left:true})},
-// in SIGHTS: Dinge und größere Szenen, gibt die belegte Länge zurück
-BANK:x=>{put(x+30,STORY_THINGS.bank,{room:80});return 120},
+CHESS:{people:1,weather:['sun','mixed'],day:true,once:true,
+  scene(x,{put,person,things}){person(x-22,'think');put(x,things.chess);person(x+22,'listen',{left:true})}
+}
 ```
 
-- Name in `RUN.people` beziehungsweise `RUN.sights`. Braucht die Szene mehr als etwa 110 Platz, zusätzlich in `WIDE`.
-- Alles auf einmal aufstellen, nicht später nachschieben. Was in einer Funktion entsteht, wird als eine Szene gezählt und zusammen verschoben.
-- Gruppen in Bewegung in `GROUPS`, langsame auch in `SLOW`.
+Hilfen, die man sich in der Klammer holt:
+
+| Hilfe | Wofür |
+| --- | --- |
+| `put`, `person` | Ding und Mensch aufstellen, siehe unten |
+| `behind(figur, tempo, größe, abstand)` | kommt von hinten und überholt |
+| `overtaker()`, `oncoming(x)` | irgendein gewöhnlicher Läufer von hinten oder entgegen |
+| `things`, `figs` | alle Zeichnungen und Figuren nach Namen |
+| `edge`, `close` | Stelle links hinter dem Bildrand und eine etwas nähere |
+| `raining` | größer als 0, wenn es gerade regnet |
+| `random()`, `pick(beutel, liste)`, `some(beutel, liste, anzahl)` | Zufall. Etwas anderes ist nicht erlaubt |
+| `mirrored(zeichnung)` | gespiegelt |
+
+- Mit `sights` gibt die Szene die belegte Länge zurück (`return 120`), mit `people` ist das nicht nötig. Braucht sie mehr als etwa 110 Platz, zusätzlich `wide:true` (nur zusammen mit `sights`).
+- Alles auf einmal aufstellen, nicht später nachschieben. Was in einer Szene entsteht, wird zusammen gezählt und verschoben.
+- Gruppen in Bewegung `group:true`, langsame auch `slow:true`.
 - Abstand zwischen zwei Menschen mindestens 22, im Gespräch 32 bis 34.
 - Bewegen sich zwei im selben Takt (werfen und fangen), beiden `shift:0` geben, dem zweiten einen halben Durchgang versetzt.
 
@@ -210,13 +244,27 @@ BANK:x=>{put(x+30,STORY_THINGS.bank,{room:80});return 120},
 
 ### F. Das Männchen hält an und tut etwas
 
-1. Figur mit `floor` und `air`.
-2. Name in eine Folge in `RUN`: `place` (mit Ort davor), `photo`, `jump` oder `extra` (zweite Hälfte eines Kilometers). Vor dem Lauf `BEFORE`, danach `AFTER`.
-3. In `HALTS` eintragen. Nur dort kann die Uhr gestoppt und vergessen werden.
+1. Eine Figur mit `floor` und `air`, Ordner `held`.
+2. `halt:true`. Nur dort kann die Uhr gestoppt und vergessen werden. `ms` nennt die Dauer, wenn es nicht 3 Sekunden sein sollen.
+3. In `src/regie.js` in eine Folge von `RUN` eintragen: `place` (mit Ort davor), `photo`, `jump` oder `extra` (zweite Hälfte eines Kilometers). Vor dem Lauf `BEFORE`, danach `AFTER`.
 
-Die Figur hält dann an, spielt etwa 3 Sekunden und läuft weiter. Eine Folge kann Bedingungen ausdrücken: `['SNACK','sausage']` heißt erst die Bude, dann die Wurst. Damit das Männchen genau an der Bude steht, gehören **drei** Einträge dazu: der Ort in `EVENTS` (`SNACK(){place('snack',84)}`), das Paar in `beside` und der Abstand gleich dahinter (`sausage:46`). Gibt es etwas zu essen, kommt der Ort nach `LITTER` und bekommt einen Mülleimer.
+Eine Folge kann Bedingungen ausdrücken: `['SNACK','sausage']` heißt erst die Bude, dann die Wurst. Beispiel für einen neuen Stand:
 
-Mehr Eigenes geht mit einer Funktion in `EVENTS`:
+```js
+// src/motive/wegrand/juice.js
+rules:{
+  juice:{litter:true},                      // Es gibt etwas zu trinken: daneben steht ein Mülleimer
+  JUICE:{place:84}                          // stellt das Ding juice auf und lässt 84 Platz
+}
+// src/motive/held/sipJuice.js
+rules:{sipJuice:{beside:'JUICE',at:46,halt:true}}   // hält 46 neben der Mitte des Stands
+// src/regie.js
+place:[['JUICE','sipJuice'],…]
+```
+
+`place:[60,true]` stellt den Ort hinter die Menschen, wie bei der Kirche. Soll der Stand auch ohne Halt am Weg vorkommen, bekommt `juice` zusätzlich `sights:1,once:true`.
+
+Mehr Eigenes geht mit einer Funktion in `EVENTS` in `src/story.js`:
 
 ```js
 COFFEE(){
@@ -233,28 +281,29 @@ COFFEE(){
 
 ### G. Das Männchen tut etwas im Laufen oder springt
 
-- Im Laufen: Figur, Dauer in `RUSH`, Tempo in der Liste bei `act.rush` (sonst 62), dann in eine Folge wie bei F.
-- Sprung: Figur mit `once:true`, `OVER:{name:[beginn,ende]}` um die Mitte des Hindernisses, dann in `JUMPS` (über Tiere) oder `VAULTS` (über den Kilometerstein). Was im Weg sitzen darf, steht in `LEAPS`.
+- Im Laufen: Figur mit `rush` (Dauer in ms) und `speed` (sonst 62), dann in eine Folge wie bei F.
+- Sprung: Figur mit `once:true`, `over:[beginn,ende]` um die Mitte des Hindernisses, dazu `jump:true` (über Tiere) oder `vault:true` (über den Kilometerstein). Was im Weg sitzen darf, bekommt `leap:true`.
 - Bei Sprüngen prüfen, ob die Füße wirklich über dem Hindernis sind: `npm run szenen -- name:0:8:120`.
 
 ### H. Am Himmel
 
-Blasse Zeichnung um `y=-30` bis `-50`. Name und Tempo dort eintragen, wo `pick('sky',…)` steht. Himmelsdinge warten nie an einer Ampel und kommen nicht bei Regen oder Schnee. Einmalige Ereignisse wie Raketen und die Sonnenfinsternis haben eigene Stellen bei `launch`, `landing` und `eclipse`. Sie sind als Vorbild gedacht, nicht zum Vermehren.
+Blasse Zeichnung um `y=-30` bis `-50`. Regel `sky` mit dem Tempo. Himmelsdinge warten nie an einer Ampel und kommen nicht bei Regen oder Schnee. Einmalige Ereignisse wie Raketen und die Sonnenfinsternis haben eigene Stellen bei `launch`, `landing` und `eclipse`. Sie sind als Vorbild gedacht, nicht zum Vermehren.
 
 ## 5. Regeln, die immer zu prüfen sind
 
-Jede Frage mit Ja führt zu einem Eintrag:
+Jede Frage mit Ja führt zu einer Regel bei dem Namen, der `people`, `sights` oder `dark` trägt oder in `regie.js` steht:
 
-| Frage | Liste |
+| Frage | Regel |
 | --- | --- |
-| Kommt es nur bei Schnee vor? | `FROST` |
-| Passt es nicht bei Regen und nicht im Winter? | `FINE` |
-| Passt es nur nicht im Winter? | `GREEN` |
-| Nur bei Sonne? | `SUMMER` |
-| Passt es nicht in die Dunkelheit? | `DAYLIGHT` |
-| Gibt es das auch oder nur nachts? | `RUN.dark`, bei „nur“ nicht in `RUN.sights` |
-| Ist es auffällig oder groß? | `BIG`, dort **alles klein geschrieben**. Es kommt dann höchstens einmal je Lauf |
-| Kommt es als Szene **und** als Halt vor? | gleicher Name bis auf die Schreibung (`SNACK`, `snack`). `BIG` erkennt sie so als dasselbe |
+| Kommt es nur bei Schnee vor? | `weather:['winter']` |
+| Passt es nicht bei Regen und nicht im Winter? | `weather:['sun','mixed']` |
+| Passt es nur nicht im Winter? | `weather:['sun','rain','mixed']` |
+| Nur bei Sonne? | `weather:['sun']` |
+| Passt es nicht in die Dunkelheit? | `day:true` |
+| Gibt es das auch oder nur nachts? | `dark:1`, bei „nur“ ohne `sights` |
+| Ist es auffällig oder groß? | `once:true`. Es kommt dann höchstens einmal je Lauf |
+| Kommt es als Szene **und** als Halt vor? | gleicher Name bis auf die Schreibung (`SNACK`, `snack`). `once` erkennt sie so als dasselbe |
+| Ist es nur Teil von etwas anderem und soll in der Galerie trotzdem zu sehen sein? | `shown:'SHOTPUT'` nennt, was die Vorschau zeigen soll |
 
 Was der Ablauf von selbst einhält und was niemand aushebeln darf:
 
@@ -280,20 +329,32 @@ Neue Einträge verändern, was andere Startnummern zeigen. Das ist in Ordnung.
 
 ## 7. Beispiel von Anfang bis Ende
 
-Ein Lattenzaun als Landschaft und ein Briefkasten am Weg:
+Ein Lattenzaun als Landschaft und ein Paketkasten am Weg, zwei neue Dateien und zwei Wörter in der Regie:
 
 ```js
-// src/story-figures.js, in STORY_THINGS
-  picket:'<path d="M-40-7H40M-40-15H40" stroke="#c3c7d0" stroke-width="2"/><path d="M-38 1V-19L-35-23-32-19V1ZM-24 1V-19L-21-23-18-19V1ZM-10 1V-19L-7-23-4-19V1ZM4 1V-19L7-23 10-19V1ZM18 1V-19L21-23 24-19V1ZM32 1V-19L35-23 38-19V1Z" fill="#dfe2ea"/>',
-  mailbox:'<path class="x" d="M0 0V-20"/><path d="M-9-34H9V-20H-9Z" fill="#f2c230" stroke="#20242f" stroke-width="2" stroke-linejoin="round"/><path class="x" d="M-5-29H5"/>',
+// src/motive/landschaft/picket.js
+motif('Lattenzaun',{
+  things:{
+    picket:'<path d="M-40-7H40M-40-15H40" stroke="#c3c7d0" stroke-width="2"/><path d="M-38 1V-19L-35-23-32-19V1ZM-24 1V-19L-21-23-18-19V1ZM-10 1V-19L-7-23-4-19V1ZM4 1V-19L7-23 10-19V1ZM18 1V-19L21-23 24-19V1ZM32 1V-19L35-23 38-19V1Z" fill="#dfe2ea"/>'
+  },
+  rules:{picket:{half:40}}
+});
 ```
 
 ```js
-// src/story.js
-HALF: picket:40                                       // 40 zu jeder Seite, mehr als 30
+// src/motive/wegrand/mailbox.js
+motif('Paketkasten',{
+  things:{
+    mailbox:'<path class="x" d="M0 0V-20"/><path d="M-9-34H9V-20H-9Z" fill="#f2c230" stroke="#20242f" stroke-width="2" stroke-linejoin="round"/><path class="x" d="M-5-29H5"/>'
+  },
+  rules:{mailbox:{sights:1}}
+});
+```
+
+```js
+// src/regie.js
 REGIONS: ['oak','cottage','picket','village',…]       // Zaun beim Haus
 WINTER: ['village','picket','birches',…]              // steht auch im Schnee
-RUN.sights: …,'mailbox'                               // bei jedem Wetter, klein, deshalb nicht in BIG
 ```
 
 ```bash
@@ -307,6 +368,7 @@ npm test
 | Befehl | Wofür |
 | --- | --- |
 | `npm start` | Von Hand ansehen auf <http://localhost:8010>, `?lauf=33` für eine bestimmte Startnummer |
+| <http://localhost:8010/galerie.html#wegrand/bank> | Ein Motiv allein, immer wieder. Bei Fehlern in einer Datei steht die Meldung im Terminal und in der Konsole des Browsers |
 | `npm run motive -- a,b` | Zeichnungen groß, Figuren in acht Augenblicken. Rote Linien: Boden, höchste Stelle, oberer Bildrand |
 | `npm run szenen -- a b:500:4:800` | Sucht Läufe, in denen es vorkommt. `b:500:4:800` heißt: 500 ms warten, vier Bilder, alle 800 ms. `VON=50` beginnt bei einer anderen Startnummer, `BREITE=1000` nimmt ein breiteres Bild |
 | `npm run viele` | Eine Minute lang Hunderte Läufe: Gedränge, Überschneidungen, Tempo, und wie oft jedes Motiv vorkommt |
@@ -316,14 +378,18 @@ Wenn etwas nicht klappt:
 
 | Beobachtung | Ursache |
 | --- | --- |
-| „weder in ONES noch eine Figur“, „steht in …, gibt es aber nicht“ | Tippfehler oder fehlender Eintrag |
-| „in HALF steht …“ | Landschaft breiter als angegeben, sie würde in den Nachbarn ragen |
-| `szenen` findet nichts | Name fehlt in `RUN` oder `REGIONS`, oder Wetter und Tageszeit schließen es aus. Mit `VON=200` weitersuchen |
-| Taucht in `npm run viele` unter 3 von 100 Läufen auf | Zu viele Bedingungen, in `RUN` zweimal eintragen |
+| „weder Szene noch Figur“, „steht in regie.js, gibt es aber nicht“ | Tippfehler oder fehlende Zeichnung |
+| „Regel … gibt es nicht oder ihr Wert stimmt nicht“ | Regel falsch geschrieben oder Zahl statt `true` |
+| „Den Namen … gibt es schon“ | In der Galerie nach dem Namen suchen und anders benennen |
+| `… is not defined` in einer Szene | Hilfe fehlt in der Klammer von `scene(x,{…})` |
+| „nicht zu sehen“ | Die Vorschau findet keinen Weg zum Motiv: Regel oder Folge fehlt, oder `shown` angeben |
+| „… breit, half ist …“ | Landschaft breiter als angegeben, sie würde in den Nachbarn ragen |
+| `szenen` findet nichts | Regel oder Eintrag in `regie.js` fehlt, oder Wetter und Tageszeit schließen es aus. Mit `VON=200` weitersuchen |
+| Taucht in `npm run viele` unter 3 von 100 Läufen auf | Zu viele Bedingungen, `2` statt `1` angeben |
 | Teil klebt am Boden links oben | `transform` und `data-do` am selben Element |
 | Figur wirkt eingefroren | `become(…,true)` in jedem Bild statt nur beim Wechsel |
 | Nachts nicht zu sehen | Farbe anders geschrieben als in der Tabelle |
-| Gedränge oder Überschneidung | `room` fehlt, `end` nicht gesetzt oder Szene gehört nach `WIDE` |
+| Gedränge oder Überschneidung | `room` fehlt, `end` nicht gesetzt oder `wide:true` fehlt |
 | Kilometer zu lang | Halt zu lang oder zu viele Folgen in einem Kilometer |
 | Fehler nur in WebKit | Unvollständiger Pfad oder ungültige Zahl |
 
@@ -333,6 +399,7 @@ Wenn etwas nicht klappt:
 
 - [ ] das Motiv ohne Erklärung zu erkennen ist, bei Tag und, falls es dort vorkommt, bei Nacht
 - [ ] alle Fragen aus Abschnitt 5 beantwortet und eingetragen sind
+- [ ] die Vorschau in der Galerie die Szene richtig zeigt
 - [ ] `npm test` in Chromium, Firefox und WebKit grün ist und `npm run viele` nichts Neues meldet
 - [ ] der Pull Request Bild, Startnummer und Prüfergebnis enthält, und offene Punkte ehrlich nennt
 - [ ] die Befunde des Codex-Reviews behoben sind
