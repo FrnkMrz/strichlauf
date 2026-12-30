@@ -72,6 +72,10 @@ Als Nächstes bekommt jedes Motiv eine eigene Datei, dazu kommen eine Galerie un
 | Was | Lizenz |
 | --- | --- |
 | Programmcode, alles außer den Zeichnungen | [AGPL-3.0](LICENSE) |
-| Zeichnungen: `src/figures.js` und `src/story-figures.js` | [CC BY 4.0](LICENSE-ZEICHNUNGEN.txt), bitte mit „Strichlauf, Frank März und Mitwirkende“ nennen |
+| Zeichnungen: `src/figures.js` und `src/story-figures.js` | [CC BY-NC 4.0](LICENSE-ZEICHNUNGEN.txt), bitte mit „Strichlauf, Frank März und Mitwirkende“ nennen |
+
+**Nicht kommerziell:** Die Zeichnungen darfst du mit Namensnennung weitergeben und verändern, auch in eigenen Videos, solange es nicht um Geld geht. Wer sie kommerziell nutzen will, fragt vorher Frank März, am einfachsten über ein [Issue](https://github.com/FrnkMrz/strichlauf/issues).
+
+Frühere Fassungen, bis Version 0.1.0 vom 30.12.2026, sind unter CC BY 4.0 erschienen und dürfen so weiter genutzt werden.
 
 Name und Logo von MissingMile gehören nicht dazu.

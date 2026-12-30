@@ -1,4 +1,4 @@
-// Drawings, CC BY 4.0. Everyone who appears in the story (story.js), in the style of figures.js: the same poses and the same letters for the looks.
+// Drawings, CC BY-NC 4.0. Everyone who appears in the story (story.js), in the style of figures.js: the same poses and the same letters for the looks.
 // `floor` stands on the ground and comes along with the world, `air` belongs to the figure and appears with it. Everybody is drawn from `floor` and `air` together.
 // data-do says what a part does while the figure moves: follow a joint, pulse, fall, spin, bob, tail, drift, tilt, spill.
 const STORY_FIGURES={

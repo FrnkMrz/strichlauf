@@ -1,4 +1,4 @@
-// Drawings, CC BY 4.0. Single stick figures: dark round strokes and a pink dot as the head. stickFigure in stick.js puts them anywhere on a page.
+// Drawings, CC BY-NC 4.0. Single stick figures: dark round strokes and a pink dot as the head. stickFigure in stick.js puts them anywhere on a page.
 // Every figure stands with its feet at 0,0, looks to the right and is about 42 units high.
 // A pose names head, shoulder, hip, twice elbow and hand, twice knee and foot. The figure moves from one pose to the next, once around in `time` milliseconds.
 // `extra` is what belongs to it: b, x, l, r, a lines, f filled, w with a white face. data-at follows that joint, data-pulse fades, data-tail and data-bob bounce.
