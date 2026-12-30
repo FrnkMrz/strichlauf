@@ -168,16 +168,18 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
 
   // ---- What may happen when ----
   // There is far more than one round shows, so that there is always something new to discover. Chance decides, but only within what belongs together: a cup needs a water station, whoever drank has to go some time later and then finds a tree, a bush or a toilet at once, and the satellites are looked for before the run only.
-  const DEPTHS=[[.42],[1.36],[.7,1.2],[.26],[.6,1.34],[1.36,.4],[.7,.3,.8],[.4,.8,.28],[1.3,.75,1.36],[.55,.9,.5,1.25],[1.2,.62,1.1,.35],[.34,.62,.3]],GENTLE=[[.74,1.14],[1.16,.7],[.66,.95,.72],[.6]];
+  const DEPTHS=[[.42],[1.42],[1.38,1.15,1.42],[.85,1.42],[1.42,.82,1.38],[.7,1.28],[.26],[.6,1.38],[1.4,.42],[.7,.3,.8],[.4,.8,.28],[1.35,.75,1.42],[.55,.9,.5,1.35],[1.32,.62,1.28,.4],[.34,.62,.3]],GENTLE=[[1.28],[1.22,.82],[.8,1.32],[1.18,.75,1.28],[.74,1.2],[.66,.95,.72]];
   // Every run has its weather from beginning to end, and only what belongs to it happens on the way.
-  const WEATHER=['sun','rain','winter','mixed'];
+  // Full-rain runs are rare; most wet moments are short passing showers in mixed weather.
+  const WEATHER=['sun','rain','winter','mixed'],WEATHER_MIX=['sun','sun','sun','mixed','mixed','mixed','mixed','winter','winter','rain'];
   const UNFIT=Object.fromEntries(WEATHER.map(kind=>[kind,new Set(NAMES.filter(name=>!(STORY_RULES[name].weather||WEATHER).includes(kind)))]));
   // Chooses from the bag until it finds something that goes with the weather.
   const choose=(bag,list,weather)=>{let it;do it=pick(bag,list);while([it].flat().some(what=>UNFIT[weather].has(what)));return it};
   // From the first idea to the evening at home. The run has ten kilometres, and something happens on each.
   function round(){
-    const weather=pick('weather',WEATHER),choice=(bag,list)=>choose(bag,list,weather),snowy=weather==='winter',fine=weather!=='rain'&&!snowy;
-    const start=pick('start',BEFORE.start),light=pick('light',RUN.light).flatMap(what=>['LIGHT','GREEN'].includes(what)&&random()<.35?[what,'ZEBRA']:[what]),stopLate=random()<.3;
+    const weather=pick('weather',WEATHER_MIX),choice=(bag,list)=>choose(bag,list,weather),snowy=weather==='winter',fine=weather!=='rain'&&!snowy;
+    let start=pick('start',BEFORE.start),stopLate=random()<.45;
+    const light=pick('light',RUN.light).flatMap(what=>['LIGHT','GREEN'].includes(what)&&random()<.35?[what,'ZEBRA']:[what]);
     const effort=pick('effort',['HILL','faster','jump','FAR']),middle=[light,effort==='HILL'?['HILL',...(random()<.5?['cheer']:[])]:effort==='FAR'?['FAR']:choice(effort,RUN[effort]),snowy?pick('snow',RUN.snow):['FAR'],choice('photo',RUN.photo),choice('place',RUN.place)];
     for(let i=middle.length;i-->1;){const j=Math.floor(random()*(i+1));[middle[i],middle[j]]=[middle[j],middle[i]]}
     // Water comes in the first half, what follows from it at least two kilometres later.
@@ -186,23 +188,32 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
     const relief=water.includes('drink')?choice('relief',RUN.relief):choice('place',RUN.place);
     middle.splice(at+3+Math.floor(random()*2),0,relief);
     const kilometres=[['FAR','RUN'],[...choice('easy',RUN.easy)],...middle.slice(0,7).map(what=>[...what]),['talk','GROUP']];
-    // Wherever the hero stands, the watch may have been stopped and forgotten, but no more than twice on a run.
-    let lapses=2-middle.filter(what=>what.includes('GAP')).length;
-    for(const what of kilometres.slice(2,9))if(lapses>0&&HALTS.includes(what.at(-1))&&!what.includes('STOP')&&random()<.3){what.push('STOP','GAP','forgotStart','RECORD');lapses--}
+    // Watch mishaps are the signature gag: between 2 and 5 times per run (at start, after stops, or at finish).
+    const watchGoal=2+Math.floor(random()*4);
+    const mishaps=()=>kilometres.flat().filter(what=>what==='GAP').length+(start==='forgotStart'?1:0)+(stopLate?1:0);
+    for(const what of kilometres.slice(2,9))if(mishaps()<watchGoal&&HALTS.includes(what.at(-1))&&!what.includes('STOP')&&random()<.65){what.push('STOP','GAP','forgotStart','RECORD')}
     // A chat makes forgetful, too.
-    if(lapses>0&&random()<.4)kilometres[9]=['talk','STOP','GAP','forgotStart','RECORD','GROUP'];
+    if(mishaps()<watchGoal&&random()<.65)kilometres[9]=['talk','STOP','GAP','forgotStart','RECORD','GROUP'];
+    // Guarantee at least 2 watch mishaps per run.
+    for(const what of kilometres.slice(2,9))if(mishaps()<2&&HALTS.includes(what.at(-1))&&!what.includes('STOP')){what.push('STOP','GAP','forgotStart','RECORD')}
+    if(mishaps()<2&&!kilometres[9].includes('GAP'))kilometres[9]=['talk','STOP','GAP','forgotStart','RECORD','GROUP'];
+    if(mishaps()<2)stopLate=true;
+    if(mishaps()<2)start='forgotStart';
     // Hay to jump over on every run without snow, a ghost on many a run in the dark, and something else in the second half of every other kilometre.
-    const hour=pick('hour',['day','morning','day','evening','day']),bright=2+Math.floor(random()*2),late=7+Math.floor(random()*2),spots=[2,3,4,5,6,7,8].filter(i=>kilometres[i+1][0]!=='urgent');
+    const hour=pick('hour',['day','morning','day','evening','morning','evening']),bright=2+Math.floor(random()*2),late=7+Math.floor(random()*2),spots=[2,3,4,5,6,7,8].filter(i=>kilometres[i+1][0]!=='urgent');
     const add=(i,what)=>{kilometres[i].push('HALF',...what);spots.splice(spots.indexOf(i),1)};
     if(!snowy&&!kilometres.flat().includes('bales'))add(spots[Math.floor(random()*spots.length)],['bales']);
     if(!snowy&&random()<.6)add(spots[Math.floor(random()*spots.length)],[pick('ten',TEN)]);
     if(hour==='evening'&&spots.includes(8)&&random()<.75)add(8,['haunted']);
     for(const i of [...spots]){let what,n=0;do what=choice('extra',RUN.extra);while(kilometres.flat().some(it=>it!=='FAR'&&it!=='HILL'&&what.includes(it))&&n++<20);if(n<20)add(i,what)}
-    // Puddles where it rains all day, and a shower now and then where the weather is mixed.
+    // Puddles where it rains all day, and 1-2 short passing showers in mixed weather.
     const dry=[2,3,4,5,6,7,8].filter(i=>!kilometres[i].includes('TUNNEL')&&kilometres[i+1][0]!=='urgent');
     const wetter=()=>kilometres[dry.splice(Math.floor(random()*dry.length),1)[0]];
     if(weather==='rain')for(let i=0;i<2&&dry.length;i++)wetter().push('puddle');
-    else if(weather==='mixed'&&random()<.6&&dry.length&&!kilometres.flat().includes('rain'))wetter().push('rain','puddle');
+    else if(weather==='mixed'&&random()<.85&&dry.length){
+      if(!kilometres.flat().includes('rain'))wetter().push('rain','puddle');
+      if(random()<.4&&dry.length)wetter().push('rain');
+    }
     const broad=[2,3,4,5,6,7,8].filter(i=>kilometres[i+1][0]!=='urgent').sort((a,b)=>a*7%5-b*7%5);broad.splice(0,Math.floor(random()*(broad.length-1)));broad.length=Math.min(2,broad.length);
     // The longer it takes, the more there is to see. Nobody stands around where somebody is in a hurry.
     const about=i=>i<2||kilometres[i+1]?.[0]==='urgent'?[]:broad.includes(i)?i<5?['WIDE']:['PEOPLE','WIDE']:i<5?[i%2?'PEOPLE':'SIGHT']:['PEOPLE','SIGHT'];
@@ -220,14 +231,15 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
     const early=random()<.5;
     // The way winds into the depth once more, somewhere else than in the middle of something.
     const wind=3+Math.floor(random()*6);
-    // Now and then the run begins before sunrise, or it gets dark towards the end.
+    // Now and then the run begins before sunrise (waking up in bed), or it gets dark towards the end (optionally heading to bed).
+    const firstPlan=pick('plan',BEFORE.plan),homeEnd=hour==='evening'&&random()<.5?'bed':pick('home',AFTER.home);
     return [
-      ...(hour==='morning'?['NIGHT']:[]),pick('plan',BEFORE.plan),...(early?['COFFEE']:[]),...(random()<.8?[choice('wear',WEAR)]:[]),...(random()<.4?['SHOES']:[]),...(random()<.6?['load']:[]),...some('warm',BEFORE.warm,3),pick('strong',BEFORE.strong),
+      ...(hour==='morning'?['NIGHT',...(random()<.65&&firstPlan!=='alarmClock'?['alarmClock']:[])]:[]),firstPlan,...(early?['COFFEE']:[]),...(random()<.8?[choice('wear',WEAR)]:[]),...(random()<.4?['SHOES']:[]),...(random()<.6?['load']:[]),...some('warm',BEFORE.warm,3),pick('strong',BEFORE.strong),
       ...(start==='forgotStart'?['START','PEOPLE','forgotStart','RECORD']:[start,'START','RECORD']),{sun:'SUN',rain:'WET',winter:'SNOW',mixed:'RUN'}[weather],
       ...kilometres.flatMap((what,i)=>[...(hour==='evening'&&i===late?['NIGHT']:hour==='morning'&&i===bright?['DAY']:[]),...what,...(i<9?['STONE']:[]),...(vaults.includes(i)?['VAULT']:[]),...(i===wheel?['cartwheel']:i===trick?[joy]:[]),...(i===wind&&kilometres[i+1]?.[0]!=='urgent'&&!what.includes('FAR')?['FAR']:[]),...about(i)]),'LAST','CROWD','sprint',
       ...(stopLate?['FINISH',...pick('finish',AFTER.finish),'forgotStop','STOP']:['FINISH','STOP',...pick('finish',AFTER.finish)]),...(random()<.65?some('cool',AFTER.cool,2):[]),
       // The shower belongs to the finish, everything else comes after it.
-      'shower','PEOPLE',...(early?[]:['COFFEE']),...choice('rest',AFTER.rest),...(!fine||random()<.5?['house',...(random()<.5?['kiss']:[]),...(random()<.8?['LAUNDRY']:[]),...(missed?['draw']:[]),pick('home',AFTER.home)]:[...(missed?['draw']:[]),...choice('outside',AFTER.outside)]),'END'
+      'shower','PEOPLE',...(early?[]:['COFFEE']),...choice('rest',AFTER.rest),...(!fine||hour==='evening'||random()<.5?['house',...(random()<.5?['kiss']:[]),...(random()<.8?['LAUNDRY']:[]),...(missed?['draw']:[]),homeEnd]:[...(missed?['draw']:[]),...choice('outside',AFTER.outside)]),'END'
     ].filter((what,i,all)=>what!==all[i-1]).map(what=>what==='forgotStart'?pick('notice',NOTICE):what==='drone'?pick('drones',DRONES):what==='pram'?pick('prams',PRAMS):what);
   }
 
@@ -342,8 +354,8 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
   const BUILD=[1,.95,1.05,.92,1.02,.98];
   const overtaker=()=>behind(pick('runners',RUNNERS),88+random()*28,pick('build',BUILD)),oncoming=x=>person(x+90,pick('runners',RUNNERS),{v:-42-random()*26,left:true,size:pick('build',BUILD)});
   const mirrored=html=>'<g transform="scale(-1 1)">'+html+'</g>';
-  // Whoever throws and whoever measures, with the same clock.
-  const throwing=(x,name,far)=>{person(x+12,name,{shift:0});person(x+12+far,'judge',{left:true,shift:0});return far+60};
+  // Whoever throws and whoever judges behind the thrower, with the same clock.
+  const throwing=(x,name,far)=>{person(x+8,'judge',{shift:0});person(x+32,name,{shift:0});return far+68};
   // What a scene in a file of its own may use. `edge` is just out of the picture behind the hero, `close` a little nearer.
   const helpers={put,person,behind,throwing,overtaker,oncoming,mirrored,random,pick,some,BUILD,figs:FIGS,things:STORY_THINGS,get edge(){return X-heroX},get close(){return X-heroX*.8},get raining(){return raining}};
   const scene_=(name,x)=>STORY_RULES[name].scene(x,helpers);
@@ -403,6 +415,11 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
       const d=x-h.x;
       if(d<=0||d>=h.length)continue;
       if(h.bridge)return [17*Math.sin(d/h.length*Math.PI),0,1];
+      if(h.dip){
+        if(d<60)return [-d*.45,-1,1];
+        if(d<120)return [-27,0,1];
+        return [-(h.length-d)*.45,1,1];
+      }
       if(h.far){
         // From one depth to the next in waves, nowhere straight.
         const all=[1,...h.far,1],i=Math.min(all.length-2,Math.floor(d/h.bend)),q=(1-Math.cos((d/h.bend-i)*Math.PI))/2,size=all[i]+(all[i+1]-all[i])*q;
@@ -533,7 +550,7 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
     RECORD(){record={a:X}},
     STOP(){if(record)done.push({a:record.a,b:X});record=null},
     // It rains and snows only on the way. Whoever has arrived stays dry, and so does the home.
-    FINISH(){snowing=raining=0;end=Math.max(end,marks[0]+KILOMETRE*10-15);const x=place('finish',30);
+    FINISH(){snowing=raining=0;end=Math.max(end,marks[0]+KILOMETRE*10-15);const x=place(random()<.55?'finishBanner':'finish',30);
       // The landscape stays behind: from here on only what happens at the finish counts.
       things=things.filter(it=>{const later=it.land&&it.x>x-90&&!it.up;if(later)it.g.remove();return !later});
       const sign=things.at(-1);
@@ -598,6 +615,8 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
     PANEROLL(){const [x]=pane('glazierHigh','paneHigh');now={rush:FIGS.somersault,x:x-22,ms:RUSH.somersault}},
     // Below the old bridge. Its pillars stand in front.
     UNDERPASS(){makeRoom(230);const x=end+95;clear(x-84,168);put(x,STORY_THINGS.underpass,{front:true,wide:true,street:[-80,80],name:'underpass'});end=x+115;now={pass:x+86,then(){}}},
+    // An underpass where the path dips down below the road and climbs back up.
+    DIP(){makeRoom(220);const x=end+10,length=180;hills.push({x,length,dip:true});clear(x+15,length-30);put(x+length/2,STORY_THINGS.senke,{front:true,wide:true,street:[-86,86],name:'senke'});now={pass:x+length+6,then(){}};end=x+length+24},
     TOILET(){const x=free(X+110,125),hut=put(x,STORY_THINGS.toilet);end=Math.max(end,x+150);now={stop:FIGS.listen,x,ms:4200,during(t){visible=t<500||t>3500;hut.shake=t>900&&t<3000&&t%900<350?Math.sin(t/30):0}}},
     // Into the distance, where everything gets smaller and higher up, or towards the reader, where it gets bigger.
     FAR(){
@@ -616,7 +635,12 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
     // They stand along the way. What happens there comes next.
     LEMONADE(){const x=place('lemonade',80);person(x-1,'kid',{size:.7,back:true})},
     GROUP(){
-      for(const [away,size,name,shift] of [[-78,.88,'jog',250],[-40,1,'jogWoman',420],[42,.94,'jog',90],[80,1.04,'jogWoman',610]])person(X+away,name,{v:62,size,shift,group:true});
+      const pack=pick('pack',[
+        [[-86,.82],[-46,1.12],[42,.92],[84,1.04]],
+        [[-96,.96],[-54,.78],[38,1.10],[74,.88],[110,1.05]],
+        [[-82,1.14],[-40,.84],[44,1.02],[82,.78],[118,.95]]
+      ]);
+      for(const [away,size] of pack)person(X+away,pick('runners',RUNNERS),{v:62,size,shift:random()*900,group:true});
       now={rush:FIGS.jog,group:true,x:X,ms:6500};
     },
     // Every place with a width of its own: a stand, a sign, a church.
@@ -816,7 +840,7 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
   }
 
   // ---- Time ----
-  const ECLIPSE=16000;
+  const ECLIPSE=15000;
   const toward=(value,goal,most)=>value+Math.max(-most,Math.min(most,goal-value));
   function step(dt){
     opening+=dt;
@@ -889,7 +913,7 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
     const q=smooth(mix),next_=poseAt(fig,figTime);
     pose=from&&mix<1?next_.map((p,i)=>p.map((v,d)=>from[i][d]+(v-from[i][d])*q)):next_;
     // The poses for up and down bring half a step of height themselves.
-    lift+=(Math.max(0,height-(rise?8.5:0))-lift)*Math.min(1,dt/90);
+    lift+=((height<0?height:Math.max(0,height-(rise?8.5:0)))-lift)*Math.min(1,dt/90);
     // Whoever is slow does not stay in front of a hero who has stopped.
     const stay=now?.stop&&now.t;
     wait(dt);
@@ -995,7 +1019,7 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
     things=things.filter(it=>{
       if(it.x<left-Math.max(120,it.half||0)||it.v>0&&it.x>left+width+60||it.gone&&it.up<=0){it.g.remove();return false}
       // Everything grows out of the line. Above the ground it cannot come from below, there it gets bigger.
-      const [height,,size]=it.flat?[0,0,1]:heightAt(it.x),high=height>1,k=size*(high?smooth(it.up):1);
+      const [height,,size]=it.flat||it.name==='senke'?[0,0,1]:heightAt(it.x),high=height>1,k=size*(high?smooth(it.up):1);
       it.g.setAttribute('transform',`translate(${(it.x-left+(it.shake||0)).toFixed(1)} ${(-height+(high?0:(1-it.up)**2*RISE)).toFixed(1)})`+(k<1?` scale(${k.toFixed(3)})`:''));
       if(it.f){
         const at=time+it.shift,t=it.reverse?it.f.time-at%it.f.time:at,own=poseAt(it.f,t),calm=it.calm&&ON_FOOT.includes(it.f.name),rest=calm?poseAt(it.f.name==='joggling'?FIGS.juggler:FIGS.listen,time):it.rest&&poseAt(it.rest,t),busy=calm?1-it.calm:it.busy,joints=rest?rest.map((p,i)=>p.map((v,d)=>v+(own[i][d]-v)*busy)):own;
@@ -1011,7 +1035,7 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
       a=Math.max(a,left-20);b=Math.min(b,left+width+20,tip);
       if(b<=a)return '';
       const xs=[a,b];
-      for(const h of hills)for(let d=0;d<=h.length;d+=h.bridge||h.far?10:1)if((h.bridge||h.far||[0,56,86,142].includes(d))&&h.x+d>a&&h.x+d<b)xs.push(h.x+d);
+      for(const h of hills)for(let d=0;d<=h.length;d+=h.bridge||h.far?10:1)if((h.bridge||h.far||(h.dip?[0,60,120,180]:[0,56,86,142]).includes(d))&&h.x+d>a&&h.x+d<b)xs.push(h.x+d);
       // An area instead of a stroke, so that it gets thinner in the distance.
       const edge=xs.sort((m,n)=>m-n).map(x=>{const [height,,size]=heightAt(x);return [(x-left).toFixed(1),GROUND-height,1.7*size]});
       return 'M'+edge.map(([x,y,w])=>x+' '+(y-w).toFixed(1)).join('L')+'L'+edge.reverse().map(([x,y,w])=>x+' '+(y+w).toFixed(1)).join('L')+'Z';

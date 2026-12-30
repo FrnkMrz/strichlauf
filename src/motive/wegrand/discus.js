@@ -14,11 +14,11 @@ motif('Diskuswerfen',{
       '2,-37 0,-29 0,-15 5,-22 8,-17 -5,-22 -4,-15 -2,-8 -4,0 4,-8 6,0',
       '2,-37 0,-29 0,-15 5,-22 8,-17 -5,-22 -4,-15 -2,-8 -4,0 4,-8 6,0'
     ],
-      air:'<g data-do="follow" data-j="1"><path d="M-4 1H4L3 12.5H-6Z" fill="#d6006e" stroke="#20242f" stroke-width="1.2" stroke-linejoin="round"/><path d="M-3.4 4H2.8L2.3 9.5H-4Z" fill="white" stroke="#20242f" stroke-width="0.8" stroke-linejoin="round"/></g><g data-do="follow" data-j="4"><g data-do="phase" data-t="3600" data-a="0" data-b="1800"><ellipse rx="5" ry="1.8" fill="#e8602c" stroke="#20242f" stroke-width="1.1"/></g></g><g data-do="along" data-t="3600" data-path="1800 17 -36 -12|2050 42 -48 -8|2300 66 -46 0|2550 86 -30 8|2800 102 -2 0|3500 106 -2 0"><ellipse rx="5" ry="1.8" fill="#e8602c" stroke="#20242f" stroke-width="1.1"/></g>'}
+      air:'<g data-do="follow" data-j="1"><path d="M-4 1H4L3 12.5H-6Z" fill="#d6006e" stroke="#20242f" stroke-width="1.2" stroke-linejoin="round"/><path d="M-3.4 4H2.8L2.3 9.5H-4Z" fill="white" stroke="#20242f" stroke-width="0.8" stroke-linejoin="round"/></g><g data-do="follow" data-j="4"><g data-do="phase" data-t="3600" data-a="0" data-b="1800"><ellipse rx="5" ry="1.8" fill="#e8602c" stroke="#20242f" stroke-width="1.1"/></g></g><g data-do="along" data-t="3600" data-path="1800 17 -36 -12|2050 64 -52 -8|2300 116 -54 0|2550 164 -38 8|2800 202 -2 0|3500 210 -2 0"><ellipse rx="5" ry="1.8" fill="#e8602c" stroke="#20242f" stroke-width="1.1"/></g>'}
   },
   rules:{
     DISCUS:{sights:1,weather:['sun','rain','mixed'],day:true,once:true,wide:true,
-      scene(x,{throwing}){throwing(x,'discus',128)}
+      scene(x,{throwing}){throwing(x,'discus',235)}
     }
   }
 });
