@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<title>Einbinden wie im README</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../dist/strichlauf.css">
+<div class="platz"><button type="button" class="strichlauf" id="lauf"></button></div>
+<script src="../dist/strichlauf.js"></script>
+<script>
+const wanted = new URLSearchParams(location.search);
+document.getElementById('lauf').hidden = wanted.has('versteckt');
+const lauf = strichlauf({strip: document.getElementById('lauf')});
+if (wanted.has('lauf')) lauf.restart(+wanted.get('lauf'));
+</script>
+</html>
