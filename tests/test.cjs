@@ -88,7 +88,7 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
   {
     const need={m:2,l:2,t:2,h:1,v:1,c:6,s:4,q:4,a:7,z:0},wrong=[];
     const page=await open('?lauf=1');
-    const drawings=await page.evaluate(()=>[...Object.entries({...STORY_FIGURES,...STORY_THINGS}).map(([name,it])=>[name,typeof it==='string'?it:(it.floor||'')+(it.air||'')]),...Object.entries(FIGURES).map(([name,it])=>[name,it.extra||''])]);
+    const drawings=await page.evaluate(()=>[...Object.entries({...STORY_FIGURES,...STORY_THINGS}).map(([name,it])=>[name,typeof it==='string'?it:(it.floor||'')+(it.air||'')]),...Object.entries(FIGURES).map(([name,it])=>[name,it.extra||'']),...COMBOS.all().map(c=>['combo_'+c.id,c.svg])]);
     assert(drawings.length>400);
     for(const [name,markup] of drawings)for(const [,d] of markup.matchAll(/ d="([^"]*)"/g))for(const [,letter,rest] of d.matchAll(/([a-df-z])([^a-df-z]*)/gi)){
       const numbers=rest.match(/-?(?:\d*\.\d+|\d+)/g)||[],count=need[letter.toLowerCase()];
@@ -342,6 +342,13 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
       say(m.rules.length+m.figures.length+m.things.length,m.file+': leer');
       say(/^(held|menschen|wegrand|landschaft|skylines|himmel)\/\w+$/.test(m.file),m.file+': falscher Ordner');
     }
+    // Every slapstick combo has valid weather, room, and fits inside the strip.
+    for(const c of COMBOS.all()){
+      say(c.weather?.length>0&&c.weather.every(kind=>kinds.includes(kind)),c.id+': Combo-Wetter fehlt');
+      say(number(c.at)&&c.at>0&&number(c.room)&&c.room>0,c.id+': Combo-Platz fehlt');
+      const b=box(c.svg);
+      say(b.y>=-61&&b.y+b.height<=6,c.id+': Combo ragt hinaus ('+b.y.toFixed(1)+')');
+    }
     svg.remove();
     return wrong;
   }),[]);
@@ -349,7 +356,7 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
   {
     const sources=require('../sources.cjs'),files=sources.motifs().map(name=>path.basename(name).toLowerCase());
     assert.equal(new Set(files).size,files.length);
-    const words=new Set((['regie.js','story.js'].map(sources.read).join(' ')+await page.evaluate(()=>Object.values(STORY_RULES).map(rules=>rules.scene).join(' '))).replace(/^\s*\/\/.*$/gm,'').match(/\w+/g)),spare=['strollWet','strollWomanWet','strollKidWet','skyline'];
+    const words=new Set((['regie.js','combos.js','story.js'].map(sources.read).join(' ')+await page.evaluate(()=>Object.values(STORY_RULES).map(rules=>rules.scene).join(' '))).replace(/^\s*\/\/.*$/gm,'').match(/\w+/g)),spare=['strollWet','strollWomanWet','strollKidWet','skyline'];
     assert.deepEqual((await page.evaluate(()=>Object.keys({...STORY_FIGURES,...STORY_THINGS}).filter(name=>!STORY_RULES[name.toUpperCase()]?.place&&!Object.keys(STORY_RULES[name]||{}).some(rule=>rule!=='shown'&&rule!=='foot')))).filter(name=>!words.has(name)&&!spare.includes(name)),[]);
   }
   // Every motif can be seen alone, comes into the picture in the very first round and ends. This runs every scene there is.
