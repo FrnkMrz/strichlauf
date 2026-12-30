@@ -173,7 +173,7 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
       check(all.filter(what=>what==='cartwheel').length===1&&at('cartwheel')>go&&at('cartwheel')<stop,'Rad');
       check(all.filter(what=>['somersault','handstand','twirl'].includes(what)).length===1,'Kunststück');
       check(all.filter(what=>what==='RECORD').length===all.filter(what=>what==='STOP').length,'Uhr');
-      check(['bed','eat','read',...all.includes('house')?[]:['deckchair','bench']].includes(all.at(-2)),'Ende');
+      check([...REGIE.AFTER.home,...all.includes('house')?[]:REGIE.AFTER.outside.map(s=>s.at(-1))].includes(all.at(-2)),'Ende');
     }
     for(const what of ['LIGHT','RED','GAP','CROSSING','BRIDGE','SIGNPOST','BAKERY','CHURCH','WATER','cup','drink','TOILET','behindTree','behindBush','FLOWERS','FAR','TUNNEL','SNACK','SNOW','NIGHT','kiss','pram','withDog','eat','bed','read','satellite','somersault','handstand','log','barrier','ZEBRA','BARRIER','XMAS','deckchair','house','WARDROBE','LONGJUMP','HIGHJUMP','POLEVAULT','HURDLES','CHAIR','HAMPER','LINE','SHOES','LEAP','VAULT','PANE','PANEROLL','UNDERPASS','LEMONADE','twirl','droneParcel','droneDrink','droneParty','pramTwin','pramJog','pramDog','limp','drone','bales','WEDDING','shower','phoneCall','phoneSearch','phoneDeep','pushup','burpee','haunted','PIZZA','DONER','GELATO','FLORIST','LAUNDRY','WIDE',...notice])if(!seen.has(what))wrong.push('nie: '+what);
     // Every weather gets its turn, and so do morning and evening.

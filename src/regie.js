@@ -2,7 +2,7 @@
 // Capital letters are places and events, small letters are what the figure itself does. Everything else about a motif stands in its own file in src/motive.
 const REGIE=(()=>{
   const BEFORE={
-    plan:['think','draw','heights','desk'],
+    plan:['think','draw','heights','desk','alarmClock','windowCheck','fillBottle','watchCharge'],
     warm:['lunge','toes','thigh','yoga','bend','arms','jack','sideLunge','knees','legSwing','buttKicks','shoulderRoll','hipCircle','calfStretch','lungeTwist','windmillStretch','ankleCircle','neckStretch','catCow','downDog','skaterHops','airRope','shadowBox'],
     strong:['squat','pushup','burpee','plank','sidePlank','climbers','tuckJump'],
     start:['press','forgotStart','satellite']
@@ -25,11 +25,11 @@ const REGIE=(()=>{
   };
   const AFTER={
     cool:['toes','thigh','bend','lunge','yoga','squat','sideLunge','pushup','shoulderRoll','hipCircle','calfStretch','lungeTwist','windmillStretch','ankleCircle','neckStretch','catCow','downDog'],
-    finish:[['selfie'],['won'],['cheer'],['BAND','dance']],
+    finish:[['selfie'],['won'],['cheer'],['medalJoy'],['toastGlass'],['BAND','dance']],
     rest:[['SNACK','sausage'],['SPAETI','drink'],['GELATO','cone'],['PIZZA','slice'],['DONER','kebab'],['WATER','drink'],['massage'],['massage'],['flat'],['WATER','drink','talk'],['WATER','banana']],
     // Not everybody goes home at once.
-    outside:[['deckchair'],['bench'],['WATER','drink','deckchair'],['SNACK','sausage','bench'],['deckchair','read']],
-    home:['eat','bed','read','eat','bed']
+    outside:[['deckchair'],['bench'],['hammock'],['WATER','drink','deckchair'],['SNACK','sausage','bench'],['deckchair','read']],
+    home:['eat','bed','read','eat','bed','watchTV','cookPan','catLap','laptopRoute','brushTeeth']
   };
   // CITY is a whole row of streets, one close to the next.
   // The landscape changes from region to region, so that what stands next to each other belongs together.
