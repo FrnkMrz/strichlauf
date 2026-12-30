@@ -355,8 +355,8 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
   const BUILD=[1,.95,1.05,.92,1.02,.98];
   const overtaker=()=>behind(pick('runners',RUNNERS),88+random()*28,pick('build',BUILD)),oncoming=x=>person(x+90,pick('runners',RUNNERS),{v:-42-random()*26,left:true,size:pick('build',BUILD)});
   const mirrored=html=>'<g transform="scale(-1 1)">'+html+'</g>';
-  // Whoever throws and whoever judges behind the thrower, with the same clock.
-  const throwing=(x,name,far)=>{person(x+8,'judge',{shift:0});person(x+32,name,{shift:0});return far+68};
+  // Whoever throws and whoever judges behind the thrower, with the same clock. Reserve the full flight & landing zone.
+  const throwing=(x,name,far)=>{person(x+8,'judge',{shift:0});person(x+32,name,{shift:0});put(x+32+far/2,'',{back:true,minor:true,room:far});return far+68};
   // What a scene in a file of its own may use. `edge` is just out of the picture behind the hero, `close` a little nearer.
   const helpers={put,person,behind,throwing,overtaker,oncoming,mirrored,random,pick,some,BUILD,figs:FIGS,things:STORY_THINGS,get edge(){return X-heroX},get close(){return X-heroX*.8},get raining(){return raining}};
   const scene_=(name,x)=>STORY_RULES[name].scene(x,helpers);
