@@ -1,0 +1,8 @@
+motif('Sägewerk',{
+  things:{
+    sawmill:'<path d="M-66 1V-24H-4V1Z" fill="#dfe2ea"/><path d="M-70-24-35-40 0-24Z" fill="#c3c7d0"/><path d="M-56-16H-14V1H-56Z" fill="white"/><g data-do="spin" data-x="-32" data-y="-9" data-r="9"><path d="M9.0 0.0L6.6 1.8L7.8 4.5L4.8 4.8L4.5 7.8L1.8 6.6L0.0 9.0L-1.8 6.6L-4.5 7.8L-4.8 4.8L-7.8 4.5L-6.6 1.8L-9.0 0.0L-6.6 -1.8L-7.8 -4.5L-4.8 -4.8L-4.5 -7.8L-1.8 -6.6L-0.0 -9.0L1.8 -6.6L4.5 -7.8L4.8 -4.8L7.8 -4.5L6.6 -1.8Z" fill="#8b90a0"/><circle cx="0" cy="0" r="1.8" fill="white"/></g><path d="M-62-6H12V1H-62Z" fill="#c3c7d0"/><circle cx="24" cy="-4" r="4.6" fill="#c3c7d0"/><circle cx="24" cy="-4" r="2.2" fill="#dfe2ea"/><circle cx="34" cy="-4" r="4.6" fill="#c3c7d0"/><circle cx="34" cy="-4" r="2.2" fill="#dfe2ea"/><circle cx="44" cy="-4" r="4.6" fill="#c3c7d0"/><circle cx="44" cy="-4" r="2.2" fill="#dfe2ea"/><circle cx="54" cy="-4" r="4.6" fill="#c3c7d0"/><circle cx="54" cy="-4" r="2.2" fill="#dfe2ea"/><circle cx="29" cy="-12" r="4.6" fill="#c3c7d0"/><circle cx="29" cy="-12" r="2.2" fill="#dfe2ea"/><circle cx="39" cy="-12" r="4.6" fill="#c3c7d0"/><circle cx="39" cy="-12" r="2.2" fill="#dfe2ea"/><circle cx="49" cy="-12" r="4.6" fill="#c3c7d0"/><circle cx="49" cy="-12" r="2.2" fill="#dfe2ea"/><circle cx="34" cy="-20" r="4.6" fill="#c3c7d0"/><circle cx="34" cy="-20" r="2.2" fill="#dfe2ea"/><circle cx="44" cy="-20" r="4.6" fill="#c3c7d0"/><circle cx="44" cy="-20" r="2.2" fill="#dfe2ea"/><path d="M10 1V-46M10-46 34-38M34-38V-28" fill="none" stroke="#c3c7d0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+  },
+  rules:{
+    sawmill:{half:72}
+  }
+});

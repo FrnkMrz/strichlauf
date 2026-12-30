@@ -1,0 +1,8 @@
+motif('Schwimmbad',{
+  things:{
+    pool:'<path d="M-50 1V-34M-38 1V-34M-50-8H-38M-50-16H-38M-50-24H-38" stroke="#dfe2ea" stroke-width="2.6"/><path d="M-54-29H-20" stroke="#dfe2ea" stroke-width="4" stroke-linecap="round"/><g data-do="dive" data-w="34" data-h="42"><g transform="translate(-24 -31)"><path d="M0-17V-9M0-17 4-23M0-17-4-23M0-9-2 0M0-9 2 0" fill="none" stroke="#c3c7d0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-22.5" r="3.4" fill="#c3c7d0"/></g></g><path d="M-22 1V-7H72V1Z" fill="#cfd8f7"/><path d="M-26 1V-9H-21V1ZM71 1V-9H76V1Z" fill="#dfe2ea"/><circle data-do="drop" data-x="-24" data-h="20" r="1.7" fill="#aab9f3"/><circle data-do="drop" data-x="-17" data-h="33" r="2" fill="#aab9f3"/><circle data-do="drop" data-x="-10" data-h="24" r="1.6" fill="#aab9f3"/><circle data-do="drop" data-x="-5" data-h="42" r="2.2" fill="#aab9f3"/><circle data-do="drop" data-x="1" data-h="30" r="1.7" fill="#aab9f3"/><circle data-do="drop" data-x="6" data-h="44" r="2" fill="#aab9f3"/><circle data-do="drop" data-x="11" data-h="26" r="1.8" fill="#aab9f3"/><circle data-do="drop" data-x="18" data-h="34" r="2" fill="#aab9f3"/><circle data-do="drop" data-x="26" data-h="21" r="1.6" fill="#aab9f3"/><path data-do="splash" d="M-4-8Q-7-15-12-17M9-8V-19M22-8Q25-15 30-17" fill="none" stroke="#aab9f3" stroke-width="2.6" stroke-linecap="round"/><g data-do="drift"><circle cx="50" cy="-9" r="3.4" fill="#c3c7d0"/><path d="M46-6 40-12 35-7" fill="none" stroke="#c3c7d0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>'
+  },
+  rules:{
+    pool:{half:76}
+  }
+});

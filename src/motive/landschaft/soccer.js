@@ -1,0 +1,8 @@
+motif('Fußballplatz',{
+  things:{
+    soccer:'<path d="M-84 1-74-6H74L84 1Z" fill="#dfe2ea" fill-opacity=".7"/><g transform="translate(-66 0) scale(-1 1)"><path d="M0 1V-27H13L18 1" fill="none" stroke="#dfe2ea" stroke-width="3" stroke-linejoin="round"/><path d="M5-26V1M10-26 11 1M0-18H15M0-9H16" stroke="#dfe2ea" stroke-width="1.2"/></g><g transform="translate(66 0) scale(1 1)"><path d="M0 1V-27H13L18 1" fill="none" stroke="#dfe2ea" stroke-width="3" stroke-linejoin="round"/><path d="M5-26V1M10-26 11 1M0-18H15M0-9H16" stroke="#dfe2ea" stroke-width="1.2"/></g><g transform="translate(-30 0)"><path d="M1-20 0-11M1-20 6-16M1-20-5-17M0-11-3-6-4 0M0-11 5-7 9-4" fill="none" stroke="#c3c7d0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="2" cy="-26" r="3.4" fill="#c3c7d0"/></g><g transform="translate(30 0) scale(-1 1)"><path d="M1-20 0-11M1-20 6-16M1-20-5-17M0-11-3-6-4 0M0-11 5-7 9-4" fill="none" stroke="#c3c7d0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="2" cy="-26" r="3.4" fill="#c3c7d0"/></g><g transform="translate(62 0) scale(-1 1)"><path d="M0-19V-11M0-19 6-23 9-28M0-19-6-23-9-28M0-11-5-5-5 0M0-11 5-5 5 0" fill="none" stroke="#c3c7d0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-25" r="3.4" fill="#c3c7d0"/></g><g transform="translate(-4 -3)"><path d="M0-20V-11M0-20 5-14M0-20-5-14M0-11-3 0M0-11 3 0" fill="none" stroke="#c3c7d0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-26" r="3.4" fill="#c3c7d0"/></g><g data-do="toss" data-w="42" data-h="5"><circle cx="-21" cy="-3" r="2.6" fill="white" stroke="#c3c7d0" stroke-width="1.6"/></g>'
+  },
+  rules:{
+    soccer:{half:84}
+  }
+});
