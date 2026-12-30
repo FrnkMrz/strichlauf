@@ -5,13 +5,13 @@
 
 | Kategorie | Anzahl |
 | --- | ---: |
-| Das Männchen | 150 |
-| Menschen | 123 |
-| Am Wegrand | 154 |
+| Das Männchen | 162 |
+| Menschen | 148 |
+| Am Wegrand | 162 |
 | Landschaft | 151 |
 | Skylines und Heimat-Silhouetten | 112 |
-| Himmel und Raketen | 12 |
-| **Gesamt** | **702** |
+| Himmel und Raketen | 15 |
+| **Gesamt** | **750** |
 
 ## Das Männchen
 
@@ -21,6 +21,7 @@
 - [Am Schreibtisch planen](../src/motive/held/desk.js): `desk`
 - [Ampel](../src/motive/held/light.js): `light`
 - [Anfersen](../src/motive/held/buttKicks.js): `buttKicks`
+- [Anstoßen im Ziel](../src/motive/held/toastGlass.js): `toastGlass`
 - [Armkreisen](../src/motive/held/arms.js): `arms`
 - [Auf dem Kilometerstein](../src/motive/held/statue.js): `statue`
 - [Auf der Bank](../src/motive/held/bench.js): `bench`
@@ -57,6 +58,7 @@
 - [Dusche](../src/motive/held/shower.js): `shower`, `curtain`
 - [Eis essen](../src/motive/held/cone.js): `cone`
 - [Es drückt](../src/motive/held/urgent.js): `urgent`
+- [Fernsehen auf dem Sofa](../src/motive/held/watchTV.js): `watchTV`
 - [Flach auf dem Boden](../src/motive/held/flat.js): `flat`
 - [Foto machen](../src/motive/held/photo.js): `photo`
 - [Frieren](../src/motive/held/freeze.js): `freeze`
@@ -78,6 +80,7 @@
 - [Hund läuft mit](../src/motive/held/withDog.js): `withDog`
 - [Hürdenlauf](../src/motive/held/hurdles.js): `hurdle`, `HURDLES`
 - [Im Bett](../src/motive/held/bed.js): `bed`
+- [In der Hängematte](../src/motive/held/hammock.js): `hammock`
 - [Ins Handy vertieft](../src/motive/held/phoneDeep.js): `phoneDeep`
 - [Jubeln](../src/motive/held/cheer.js): `cheer`
 - [Kaffeemaschine](../src/motive/held/coffee.js): `coffee`, `espresso`
@@ -99,10 +102,13 @@
 - [Liegestütze](../src/motive/held/pushup.js): `pushup`
 - [Limonade trinken](../src/motive/held/straw.js): `straw`
 - [Massage](../src/motive/held/massage.js): `massage`, `masseurWaits`, `masseur`, `tableSit`, `tableTurn`
+- [Medaille hochhalten](../src/motive/held/medalJoy.js): `medalJoy`
+- [Mit Katze im Sessel](../src/motive/held/catLap.js): `catLap`
 - [Nachdenken](../src/motive/held/think.js): `think`
 - [Nacken dehnen](../src/motive/held/neckStretch.js): `neckStretch`
 - [Oberschenkel dehnen](../src/motive/held/thigh.js): `thigh`
 - [Partydrohne](../src/motive/held/droneParty.js): `droneParty`
+- [Pasta kochen](../src/motive/held/cookPan.js): `cookPan`
 - [Pfütze](../src/motive/held/puddle.js): `puddle`
 - [Pizza essen](../src/motive/held/slice.js): `slice`
 - [Plaudern](../src/motive/held/talk.js): `talk`
@@ -133,6 +139,7 @@
 - [Start vergessen](../src/motive/held/forgotStart.js): `forgotStart`
 - [Stolpern](../src/motive/held/trip.js): `trip`
 - [Stopp vergessen](../src/motive/held/forgotStop.js): `forgotStop`
+- [Strecke am Laptop](../src/motive/held/laptopRoute.js): `laptopRoute`
 - [Strecke auf die Uhr laden](../src/motive/held/load.js): `load`
 - [Strecke zeichnen](../src/motive/held/draw.js): `draw`
 - [Strecksprung](../src/motive/held/tuckJump.js): `tuckJump`
@@ -140,10 +147,12 @@
 - [Telefonieren](../src/motive/held/phoneCall.js): `phoneCall`
 - [Toilettenhäuschen](../src/motive/held/toilet.js): `toilet`, `TOILET`
 - [Trinken](../src/motive/held/drink.js): `drink`
+- [Trinkflasche füllen](../src/motive/held/fillBottle.js): `fillBottle`
 - [Tunnel](../src/motive/held/tunnel.js): `mouth`, `hill`
 - [Überlegen](../src/motive/held/ponder.js): `ponder`
 - [Uhr drücken](../src/motive/held/press.js): `press`
 - [Uhr im Laufen drücken](../src/motive/held/pressRunning.js): `pressRunning`
+- [Uhr vom Ladegerät](../src/motive/held/watchCharge.js): `watchCharge`
 - [Unter der Glasscheibe durch](../src/motive/held/paneroll.js): `glazierHigh`, `paneHigh`
 - [Unterarmstütz](../src/motive/held/plank.js): `plank`
 - [Vom Gespenst verfolgt](../src/motive/held/haunted.js): `haunted`
@@ -152,12 +161,15 @@
 - [Warnschild](../src/motive/held/warning.js): `warning`, `WARNING`
 - [Waschmaschine](../src/motive/held/laundry.js): `washer`, `basket`
 - [Wasserstelle](../src/motive/held/water.js): `water`, `WATER`
+- [Wecker ausschalten](../src/motive/held/alarmClock.js): `alarmClock`
 - [Wegweiser](../src/motive/held/signpost.js): `signpost`, `SIGNPOST`
 - [Weitsprung](../src/motive/held/longJump.js): `longJump`, `sandpit`, `LONGJUMP`
 - [Werfen](../src/motive/held/toss.js): `toss`
+- [Wetter checken](../src/motive/held/windowCheck.js): `windowCheck`
 - [Windmühle (Dehnen)](../src/motive/held/windmillStretch.js): `windmillStretch`
 - [Winken](../src/motive/held/wave.js): `wave`
 - [Yoga](../src/motive/held/yoga.js): `yoga`
+- [Zähne putzen](../src/motive/held/brushTeeth.js): `brushTeeth`
 - [Zebrastreifen](../src/motive/held/zebra.js): `zebra`
 - [Zehen berühren](../src/motive/held/toes.js): `toes`
 - [Ziel](../src/motive/held/finish.js): `finish`
@@ -168,6 +180,8 @@
 
 ## Menschen
 
+- [Akkordeonspieler](../src/motive/menschen/accordion.js): `accordion`
+- [Am Kopf kratzen](../src/motive/menschen/headScratch.js): `headScratch`
 - [Angler](../src/motive/menschen/angler.js): `angler`
 - [Apfelesser](../src/motive/menschen/appleBite.js): `appleBite`
 - [Astronaut](../src/motive/menschen/astronaut.js): `astronaut`
@@ -175,29 +189,41 @@
 - [Balljongleur](../src/motive/menschen/soccerJuggle.js): `soccerJuggle`
 - [Banane](../src/motive/menschen/banana.js): `bananaRunner`, `banana`, `BANANA`
 - [Bank-Gitarrist](../src/motive/menschen/benchGuitar.js): `benchGuitar`
+- [Basketball dribbeln](../src/motive/menschen/bballDribble.js): `bballDribble`
 - [Bauarbeiter](../src/motive/menschen/worker.js): `worker`
+- [Beine baumeln lassen](../src/motive/menschen/wallDangle.js): `wallDangle`
 - [Blinder Läufer mit Begleitung](../src/motive/menschen/guide.js): `guide`, `blind`, `GUIDE`
 - [Blumenduft](../src/motive/menschen/flowerSmell.js): `flowerSmell`
+- [Bogenschütze](../src/motive/menschen/archer.js): `archer`
 - [Bollerwagen](../src/motive/menschen/handcart.js): `handcart`
 - [Brezel-Pause](../src/motive/menschen/benchPretzel.js): `benchPretzel`
+- [Buch auf Bank](../src/motive/menschen/benchBook.js): `benchBook`
 - [Bushaltestelle](../src/motive/menschen/bus.js): `bus`, `BUS`
 - [Dartspieler](../src/motive/menschen/dartPlayer.js): `dartPlayer`
 - [Daumen hoch](../src/motive/menschen/thumbsUp.js): `thumbsUp`
+- [Diabolo-Spieler](../src/motive/menschen/diabolo.js): `diabolo`
 - [Drachen steigen lassen](../src/motive/menschen/kite.js): `kite`
 - [Einrad](../src/motive/menschen/unicycle.js): `unicycle`, `UNICYCLE`
+- [Eis schlecken](../src/motive/menschen/iceLick.js): `iceLick`
 - [Eisfläche](../src/motive/menschen/ice.js): `ice`, `ICE`
 - [Eiskunstläufer](../src/motive/menschen/figureskater.js): `iceDancer`, `FIGURESKATER`
+- [Enten füttern](../src/motive/menschen/duckFeed.js): `duckFeed`
 - [Entgegenkommender Läufer](../src/motive/menschen/oncoming.js): `ONCOMING`
 - [Familie auf Rädern](../src/motive/menschen/bikefamily.js): `BIKEFAMILY`
 - [Familie beim Spaziergang](../src/motive/menschen/family.js): `stroll`, `strollWet`, `strollWoman`, `strollWomanWet`, `strollKid`, `strollKidWet`, `FAMILY`
+- [Floss-Tanz](../src/motive/menschen/flossDance.js): `flossDance`
 - [Fotograf](../src/motive/menschen/fotograf.js): `fotograf`
+- [Frisbee werfen](../src/motive/menschen/frisbeeThrow.js): `frisbeeThrow`
 - [Gähner](../src/motive/menschen/yawnStretch.js): `yawnStretch`
 - [Gärtner](../src/motive/menschen/gardener.js): `gardener`
 - [Gewichtheber](../src/motive/menschen/lifter.js): `lifter`
 - [Golfer](../src/motive/menschen/golfer.js): `golfer`
 - [Grillen](../src/motive/menschen/grill.js): `cook`, `grill`, `GRILL`
+- [Handstand am Weg](../src/motive/menschen/handstandHold.js): `handstandHold`
 - [Hula-Hoop](../src/motive/menschen/hoop.js): `hoop`
 - [Hütchenspieler](../src/motive/menschen/shellGame.js): `shellGame`, `decoy`, `lookout`, `SHELLGAME`
+- [Im Rucksack kramen](../src/motive/menschen/backpackDig.js): `backpackDig`
+- [In die Ferne zeigen](../src/motive/menschen/pointFar.js): `pointFar`
 - [Influencer](../src/motive/menschen/influencer.js): `influencer`, `ringlight`, `INFLUENCER`
 - [Inlineskater](../src/motive/menschen/skate.js): `skate`
 - [Jo-Jo](../src/motive/menschen/yoyo.js): `yoyo`
@@ -212,6 +238,7 @@
 - [Kinder mit Ball](../src/motive/menschen/kids.js): `ball`, `KIDS`
 - [Kindergartengruppe](../src/motive/menschen/kindergarten.js): `nursery`, `nurseryKid`, `KINDERGARTEN`
 - [Klatschen](../src/motive/menschen/clap.js): `clap`
+- [Kreuzworträtsel](../src/motive/menschen/benchCrossword.js): `benchCrossword`
 - [Kuhglocke](../src/motive/menschen/bell.js): `bell`
 - [La-Ola-Welle](../src/motive/menschen/laola.js): `ola`, `LAOLA`
 - [Landwirt](../src/motive/menschen/farmer.js): `farmer`
@@ -242,10 +269,12 @@
 - [Mittagsschlaf](../src/motive/menschen/benchNap.js): `benchNap`
 - [Moderator](../src/motive/menschen/moderator.js): `moderator`
 - [Mönch](../src/motive/menschen/moench.js): `moench`
+- [Moonwalk](../src/motive/menschen/moonwalk.js): `moonwalk`
 - [Noch ein Läufer entgegen](../src/motive/menschen/towards.js): `TOWARDS`
 - [Nordic Walking](../src/motive/menschen/poles.js): `poles`
 - [Oma und Opa](../src/motive/menschen/grandparents.js): `grandpa`, `grandma`, `GRANDPARENTS`
 - [Ordnungsamt](../src/motive/menschen/ordnungsamt.js): `ordnungsamt`
+- [Pantomime in Box](../src/motive/menschen/mimeBox.js): `mimeBox`
 - [Picknick](../src/motive/menschen/picnicSit.js): `picnicSit`
 - [Pilger](../src/motive/menschen/pilger.js): `pilger`
 - [Pogo-Stick](../src/motive/menschen/pogoBounce.js): `pogoBounce`
@@ -255,11 +284,14 @@
 - [Radrennen, großes Feld](../src/motive/menschen/peloton.js): `PELOTON`
 - [Rennradfahrer](../src/motive/menschen/racer.js): `racer`
 - [Rückwärtsläufer](../src/motive/menschen/backwards.js): `BACKWARDS`
+- [Saxophonist](../src/motive/menschen/saxophone.js): `saxophone`
 - [Schach](../src/motive/menschen/chess.js): `chess`, `CHESS`
 - [Schild hochhalten](../src/motive/menschen/sign.js): `sign`
+- [Schirm aufklappen](../src/motive/menschen/umbrellaFlip.js): `umbrellaFlip`
 - [Schlitten](../src/motive/menschen/sled.js): `sled`, `SLED`
 - [Schneeballschlacht](../src/motive/menschen/snowball.js): `snowball`, `SNOWBALL`
 - [Schnellerer Läufer](../src/motive/menschen/faster.js): `FASTER`
+- [Schornsteinfeger](../src/motive/menschen/chimneySweep.js): `chimneySweep`
 - [Schuhplattler](../src/motive/menschen/schuhplattler.js): `schuhplattler`
 - [Schweißer](../src/motive/menschen/schweisser.js): `schweisser`
 - [Seifenblasen](../src/motive/menschen/bubbles.js): `bubbles`, `BUBBLES`
@@ -268,11 +300,15 @@
 - [Skater unterwegs](../src/motive/menschen/skater.js): `SKATER`
 - [Skizzenzeichner](../src/motive/menschen/benchSketch.js): `benchSketch`
 - [Slackline](../src/motive/menschen/slackliner.js): `slackliner`
+- [Sonne genießen](../src/motive/menschen/sunBask.js): `sunBask`
 - [Spielplatz](../src/motive/menschen/playground.js): `swing`, `slide`, `PLAYGROUND`
 - [Staffel](../src/motive/menschen/relay.js): `RELAY`
 - [Stelzenläufer](../src/motive/menschen/stilts.js): `stilts`, `STILTS`
+- [Stepptanz](../src/motive/menschen/tapDance.js): `tapDance`
 - [Streicher](../src/motive/menschen/strings.js): `violin`, `bass`, `STRINGS`
+- [Stricken auf Bank](../src/motive/menschen/benchKnit.js): `benchKnit`
 - [Superheld](../src/motive/menschen/superhero.js): `hero`, `SUPERHERO`
+- [Tamburin-Tänzer](../src/motive/menschen/tambourine.js): `tambourine`
 - [Tibetischer Mönch](../src/motive/menschen/tibetMoench.js): `tibetMoench`
 - [Tretroller](../src/motive/menschen/scooter.js): `scooter`, `SCOOTER`
 - [Trickradfahrer](../src/motive/menschen/wheelie.js): `trick`, `wheelie`, `WHEELIE`
@@ -283,6 +319,7 @@
 - [Turner am Reck](../src/motive/menschen/reckTurner.js): `reckTurner`
 - [Twist-Tänzer](../src/motive/menschen/twistDance.js): `twistDance`
 - [Überholender Läufer](../src/motive/menschen/overtaker.js): `OVERTAKER`
+- [Ungeduldig auf die Uhr schauen](../src/motive/menschen/watchLook.js): `watchLook`
 - [Wanderer](../src/motive/menschen/hike.js): `hike`
 - [Wandergeselle](../src/motive/menschen/wandergeselle.js): `wandergeselle`
 - [Wolkenbeobachter](../src/motive/menschen/cloudGazer.js): `cloudGazer`
@@ -318,6 +355,7 @@
 - [Burg](../src/motive/wegrand/castle.js): `castle`
 - [Camping mit Wohnwagen](../src/motive/wegrand/camping.js): `awning`, `CAMPING`
 - [Cowboy auf Pferd](../src/motive/wegrand/cowboy.js): `cowboy`, `COWBOY`
+- [Curling](../src/motive/wegrand/curling.js): `curling`, `CURLING`
 - [Cybercab](../src/motive/wegrand/cybercab.js): `cybercab`
 - [Demonstration](../src/motive/wegrand/demo.js): `protest`, `DEMO`
 - [Diskuswerfen](../src/motive/wegrand/discus.js): `discus`, `DISCUS`
@@ -329,6 +367,7 @@
 - [Englische Telefonzelle](../src/motive/wegrand/telefonzelleUk.js): `telefonzelleUk`
 - [Enten](../src/motive/wegrand/ducks.js): `ducks`
 - [Eule](../src/motive/wegrand/owl.js): `owl`
+- [Fecht-Duell](../src/motive/wegrand/fencer.js): `fencer`, `FENCER`
 - [Feuerwehrauto](../src/motive/wegrand/fire.js): `fire`
 - [Feuerwehreinsatz bei Nacht](../src/motive/wegrand/nightcall.js): `fireman`, `nightcall`, `NIGHTCALL`
 - [Feuerwehrhaus](../src/motive/wegrand/firehouse.js): `firehouse`
@@ -351,6 +390,7 @@
 - [Handyladen](../src/motive/wegrand/handyladen.js): `handyladen`
 - [Hase](../src/motive/wegrand/rabbit.js): `rabbit`
 - [Heißluftballon](../src/motive/wegrand/hotAir.js): `hotAir`
+- [Hochrad](../src/motive/wegrand/pennyFarthing.js): `pennyFarthing`
 - [Hochzeit](../src/motive/wegrand/wedding.js): `bride`, `groom`, `heart`, `WEDDING`
 - [Holzspalter](../src/motive/wegrand/holzspalter.js): `holzspalter`
 - [Holzstoß](../src/motive/wegrand/woodpile.js): `woodpile`
@@ -374,7 +414,9 @@
 - [Laubhaufen](../src/motive/wegrand/leafPile.js): `leafPile`
 - [Leitkegel](../src/motive/wegrand/trafficCone.js): `trafficCone`
 - [Leuchtturm](../src/motive/wegrand/lighthouse.js): `lighthouse`
+- [Lieferroboter](../src/motive/wegrand/deliveryBot.js): `deliveryBot`
 - [Limonadenstand](../src/motive/wegrand/lemonade.js): `lemonade`, `LEMONADE`
+- [Mähroboter](../src/motive/wegrand/mowerBot.js): `mowerBot`
 - [Marktbrunnen](../src/motive/wegrand/fountainMarket.js): `fountainMarket`
 - [Maulwurf](../src/motive/wegrand/mole.js): `mole`
 - [Meer](../src/motive/wegrand/sea.js): `sea`
@@ -407,6 +449,7 @@
 - [Schneemann](../src/motive/wegrand/snowman.js): `snowman`, `SNOWMAN`
 - [Schneemobil](../src/motive/wegrand/snowmobile.js): `snowmobile`, `SNOWMOBILE`
 - [Schneepflug](../src/motive/wegrand/plough.js): `plough`, `PLOUGH`
+- [Schwanen-Tretboot](../src/motive/wegrand/swanBoat.js): `swanBoat`, `SWANBOAT`
 - [Simson-Roller](../src/motive/wegrand/simson.js): `simson`
 - [Skateboard am Weg](../src/motive/wegrand/skateboardPark.js): `skateboardPark`
 - [Späti](../src/motive/wegrand/spaeti.js): `spaeti`, `SPAETI`
@@ -419,7 +462,9 @@
 - [Straßenwalze](../src/motive/wegrand/strassenwalze.js): `strassenwalze`
 - [Surfer](../src/motive/wegrand/surfer.js): `surfer`, `SURFER`
 - [SUV](../src/motive/wegrand/suv.js): `suv`
+- [Tandem-Rad](../src/motive/wegrand/tandemBike.js): `tandemBike`
 - [Tankstelle](../src/motive/wegrand/gas.js): `gasstation`, `GAS`
+- [Tauziehen](../src/motive/wegrand/tugOfWar.js): `tugOfWar`, `TUGOFWAR`
 - [Taxi](../src/motive/wegrand/taxi.js): `taxi`
 - [Taxistand](../src/motive/wegrand/taxistand.js): `taxistand`
 - [Teermaschine](../src/motive/wegrand/teermaschine.js): `teermaschine`
@@ -724,6 +769,8 @@
 - [Düsenflugzeug](../src/motive/himmel/jet.js): `jet`
 - [Fallschirmspringer](../src/motive/himmel/fallschirmspringer.js): `fallschirmspringer`
 - [Fangturm](../src/motive/himmel/catcher.js): `catcher`
+- [Gleitschirm](../src/motive/himmel/paraglider.js): `paraglider`
+- [Hängegleiter](../src/motive/himmel/hangGlider.js): `hangGlider`
 - [Hubschrauber](../src/motive/himmel/heli.js): `heli`
 - [Kunstflug](../src/motive/himmel/aerobat.js): `aerobat`
 - [Kunstflug mit Schrauben](../src/motive/himmel/aerobatRoll.js): `aerobatRoll`
@@ -732,3 +779,4 @@
 - [Rakete mit landender Stufe](../src/motive/himmel/falcon.js): `falcon`
 - [Segelflugzeug](../src/motive/himmel/glider.js): `glider`
 - [Starship](../src/motive/himmel/starship.js): `starship`
+- [Zeppelin](../src/motive/himmel/zeppelin.js): `zeppelin`
