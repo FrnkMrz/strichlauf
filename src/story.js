@@ -633,7 +633,8 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
     if(single||!running||!marks.length||X<marks[0]+KILOMETRE*1.5||told.at(-1)==='urgent'||told.includes('FINISH')||met_()){alone=0;return}
     if((alone+=dt)>3000){alone=-4000;scene++;overtaker()}
   };
-  let lonely=0,launch=0,rockets=0,flights=0,landing=0,landings=0;
+  const isCity=place=>place.some(name=>/^sky[A-Z]/.test(name));
+  let cities=0,lonely=0,launch=0,rockets=0,flights=0,landing=0,landings=0;
   const company=o=>!o.land&&!o.sky&&!o.grove&&!o.flat&&Math.abs(o.v)<40;
   function fill(dt){
     if(single||(lonely-=dt)>0||crowd(-60,330)>2||!running||!marks.length||X<marks[0]+KILOMETRE*.55||told.at(-1)==='urgent'||told.includes('FINISH'))return;
@@ -737,7 +738,7 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
   };
   function begin(){
     for(const it of things)it.g.remove();
-    things=[];hills=[];done=[];missed=[];streets=[];region=[];marks=[];nextFlight=9000+random()*14000;alone=0;lampOn=lamp=0;lonely=0;red=null;launch=random()<.7?2+random()*6:0;eclipse=eclipses=0;eclipseAt=random()<.6?3.2+random()*3:0;rockets=0;landing=landings=0;resting=new Set([...PEOPLE.run,...SIGHTS].filter(name=>(BIG.has(name.toLowerCase())||moves(name)&&!DRIVE[name]&&!ROAM[name])&&random()<.42));run=seconds=0;lost=repaired=false;lap=lapTime=0;laps=[];record=null;plan=[];told=[];met=[];now=null;
+    things=[];hills=[];done=[];missed=[];streets=[];region=[];marks=[];nextFlight=9000+random()*14000;alone=0;lampOn=lamp=0;lonely=0;red=null;launch=random()<.7?2+random()*6:0;eclipse=eclipses=cities=0;eclipseAt=random()<.6?3.2+random()*3:0;rockets=0;landing=landings=0;resting=new Set([...PEOPLE.run,...SIGHTS].filter(name=>(BIG.has(name.toLowerCase())||moves(name)&&!DRIVE[name]&&!ROAM[name])&&random()<.42));run=seconds=0;lost=repaired=false;lap=lapTime=0;laps=[];record=null;plan=[];told=[];met=[];now=null;
     X=0;end=0;grove=200;tip=-heroX-10;tipOn=1;up=0;upTo=1;speed=0;lift=0;running=false;visible=true;part='before';
     gait=FIGS.walk;become(gait);from=null;opening=0;closing=0;arrived=false;snowing=0;snow=0;raining=0;wet=0;sunny=0;hatOn=0;night=0;
     if(!single)return;
@@ -969,7 +970,10 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
     if(edge>grove){
       if(!streets.length&&!region.length){
         if(single?.land)region=[single.land];else{
-        const kind=weather==='winter'?'WINTER':weather==='rain'||random()<(weather==='sun'?.4:.7)?'REGIONS':'WARM',place=pick(kind,{WINTER,REGIONS,WARM}[kind]);
+        const kind=weather==='winter'?'WINTER':weather==='rain'||random()<(weather==='sun'?.4:.7)?'REGIONS':'WARM',places={WINTER,REGIONS,WARM}[kind];
+        // One group of cities per run at most: the others wait in their own bag for the next runs, and woods and villages keep their place.
+        const abroad=!cities&&random()<.25&&places.some(isCity),place=pick(kind+(abroad?' city':''),places.filter(place=>isCity(place)===abroad));
+        if(abroad)cities++;
         region=place.length>3?[...some('region '+place[0]+place[1],place,3)]:[...place];
         }
       }
