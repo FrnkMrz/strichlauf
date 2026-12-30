@@ -349,7 +349,7 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
     const words=new Set((['regie.js','story.js'].map(sources.read).join(' ')+await page.evaluate(()=>Object.values(STORY_RULES).map(rules=>rules.scene).join(' '))).replace(/^\s*\/\/.*$/gm,'').match(/\w+/g)),spare=['strollWet','strollWomanWet','strollKidWet','skyline'];
     assert.deepEqual((await page.evaluate(()=>Object.keys({...STORY_FIGURES,...STORY_THINGS}).filter(name=>!STORY_RULES[name.toUpperCase()]?.place&&!Object.keys(STORY_RULES[name]||{}).some(rule=>rule!=='shown'&&rule!=='foot')))).filter(name=>!words.has(name)&&!spare.includes(name)),[]);
   }
-  // Every motif can be seen alone, comes into the picture and ends. This runs every scene there is.
+  // Every motif can be seen alone, comes into the picture in the very first round and ends. This runs every scene there is.
   assert.deepEqual(await page.evaluate(()=>{
     if(story.playing)document.getElementById('story').click();
     const wrong=[],never=[];
@@ -357,7 +357,7 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
       const drawn=[...m.figures,...m.things];
       if(![...m.rules,...drawn].some(name=>story.show(name))){never.push(m.file);continue}
       let hit=false,ended=false;
-      for(let i=0,s;i<130&&!(hit&&ended);i++){
+      for(let i=0,s;i<130&&!ended;i++){
         s=story.advance(500);
         hit||=drawn.some(name=>s.near.includes(name))||!drawn.length&&s.met.length>0||m.rules.some(rule=>s.told.includes(rule))||s.rockets>0&&drawn.includes(s.ship)||s.landings>0&&drawn.includes(s.ship==='falcon'?'capsule':'catcher');
         ended||=s.told.includes('END');
