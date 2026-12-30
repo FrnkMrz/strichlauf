@@ -48,8 +48,13 @@ requestAnimationFrame(function tick(now){
 function choose(card){
   for(const other of cards)other.button.setAttribute('aria-pressed',other===card);
   const {motif}=card,shown=names(motif).some(name=>story.show(name)),more=rules(motif);
-  // Without motion there is a picture of the right moment instead.
-  if(shown&&!story.playing)for(let i=0;i<80;i++)if(story.advance(400).near.some(name=>motif.figures.includes(name)||motif.things.includes(name))){story.advance(2400);break}
+  // Without motion there is a picture of the right moment instead, never overshooting fast motifs like the jet.
+  const has=s=>s.near.some(name=>motif.figures.includes(name)||motif.things.includes(name));
+  if(shown&&!story.playing)for(let i=1;i<=160;i++)if(has(story.advance(200))){
+    let stay=0;while(stay<12&&has(story.advance(200)))stay++;
+    if(stay<12){names(motif).some(name=>story.show(name));story.advance((i+Math.floor(stay/2))*200)}
+    break;
+  }
   $('about').textContent=`${motif.title}${more?' – '+more:''} – src/motive/${motif.file}.js${shown?'':' – kommt nicht einzeln vor'}`;
 }
 
