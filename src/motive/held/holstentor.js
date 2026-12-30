@@ -1,0 +1,6 @@
+// Two round towers of brick with pointed roofs and a stepped gable between them. Behind it lies the north with its dykes.
+motif('Start am Holstentor',{
+  things:{
+    holstentor:'<path d="M-17 1V-33H-14V-38H-9V-43H-4V-47H4V-43H9V-38H14V-33H17V1Z" fill="#b5523b" stroke="#20242f" stroke-width="1.3" stroke-linejoin="round"/><path d="M-46 1V-34H-17V1ZM17 1V-34H46V1Z" fill="#b5523b" stroke="#20242f" stroke-width="1.4"/><path d="M-49-34-31.5-59-14-34ZM14-34 31.5-59 49-34Z" fill="#5d6675" stroke="#20242f" stroke-width="1.4" stroke-linejoin="round"/><path d="M-45-24H-18M-45-12H-18M18-24H45M18-12H45" stroke="#8f3c2a" stroke-width="1.6"/><path d="M-41-26V-31M-34-26V-31M-28-26V-31M-22-26V-31M22-26V-31M28-26V-31M34-26V-31M41-26V-31M-38-14V-19M-31.5-14V-19M-25-14V-19M25-14V-19M31.5-14V-19M38-14V-19M-6-36V-40M0-36V-42M6-36V-40" stroke="#20242f" stroke-width="2" stroke-linecap="round"/><path d="M-10 1V-10Q-10-20 0-20 10-20 10-10V1Z" fill="white" stroke="#20242f" stroke-width="1.4"/><rect x="-20" y="-33" width="40" height="11" rx="1" fill="#3a45d6" stroke="#20242f" stroke-width="1.4"/><text x="0" y="-24.6" text-anchor="middle" font-size="8.4" font-weight="800" letter-spacing="1.4" fill="white">START</text>'
+  }
+});

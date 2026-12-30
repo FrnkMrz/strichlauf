@@ -289,7 +289,15 @@ COFFEE(){
 
 ### H. Am Himmel
 
-Blasse Zeichnung um `y=-30` bis `-50`. Regel `sky` mit dem Tempo. Himmelsdinge warten nie an einer Ampel und kommen nicht bei Regen oder Schnee. Einmalige Ereignisse wie Raketen und die Sonnenfinsternis haben eigene Stellen bei `launch`, `landing` und `eclipse`. Sie sind als Vorbild gedacht, nicht zum Vermehren.
+Blasse Zeichnung um `y=-30` bis `-50`. Regel `sky` mit dem Tempo. Mit `deep` fliegt es mal nah und groß, mal weit weg, dann klein, blass und langsam. Der Wert ist die Oberkante der Zeichnung, etwa `deep:-39`. Himmelsdinge warten nie an einer Ampel und kommen nicht bei Regen oder Schnee. Einmalige Ereignisse wie Raketen und die Sonnenfinsternis haben eigene Stellen bei `launch`, `landing` und `eclipse`. Sie sind als Vorbild gedacht, nicht zum Vermehren.
+
+### I. Start und Ziel
+
+Ein Tor ist ein Ding im Ordner `held`, höchstens 50 zu jeder Seite breit und 59 hoch, in der Mitte offen. Es steht in `LINES` in `src/regie.js`, immer als Paar aus Start und Ziel:
+
+- `after`: Landschaft rund um den Start, beginnend mit dem Ort des Tors. `before`: Landschaft auf dem letzten Kilometer vor dem Ziel, etwa sieben Stücke.
+- `weather`: nur Wetter, zu dem die Landschaft passt.
+- Berühmte Tore gibt es nur mit ihrer Landschaft. Eine Stadt darin zählt als die eine Städtegruppe des Laufs. Deshalb hat ein Paar nur an einem Ende ein berühmtes Tor.
 
 ## 5. Regeln, die immer zu prüfen sind
 

@@ -211,7 +211,7 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
         if(s.red)red++;
         check(!s.moving,'geht bei Rot');
         check(!s.stuck,'Flugzeug wartet');
-        for(const [n,x] of s.flying){check(!(n in flown)||x>flown[n],'Flugzeug bleibt stehen');flown[n]=x}
+        for(const [n,x] of s.flying){const [at,way]=flown[n]||[];if(n in flown)check(x!==at&&(!way||Math.sign(x-at)===way),'Flugzeug bleibt stehen');flown[n]=[x,n in flown?Math.sign(x-at):0]}
         check(s.waiting<4,'Stau: '+s.waiting);
         // Room for everybody: seldom more than four scenes in sight, and nobody stands inside somebody else.
         if(s.part==='run'){sights++;if(s.crowd>4)full++;if(s.crossed.length)mixed++}
@@ -309,7 +309,7 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
     const number=v=>Number.isFinite(v),yes=v=>v===true,known=v=>v in R||v in F||v in I.EVENTS,kinds=['sun','rain','winter','mixed'];
     const RULES={people:number,sights:number,dark:number,before:number,after:number,weather:v=>Array.isArray(v)&&v.length>0&&v.every(kind=>kinds.includes(kind)),
       day:yes,once:yes,wide:yes,group:yes,moves:yes,slow:yes,foot:yes,runner:yes,faces:yes,litter:yes,halt:yes,jump:yes,vault:yes,leap:yes,notice:yes,wear:yes,ten:yes,drone:yes,pram:yes,
-      walk:number,drive:number,roam:number,sky:number,half:number,rush:number,speed:number,ms:number,place:v=>number([v].flat()[0]),over:v=>v.length===2&&v.every(number),beside:v=>Object.entries(v).every(([place,away])=>place in I.EVENTS&&number(away)),shown:v=>known(v)||v in REGIE.RUN,scene:v=>typeof v==='function'};
+      walk:number,drive:number,roam:number,sky:number,deep:v=>v<0&&v>=-60,half:number,rush:number,speed:number,ms:number,place:v=>number([v].flat()[0]),over:v=>v.length===2&&v.every(number),beside:v=>Object.entries(v).every(([place,away])=>place in I.EVENTS&&number(away)),shown:v=>known(v)||v in REGIE.RUN,scene:v=>typeof v==='function'};
     for(const [name,rules] of Object.entries(R)){
       for(const [rule,value] of Object.entries(rules))say(RULES[rule]?.(value),`${name}: Regel ${rule} gibt es nicht oder ihr Wert stimmt nicht`);
       // Who comes along the way needs a scene or a drawing.
@@ -371,7 +371,41 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
     // Afterwards ordinary runs are as they were.
     story.restart(7);const before=story.advance(90000).told.join();story.show('BANK');story.restart(7);if(story.advance(90000).told.join()!==before)wrong.push('Lauf nach der Vorschau anders');
     return [wrong,never];
-  }),[['held/run: nicht zu sehen'],['held/finish','skylines/skyline']]);
+  }),[['held/run: nicht zu sehen'],['skylines/skyline']]);
+  // Start and finish belong together, all of them get their turn, and the landscape is the one its gate belongs to.
+  assert.deepEqual(await page.evaluate(()=>{
+    const wrong=[],lines=new Set(),city={brandenburg:'skyBerlin',yongdingmen:'skyPeking',torii:'skyKyoto',holstentor:'deich',felsbogen:'canyonStufen',triumphbogen:'skyParis',goldrahmen:'skyDubai',baliTor:'vulkan'};
+    for(let seed=1;seed<=90&&lines.size<REGIE.LINES.length;seed++){
+      story.restart(seed);
+      let s=story.advance(9000);
+      const line=s.line.join('-'),gate=s.line.find(name=>city[name]),fresh=!lines.has(line);
+      lines.add(line);
+      if(!REGIE.LINES.some(l=>l.start===s.line[0]&&l.finish===s.line[1]))wrong.push(line+': gehört nicht zusammen');
+      if(!gate||!fresh)continue;
+      let seen=false;
+      for(let i=0;i<1400&&!s.told.includes('END');i++){
+        s=story.advance(500);
+        const stones=s.told.filter(what=>what==='STONE').length;
+        if(s.near.includes(city[gate])&&(s.line[1]===gate?stones===9:stones<2))seen=true;
+      }
+      if(!seen)wrong.push(gate+': ohne '+city[gate]);
+      if(s.weather==='winter')wrong.push(gate+' im Winter');
+    }
+    for(const l of REGIE.LINES)if(!lines.has(l.start+'-'+l.finish))wrong.push(l.start+'-'+l.finish+': kommt nie');
+    return wrong;
+  }),[]);
+  // The flag only goes up when it has landed, and everybody has time to look at it before the next throw.
+  assert.deepEqual(await page.evaluate(()=>{
+    const {FIGS,poseAt}=story.inside,wrong=[],judge=FIGS.judge,raised=t=>poseAt(judge,t)[4][1]<-24;
+    for(const name of ['shotPut','discus','javelin']){
+      const f=FIGS[name],path=f.air.match(/data-path="([^"]+)"/)[1].split('|').map(at=>at.split(' ').map(Number)),landed=path.at(-2)[0];
+      if(f.time!==judge.time)wrong.push(name+': andere Uhr als der Kampfrichter');
+      for(let t=0;t<=landed;t+=50)if(raised(t)){wrong.push(name+': Fahne vor der Landung');break}
+      if(!raised(landed+1000))wrong.push(name+': keine Fahne');
+      if(raised(f.time-1000))wrong.push(name+': keine Pause');
+    }
+    return wrong;
+  }),[]);
   // At most one group of cities per run, so that woods and villages keep their place. In the long run there are several.
   {
     const cities=await page.evaluate(()=>{
