@@ -7,10 +7,10 @@
 | --- | ---: |
 | Das Männchen | 150 |
 | Menschen | 110 |
-| Am Wegrand | 144 |
+| Am Wegrand | 142 |
 | Landschaft | 106 |
 | Skylines und Heimat-Silhouetten | 112 |
-| Himmel und Raketen | 9 |
+| Himmel und Raketen | 11 |
 | **Gesamt** | **631** |
 
 ## Das Männchen
@@ -306,7 +306,6 @@
 - [Demonstration](../src/motive/wegrand/demo.js): `protest`, `DEMO`
 - [Diskuswerfen](../src/motive/wegrand/discus.js): `discus`, `DISCUS`
 - [Dönerstand](../src/motive/wegrand/doner.js): `doner`, `DONER`
-- [Doppeldecker mit Banner](../src/motive/wegrand/doppeldecker.js): `doppeldecker`
 - [Driving Range](../src/motive/wegrand/drivingRange.js): `drivingRange`
 - [Eimer](../src/motive/wegrand/bucket.js): `bucket`
 - [Eisbär](../src/motive/wegrand/polar.js): `polar`, `POLAR`
@@ -332,7 +331,7 @@
 - [Gespenstergruppe](../src/motive/wegrand/ghosts.js): `ghosts`, `GHOSTS`
 - [Glasfaserbaustelle](../src/motive/wegrand/fibre.js): `fibre`, `FIBRE`
 - [Glühweinstand](../src/motive/wegrand/mulled.js): `mulled`, `MULLED`
-- [Hafen mit Kreuzfahrtschiff](../src/motive/wegrand/kreuzfahrtschiff.js): `kreuzfahrtschiff`
+- [Hafen mit Kreuzfahrtschiff](../src/motive/wegrand/kreuzfahrtschiff.js): `kreuzfahrtschiff`, `KREUZFAHRTSCHIFF`
 - [Handyladen](../src/motive/wegrand/handyladen.js): `handyladen`
 - [Hase](../src/motive/wegrand/rabbit.js): `rabbit`
 - [Heißluftballon](../src/motive/wegrand/hotAir.js): `hotAir`
@@ -363,7 +362,6 @@
 - [Maulwurf](../src/motive/wegrand/mole.js): `mole`
 - [Meer](../src/motive/wegrand/sea.js): `sea`
 - [Minigolf-Bahn](../src/motive/wegrand/minigolf.js): `minigolf`
-- [Modellflugzeug](../src/motive/wegrand/modellflugzeug.js): `modellflugzeug`
 - [Motorrad](../src/motive/wegrand/motorbike.js): `motorbike`
 - [Mülleimer](../src/motive/wegrand/bin.js): `bin`
 - [Notarzt](../src/motive/wegrand/notarzt.js): `notarzt`
@@ -652,12 +650,14 @@
 
 ## Himmel und Raketen
 
+- [Doppeldecker mit Banner](../src/motive/himmel/doppeldecker.js): `doppeldecker`
 - [Düsenflugzeug](../src/motive/himmel/jet.js): `jet`
 - [Fangturm](../src/motive/himmel/catcher.js): `catcher`
 - [Hubschrauber](../src/motive/himmel/heli.js): `heli`
 - [Kunstflug](../src/motive/himmel/aerobat.js): `aerobat`
 - [Kunstflug mit Schrauben](../src/motive/himmel/aerobatRoll.js): `aerobatRoll`
 - [Landung der Raumkapsel](../src/motive/himmel/capsule.js): `capsule`
+- [Modellflugzeug](../src/motive/himmel/modellflugzeug.js): `modellflugzeug`
 - [Rakete mit landender Stufe](../src/motive/himmel/falcon.js): `falcon`
 - [Segelflugzeug](../src/motive/himmel/glider.js): `glider`
 - [Starship](../src/motive/himmel/starship.js): `starship`
