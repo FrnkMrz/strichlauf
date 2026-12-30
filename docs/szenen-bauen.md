@@ -21,6 +21,7 @@ Bilder ansehen ist kein Schritt zum Weglassen. Fast jeder Fehler in Zeichnungen 
 | --- | --- |
 | `src/motive/<ordner>/<name>.js` | **Ein Motiv je Datei:** Titel, Zeichnungen, Regeln und Szene. Fast alles Neue entsteht nur hier |
 | `src/regie.js` | Reihenfolgen: welcher Halt auf welchen Ort folgt und welche Landschaften nebeneinanderstehen |
+| `src/combos.js` | Was bei Kugel, Diskus und Speer getroffen wird |
 | `src/story.js` | Technik: Ablauf, Bewegungen, besondere Ereignisse. Für neue Motive meist nicht nötig |
 | `src/motif.js` | Sammelt die Motive ein |
 | `demo/katalog.html` | Alle Motive mit Suche und Vorschau |
@@ -142,6 +143,8 @@ An jedem Element innerhalb eines Motivs. `t` ist die Zeit in Millisekunden, `p` 
 | `ride` mit `data-w` | fährt alle 6,5 s um `w` weiter |
 | `cross` mit `data-w` | fährt von `-w` nach `w` und blendet an den Enden aus |
 | `phase` mit `data-t data-a data-b` | sichtbar von `a` bis `b` in jedem Durchgang von `t` |
+| `sink` mit `data-t data-a` | versinkt ab `a` und bleibt unten bis zum nächsten Durchgang |
+| `wobble` mit `data-t data-a data-b` | wackelt von `a` bis `b` und beruhigt sich |
 | `during` mit `data-a data-b` | einmal sichtbar von `a` bis `b`, nur sinnvoll mit eigener Uhr (`age`) |
 | **`along`** mit `data-t data-path` | allgemeiner Weg, siehe unten |
 
@@ -396,6 +399,7 @@ Alles hier ist ausprobiert und darf übernommen und umgebaut werden. Die Beispie
 | Erst ein Ort, dann eine Handlung dort | `place` und `beside` | Saftstand, Abschnitt 4 F |
 | Eine weitere Fassung von etwas Vorhandenem | nur eine Regel, keine Regie | Abschnitt 8.5 |
 | Auf dem Wasser | `shore` vor `things.sea` oder `things.stream` | `surfer.js`, `kayak.js` |
+| Ein Wurf trifft etwas | Eintrag in `src/combos.js` | Abschnitt 8.8 |
 | Mehrere Schritte nacheinander mit Umziehen, Verschwinden | eigenes Ereignis | Abschnitt 8.7 |
 
 ### 8.2 Haltungen zum Übernehmen
@@ -755,7 +759,15 @@ Nur nötig, wenn das Männchen selbst mehrere Schritte tut. Die Bausteine in `du
 
 Ein Ereignis steht unter seinem großgeschriebenen Namen in `EVENTS`, dazu eine Folge in `regie.js`. Es gilt alles aus Abschnitt 4 F: `free` oder `makeRoom`, dann `end` setzen, dann genau ein `now`. Danach unbedingt `npm run viele`.
 
-### 8.8 Was eine Szene lustig macht
+### 8.8 Treffer beim Werfen
+
+Kugel, Diskus und Speer treffen etwas, und jedes Mal etwas anderes. Die Ziele stehen in `src/combos.js`, neue Ideen dafür in [geschichten-und-kombinationen.md](geschichten-und-kombinationen.md). Ein weiteres Ziel ist nur ein Eintrag in `THROW`:
+
+- `at`: Entfernung vom Werfer bis zum Treffer, bei der Kugel etwa 78, beim Diskus 206, beim Speer 240.
+- `room`: Breite des Ziels. `weather`: Pflicht.
+- Im `svg` läuft alles im Takt des Wurfs, also `data-t="6600"`. Die Kugel landet bei 2640, der Speer bei 2720, der Diskus bei 2800. Was sich beim Treffer ändert, beginnt genau dort. Danach hebt der Kampfrichter die Fahne, und es ist Pause.
+
+### 8.9 Was eine Szene lustig macht
 
 - **Eine Erwartung, die nicht aufgeht:** Der Bote mit dem Pizzaturm, der wackelt und doch nie fällt.
 - **Falscher Ort:** jemand bügelt, strickt oder schläft an der Laufstrecke.
@@ -766,7 +778,7 @@ Ein Ereignis steht unter seinem großgeschriebenen Namen in `EVENTS`, dazu eine 
 
 Ein Witz je Szene. Er muss in zwei Sekunden zu verstehen sein, denn so lange ist sie im Blick, und ohne Text.
 
-### 8.9 Wo noch Platz ist
+### 8.10 Wo noch Platz ist
 
 Vorher `docs/katalog.md` durchsuchen, es gibt schon sehr viel. Gebraucht wird weniger Neues vom Gleichen als das hier:
 

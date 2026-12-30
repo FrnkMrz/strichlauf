@@ -345,6 +345,8 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
     // Every slapstick combo has valid weather, room, and fits inside the strip.
     for(const c of COMBOS.all()){
       say(c.weather?.length>0&&c.weather.every(kind=>kinds.includes(kind)),c.id+': Combo-Wetter fehlt');
+      // Whoever throws, whatever flies and whatever is hit go by the same clock.
+      say([...c.svg.matchAll(/data-t="(\d+)"/g)].every(it=>+it[1]===STORY_FIGURES[c.kind].time)&&STORY_FIGURES.judge.time===STORY_FIGURES[c.kind].time,c.id+': anderer Takt als der Wurf');
       say(number(c.at)&&c.at>0&&number(c.room)&&c.room>0,c.id+': Combo-Platz fehlt');
       const b=box(c.svg);
       say(b.y>=-61&&b.y+b.height<=6,c.id+': Combo ragt hinaus ('+b.y.toFixed(1)+')');
