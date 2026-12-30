@@ -4,13 +4,66 @@
 
 Die Geschichte ist für den Kopf der Webseite [MissingMile](https://missingmile.de) entstanden und bekommt hier ihr eigenes Zuhause, damit auch andere daran zeichnen können.
 
-> Das Repo wird gerade eingerichtet. Der Inhalt kommt per Pull Request.
+![Das Männchen läuft am Recyclinghof vorbei](docs/bilder/lauf.png)
+
+## Ansehen
+
+```bash
+npm install
+npm start
+```
+
+Dann <http://localhost:8010> öffnen. Jeder Lauf hat eine Startnummer. Dieselbe Nummer ergibt bei gleich breitem Bild immer denselben Lauf, `?lauf=7` in der Adresse zeigt ihn direkt. Mit `?ohne` läuft das Männchen von links herein, statt aus dem Zeichen aufzustehen.
+
+## Einbinden
+
+`npm run build` legt `dist/strichlauf.js` und `dist/strichlauf.css` an, ohne weitere Abhängigkeiten.
+
+```html
+<div class="platz">
+  <button type="button" class="strichlauf" id="lauf"></button>
+</div>
+<script src="strichlauf.js"></script>
+<script src="seite.js"></script>
+```
+
+```js
+// seite.js
+const lauf = strichlauf({strip: document.getElementById('lauf')});
+```
+
+Das Element um den Knopf braucht `display:flex` und `position:relative`. Mehr ist möglich:
+
+| Angabe | Bedeutung |
+| --- | --- |
+| `watch` | Element mit zwei Kindern für Strecke und Zeit |
+| `start` | Zeichen, aus dem das Männchen aufsteht, siehe `demo/demo.js` |
+| `units`, `language` | Funktionen, die `km` oder `mi` und die Sprache nennen |
+| `label` | Funktion für die Beschriftung des Knopfs, bekommt `true`, solange es läuft |
+| `calm` | `true` zeigt nur ein stehendes Bild, bis jemand klickt. Ohne Angabe entscheidet die Einstellung des Geräts |
+
+`lauf.restart(7)` beginnt einen bestimmten Lauf, `lauf.advance(1000)` rückt ihn um eine Sekunde weiter.
+
+## Aufbau
+
+| Datei | Inhalt |
+| --- | --- |
+| `src/story-figures.js` | Figuren und Dinge der Geschichte |
+| `src/figures.js` | Einzelne Figuren für andere Stellen einer Seite |
+| `src/story.js` | Ablauf: was wann kommt und wie es sich bewegt |
+| `src/stick.js` | Zeichnet einzelne Figuren |
+| `src/strichlauf.css` | Aussehen von Streifen und Uhr |
+| `tests/test.cjs` | Prüft die Regeln der Geschichte im Browser |
+
+`npm test` prüft in Chromium, mit `ENGINE=firefox` oder `ENGINE=webkit` in den anderen Browsern. Die Browser holt einmalig `npx playwright install`.
+
+Als Nächstes bekommt jedes Motiv eine eigene Datei, dazu kommen eine Galerie und eine Vorschau für einzelne Szenen. Wer mitmachen will, liest [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Lizenz
 
 | Was | Lizenz |
 | --- | --- |
-| Programmcode | [AGPL-3.0](LICENSE) |
-| Zeichnungen: Figuren, Motive und ihre Bewegungen | [CC BY 4.0](LICENSE-ZEICHNUNGEN.txt), bitte mit „Strichlauf, Frank März und Mitwirkende“ nennen |
+| Programmcode, alles außer den Zeichnungen | [AGPL-3.0](LICENSE) |
+| Zeichnungen: `src/figures.js` und `src/story-figures.js` | [CC BY 4.0](LICENSE-ZEICHNUNGEN.txt), bitte mit „Strichlauf, Frank März und Mitwirkende“ nennen |
 
 Name und Logo von MissingMile gehören nicht dazu.
