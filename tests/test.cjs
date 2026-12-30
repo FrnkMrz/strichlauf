@@ -374,12 +374,13 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
   }),[['held/run: nicht zu sehen'],['skylines/skyline']]);
   // Start and finish belong together, all of them get their turn, and the landscape is the one its gate belongs to.
   assert.deepEqual(await page.evaluate(()=>{
-    const wrong=[],lines=new Set(),city={brandenburg:'skyBerlin',yongdingmen:'skyPeking',torii:'skyKyoto',holstentor:'deich',felsbogen:'canyonStufen',triumphbogen:'skyParis',goldrahmen:'skyDubai',baliTor:'vulkan'};
-    for(let seed=1;seed<=90&&lines.size<REGIE.LINES.length;seed++){
+    let famous=0;const wrong=[],lines=new Set(),city={brandenburg:'skyBerlin',yongdingmen:'skyPeking',torii:'skyKyoto',holstentor:'deich',felsbogen:'canyonStufen',triumphbogen:'skyParis',goldrahmen:'skyDubai',baliTor:'vulkan'};
+    for(let seed=1;seed<=100||seed<=400&&lines.size<REGIE.LINES.length;seed++){
       story.restart(seed);
       let s=story.advance(9000);
       const line=s.line.join('-'),gate=s.line.find(name=>city[name]),fresh=!lines.has(line);
       lines.add(line);
+      if(seed<=100&&gate)famous++;
       if(!REGIE.LINES.some(l=>l.start===s.line[0]&&l.finish===s.line[1]))wrong.push(line+': gehört nicht zusammen');
       if(!gate||!fresh)continue;
       let seen=false;
@@ -391,6 +392,10 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
       if(!seen)wrong.push(gate+': ohne '+city[gate]);
       if(s.weather==='winter')wrong.push(gate+' im Winter');
     }
+    // Most runs have nothing special there.
+    if(famous<8||famous>30)wrong.push(famous+' von 100 Läufen mit berühmtem Tor');
+    // The finish speaks for itself in every language.
+    for(const l of REGIE.LINES)if(STORY_THINGS[l.finish].includes('<text'))wrong.push(l.finish+': Text am Ziel');
     for(const l of REGIE.LINES)if(!lines.has(l.start+'-'+l.finish))wrong.push(l.start+'-'+l.finish+': kommt nie');
     return wrong;
   }),[]);

@@ -178,7 +178,8 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
   // From the first idea to the evening at home. The run has ten kilometres, and something happens on each.
   function round(){
     const weather=pick('weather',WEATHER_MIX),choice=(bag,list)=>choose(bag,list,weather),snowy=weather==='winter',fine=weather!=='rain'&&!snowy;
-    let line;do line=pick('lines',LINES);while(line.weather&&!line.weather.includes(weather));
+    // Most runs begin and end quite ordinarily. Only now and then there is a famous gate, with the landscape that belongs to it.
+    const famous=LINES.filter(it=>(it.after||it.before)&&it.weather.includes(weather)),line=random()<.22&&famous.length?pick('famous '+weather,famous):pick('lines',LINES.filter(it=>!it.after&&!it.before));
     let start=pick('start',BEFORE.start),stopLate=random()<.45;
     const light=pick('light',RUN.light).flatMap(what=>['LIGHT','GREEN'].includes(what)&&random()<.35?[what,'ZEBRA']:[what]);
     const effort=pick('effort',['HILL','faster','jump','FAR']),middle=[light,effort==='HILL'?['HILL',...(random()<.5?['cheer']:[])]:effort==='FAR'?['FAR']:choice(effort,RUN[effort]),snowy?pick('snow',RUN.snow):['FAR'],choice('photo',RUN.photo),choice('place',RUN.place)];

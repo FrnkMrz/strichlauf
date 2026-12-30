@@ -293,10 +293,11 @@ Blasse Zeichnung um `y=-30` bis `-50`. Regel `sky` mit dem Tempo. Mit `deep` fli
 
 ### I. Start und Ziel
 
-Ein Tor ist ein Ding im Ordner `held`, höchstens 50 zu jeder Seite breit und 59 hoch, in der Mitte offen. Es steht in `LINES` in `src/regie.js`, immer als Paar aus Start und Ziel:
+Ein Tor ist ein Ding im Ordner `held`, höchstens 50 zu jeder Seite breit und 59 hoch, in der Mitte offen. Am Start steht „START“, am Ziel hängt nur das Karomuster der Zielflagge, nie das Wort „Ziel“: Das versteht nicht jeder. Es steht in `LINES` in `src/regie.js`, immer als Paar aus Start und Ziel:
 
 - `after`: Landschaft rund um den Start, beginnend mit dem Ort des Tors. `before`: Landschaft auf dem letzten Kilometer vor dem Ziel, etwa sieben Stücke.
 - `weather`: nur Wetter, zu dem die Landschaft passt.
+- Die meisten Läufe haben ein einfaches Start- und Zielzeichen. Paare mit `after` oder `before` gelten als berühmt und kommen nur in etwa jedem fünften Lauf, egal wie viele es sind.
 - Berühmte Tore gibt es nur mit ihrer Landschaft. Eine Stadt darin zählt als die eine Städtegruppe des Laufs. Deshalb hat ein Paar nur an einem Ende ein berühmtes Tor.
 
 ## 5. Regeln, die immer zu prüfen sind
