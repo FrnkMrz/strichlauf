@@ -7,6 +7,6 @@ motif('Bratwurst essen',{
       air:'<g data-do="follow" data-j="4"><path d="M-3-1Q3 1.5 9-2" fill="none" stroke="#c4622d" stroke-width="4.2" stroke-linecap="round"/><path d="M-1-1.5q2-1.5 3 0t3-.5" fill="none" stroke="#f2c230" stroke-width="1.2" stroke-linecap="round"/></g>'}
   },
   rules:{
-    sausage:{beside:'SNACK',at:46,halt:true}
+    sausage:{beside:{SNACK:46},halt:true}
   }
 });

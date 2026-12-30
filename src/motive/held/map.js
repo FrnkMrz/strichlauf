@@ -9,6 +9,6 @@ motif('Karte lesen',{
       air:'<path class="w" d="M5-31 11-28 17-31 23-28V-16L17-19 11-16 5-19ZM11-28V-16M17-31V-19"/><path class="r" data-do="pulse" data-p="0" d="M-9-47q0-4 4-4t4 4q0 3-4 4v2M-5-37h0"/>'}
   },
   rules:{
-    map:{faces:true,beside:'SIGNPOST',at:24,halt:true}
+    map:{faces:true,beside:{SIGNPOST:24},halt:true}
   }
 });

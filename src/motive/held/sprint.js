@@ -9,6 +9,6 @@ motif('Sprint',{
       air:'<path class="a" d="M-16-28h-11M-21-21h-12M-24-9h-9"/>'}
   },
   rules:{
-    sprint:{rush:2600,speed:130}
+    sprint:{foot:true,rush:2600,speed:130}
   }
 });

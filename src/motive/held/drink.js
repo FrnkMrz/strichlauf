@@ -7,6 +7,6 @@ motif('Trinken',{
       air:'<g data-do="follow" data-j="4" data-from="6,-39"><path class="l" d="M4-40 12-45 14-41 6-37Z"/></g>'}
   },
   rules:{
-    drink:{beside:'WATER',at:36,halt:true}
+    drink:{beside:{WATER:36,SPAETI:46},halt:true}
   }
 });

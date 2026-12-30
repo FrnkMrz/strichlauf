@@ -17,7 +17,7 @@ motif('Banane',{
     BANANA:{people:1,weather:['sun','mixed'],once:true,moves:true,
       scene(x,{person}){person(x+90,'bananaRunner',{v:-48,left:true})}
     },
-    banana:{halt:true},
+    banana:{beside:{WATER:42,BAKERY:42},halt:true},
     bananaRunner:{foot:true}
   }
 });

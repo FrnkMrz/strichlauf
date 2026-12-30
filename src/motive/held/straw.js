@@ -7,6 +7,6 @@ motif('Limonade trinken',{
       air:'<g data-do="follow" data-j="4"><path d="M-3-5H5L4 5H-2Z" fill="#fff3cf" stroke="#20242f" stroke-width="1.2" stroke-linejoin="round"/><path d="M-2.6-1.5H4.6L4 5H-2Z" fill="#f2c230" stroke="#20242f" stroke-width="0.9" stroke-linejoin="round"/><path d="M2 2 4-10" fill="none" stroke="#d6006e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>'}
   },
   rules:{
-    straw:{beside:'LEMONADE',at:46,halt:true}
+    straw:{beside:{LEMONADE:46},halt:true}
   }
 });

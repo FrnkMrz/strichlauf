@@ -4,7 +4,7 @@ title: "Idee: "
 body:
   - type: markdown
     attributes:
-      value: Bitte vorher in der Galerie nachsehen, ob es das schon gibt.
+      value: Bitte vorher im Katalog (`npm start`, dann `demo/katalog.html`) oder in `docs/katalog.md` nachsehen, ob es das schon gibt.
   - type: textarea
     id: was
     attributes:

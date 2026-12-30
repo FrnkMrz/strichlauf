@@ -7,6 +7,6 @@ motif('Eis essen',{
       air:'<g data-do="follow" data-j="4"><path d="M-1-3H6L2.5 6Z" fill="#e0a75e" stroke="#20242f" stroke-width="1.2" stroke-linejoin="round"/><circle cx=".5" cy="-5" r="3.2" fill="#ff9fc6" stroke="#20242f" stroke-width="1"/><circle cx="5" cy="-5" r="3.2" fill="#fff3cf" stroke="#20242f" stroke-width="1"/></g>'}
   },
   rules:{
-    cone:{beside:'GELATO',at:46,halt:true}
+    cone:{beside:{GELATO:46},halt:true}
   }
 });

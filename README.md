@@ -15,7 +15,7 @@ npm start
 
 Dann <http://localhost:8010> öffnen. Jeder Lauf hat eine Startnummer. Dieselbe Nummer ergibt bei gleich breitem Bild immer denselben Lauf, `?lauf=7` in der Adresse zeigt ihn direkt. Mit `?ohne` läuft das Männchen von links herein, statt aus dem Zeichen aufzustehen.
 
-Alle Motive mit Suche und Vorschau stehen auf <http://localhost:8010/galerie.html>.
+Alle Motive mit Suche und Vorschau stehen auf <http://localhost:8010/demo/katalog.html>.
 
 ## Einbinden
 
@@ -61,7 +61,7 @@ Mehr ist möglich:
 | `src/regie.js` | Was auf was folgt und welche Landschaften zusammengehören |
 | `src/figures.js` | Einzelne Figuren für andere Stellen einer Seite |
 | `src/story.js` | Technik: Ablauf und Bewegung |
-| `galerie.html` | Alle Motive mit Suche und Vorschau |
+| `demo/katalog.html`, `docs/katalog.md` | Alle Motive mit Suche und Vorschau, und als Liste (`npm run katalog`) |
 | `src/stick.js` | Zeichnet einzelne Figuren |
 | `src/strichlauf.css` | Aussehen von Streifen und Uhr |
 | `tests/test.cjs` | Prüft die Regeln der Geschichte im Browser |

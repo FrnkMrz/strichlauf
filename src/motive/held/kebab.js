@@ -7,6 +7,6 @@ motif('Döner essen',{
       air:'<g data-do="follow" data-j="4"><path d="M-3-4Q4-10 10-4" fill="none" stroke="#c4622d" stroke-width="4" stroke-linecap="round"/><path d="M-3-6 0-8M4-9 6-6" stroke="#2f7d4f" stroke-width="2" stroke-linecap="round"/><path d="M-5-4H12Q10 5 3 5T-5-4Z" fill="#ecc88e" stroke="#20242f" stroke-width="1.3" stroke-linejoin="round"/></g>'}
   },
   rules:{
-    kebab:{beside:'DONER',at:46,halt:true}
+    kebab:{beside:{DONER:46},halt:true}
   }
 });

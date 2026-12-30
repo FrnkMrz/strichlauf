@@ -1,3 +1,4 @@
+// Starting blocks left on the track when the sprinters shoot off.
 motif('Startblöcke',{
   figures:{
     starter:{time:3000,poses:[
@@ -14,9 +15,12 @@ motif('Startblöcke',{
       floor:'<path d="M-19 0H-1M-16 0-11-7M-7 0-2-6" fill="none" stroke="#d6006e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
       air:'<g data-do="follow" data-j="1"><path d="M-4 1H4L3 12.5H-6Z" fill="#f2c230" stroke="#20242f" stroke-width="1.2" stroke-linejoin="round"/><path d="M-3.4 4H2.8L2.3 9.5H-4Z" fill="white" stroke="#20242f" stroke-width="0.8" stroke-linejoin="round"/></g>'}
   },
+  things:{
+    startblock:'<path d="M-19 0H-1M-16 0-11-7M-7 0-2-6" fill="none" stroke="#d6006e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'
+  },
   rules:{
     SPRINTSTART:{sights:1,weather:['sun','rain','mixed'],day:true,once:true,wide:true,
-      scene(x,{person}){person(x,'starter');for(const i of [0,1])person(x+36+i*42,'blocks',{shift:0});return 150}
+      scene(x,{put,person,things}){person(x,'starter');for(const i of [0,1]){put(x+36+i*42,things.startblock,{back:true});person(x+36+i*42,'blocks',{shift:0,sprint:{at:0,wait:850+i*140,stage:0}})}return 150}
     }
   }
 });

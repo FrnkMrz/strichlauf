@@ -7,6 +7,6 @@ motif('Foto machen',{
       air:'<g data-do="follow" data-j="4" data-from="10,-31"><g transform="rotate(8 13 -35)"><rect class="w" x="9.5" y="-42" width="7.5" height="13.5" rx="1.6" stroke-width="2"/><path class="x" d="M12.3-30.6h2" stroke-width="1.2"/></g></g><path class="l" data-do="pulse" data-p="0" d="M22-41l4-3M23-35h5M22-29l4 3"/>'}
   },
   rules:{
-    photo:{people:1,after:1,faces:true,halt:true}
+    photo:{people:1,after:1,faces:true,beside:{WEDDING:-42,FLOWERS:-29},halt:true}
   }
 });

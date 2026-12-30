@@ -7,6 +7,6 @@ motif('Tanzen',{
       air:'<path class="l" d="M16-22v-8l5-1v8"/><circle cx="14.5" cy="-21.5" r="2" fill="#3a45d6"/><circle cx="19.5" cy="-22.5" r="2" fill="#3a45d6"/>'}
   },
   rules:{
-    dance:{beside:'BAND',at:58}
+    dance:{beside:{BAND:58}}
   }
 });

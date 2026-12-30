@@ -133,7 +133,7 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
         if(what==='haunted')check(all.slice(go,i).includes('NIGHT'),'Gespenst am hellen Tag');
         if(what==='SKIER')check(all.slice(go,i).includes('SNOW'),'Ski ohne Schnee');
         if(what==='kiss')check(all[i-1]==='house','Kuss nicht daheim');
-        if(what==='drink')check(['WATER','banana'].includes(all[i-1]),'Trinken ohne Wasser');
+        if(what==='drink')check(['WATER','banana','SPAETI'].includes(all[i-1]),'Trinken ohne Wasser');
         if(what==='urgent')check(all.slice(go,i).includes('drink')&&['behindTree','behindBush','TOILET'].includes(all[i+1]),'muss ohne Trinken oder ohne Baum');
         if(what==='TOILET')check(all[i-1]==='urgent','Häuschen ohne Grund');
         if(what==='RED')check(all.slice(i,i+3).join()==='RED,STOP,GREEN','Uhr an der Ampel');
@@ -306,7 +306,7 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
     const number=v=>Number.isFinite(v),yes=v=>v===true,known=v=>v in R||v in F||v in I.EVENTS,kinds=['sun','rain','winter','mixed'];
     const RULES={people:number,sights:number,dark:number,before:number,after:number,weather:v=>Array.isArray(v)&&v.length>0&&v.every(kind=>kinds.includes(kind)),
       day:yes,once:yes,wide:yes,group:yes,moves:yes,slow:yes,foot:yes,runner:yes,faces:yes,litter:yes,halt:yes,jump:yes,vault:yes,leap:yes,notice:yes,wear:yes,ten:yes,drone:yes,pram:yes,
-      walk:number,drive:number,roam:number,sky:number,half:number,rush:number,speed:number,ms:number,at:number,place:v=>number([v].flat()[0]),over:v=>v.length===2&&v.every(number),beside:known,shown:v=>known(v)||v in REGIE.RUN,scene:v=>typeof v==='function'};
+      walk:number,drive:number,roam:number,sky:number,half:number,rush:number,speed:number,ms:number,place:v=>number([v].flat()[0]),over:v=>v.length===2&&v.every(number),beside:v=>Object.entries(v).every(([place,away])=>place in I.EVENTS&&number(away)),shown:v=>known(v)||v in REGIE.RUN,scene:v=>typeof v==='function'};
     for(const [name,rules] of Object.entries(R)){
       for(const [rule,value] of Object.entries(rules))say(RULES[rule]?.(value),`${name}: Regel ${rule} gibt es nicht oder ihr Wert stimmt nicht`);
       // Who comes along the way needs a scene or a drawing.
@@ -337,7 +337,7 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
     for(const m of STORY_MOTIFS){
       say(titles.filter(t=>t===m.title).length===1,m.title+': Titel doppelt');
       say(m.rules.length+m.figures.length+m.things.length,m.file+': leer');
-      say(/^(held|menschen|wegrand|landschaft|himmel)\/\w+$/.test(m.file),m.file+': falscher Ordner');
+      say(/^(held|menschen|wegrand|landschaft|skylines|himmel)\/\w+$/.test(m.file),m.file+': falscher Ordner');
     }
     svg.remove();
     return wrong;
@@ -368,21 +368,26 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
     // Afterwards ordinary runs are as they were.
     story.restart(7);const before=story.advance(90000).told.join();story.show('BANK');story.restart(7);if(story.advance(90000).told.join()!==before)wrong.push('Lauf nach der Vorschau anders');
     return [wrong,never];
-  }),[['held/run: nicht zu sehen'],['held/finish','landschaft/skyline']]);
-  // The gallery: a card for everything, found by its German name, and chosen by the address.
-  {
-    const gallery=await open('galerie.html#wegrand/polar',{},()=>document.querySelectorAll('#motifs button').length&&document.querySelector('#story[title] svg[viewBox]'));
-    assert.equal(await gallery.locator('#motifs button').count(),require('../sources.cjs').motifs().length);
-    assert.match(await gallery.locator('#about').textContent(),/^Eisbär – nur bei: Winter .*src\/motive\/wegrand\/polar\.js$/);
-    await gallery.evaluate(axe);
-    assert.deepEqual(await gallery.evaluate(async()=>(await window.axe.run()).violations.map(v=>v.id)),[]);
-    await gallery.waitForFunction(()=>story.advance(500).near.includes('polar'));
-    await gallery.fill('#word','feuer');assert.equal(await gallery.locator('#motifs button:visible').count(),4);
-    await gallery.fill('#word','quatsch');assert.ok(await gallery.locator('#none').isVisible());
-    await gallery.fill('#word','');await gallery.selectOption('#kind','himmel');assert.equal(await gallery.locator('#motifs button:visible').count(),8);
-    await gallery.locator('#motifs button:visible').first().focus();await gallery.keyboard.press('Enter');assert.equal(await gallery.locator('#motifs button[aria-pressed=true]').count(),1);
-    for(const width of [320,390]){await gallery.setViewportSize({width,height:700});assert.ok(await gallery.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))}
-    await gallery.close();
+  }),[['held/run: nicht zu sehen'],['held/finish','skylines/skyline']]);
+  // The catalogue: a card for everything, found by its German name and chosen by the address. By day and by night, narrow and wide.
+  for(const width of [320,375,1200]){
+    const page=await open('demo/katalog.html#wegrand/polar',{viewport:{width,height:700}},()=>document.querySelectorAll('#grid .card').length>300&&document.querySelector('#story[title] svg[viewBox]')),cards=page.locator('#grid .card:visible');
+    assert.deepEqual(await page.evaluate(()=>[document.documentElement.scrollWidth<=innerWidth,document.querySelectorAll('#grid .card').length]),[true,require('../sources.cjs').motifs().length],String(width));
+    assert.equal(await page.locator('#about').textContent(),'Eisbär – nur bei Schnee, höchstens einmal je Lauf – src/motive/wegrand/polar.js');
+    await page.waitForFunction(()=>story.advance(500).near.includes('polar'));
+    await page.evaluate(axe);
+    for(const night of [false,true]){
+      if(night)await page.click('#toggleNight');
+      assert.deepEqual(await page.evaluate(async()=>(await window.axe.run()).violations.map(v=>v.id)),[],width+(night?' Nacht':' Tag'));
+    }
+    await page.fill('#search','feuerwehr');assert.equal(await cards.count(),3);
+    await page.fill('#search','rothenberg');assert.equal(await cards.count(),1);
+    await cards.first().focus();await page.keyboard.press('Enter');
+    assert.equal(await page.locator('#grid .card[aria-pressed=true]').count(),1);assert.match(await page.locator('#about').textContent(),/^Festung Rothenberg/);
+    await page.waitForFunction(()=>story.advance(500).near.includes('rothenberg'));
+    await page.fill('#search','quatsch');assert.ok(await page.locator('#none').isVisible());
+    await page.fill('#search','');await page.click('#filters button:last-child');assert.ok(await cards.count()>=8&&await cards.count()<20);
+    await page.close();
   }
   assert.deepEqual(errors,[]);
   console.log(engine+': Geschichte geprüft');

@@ -142,6 +142,7 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
       else if(what==='splash'){const q=(t%5200-2620)/600;e.style.opacity=q>0&&q<1?1-q:0}
       else if(what==='tilt')e.setAttribute('transform',`rotate(${(40*Math.cos(2*Math.PI*t/d.t)).toFixed(1)})`);
       else if(what==='spill')e.style.opacity=Math.max(0,d.s*Math.cos(2*Math.PI*t/620)*1.4-.3);
+      else if(what==='roll'){const q=t%d.t/d.t,x=-28+56*q,y=-38+5*Math.sin(q*Math.PI*4),s=Math.cos(q*Math.PI*6);e.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(1 ${(Math.abs(s)<.15?(s<0?-.15:.15):s).toFixed(2)})`)}
     }
   };
   // ---- What the motifs say about themselves ----
@@ -152,7 +153,7 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
   const having=rule=>NAMES.flatMap(name=>Array(+STORY_RULES[name][rule]||0).fill(name));
   const PEOPLE={before:having('before'),run:having('people'),after:having('after')},SIGHTS=having('sights'),DARK=having('dark'),WIDE=having('wide'),DAYLIGHT=having('day');
   const NOTICE=having('notice'),LEAPS=having('leap'),JUMPS=having('jump'),VAULTS=having('vault'),DRONES=having('drone'),PRAMS=having('pram'),TEN=having('ten'),WEAR=having('wear'),HALTS=having('halt'),LITTER=having('litter'),RUNNERS=having('runner'),ON_FOOT=having('foot'),FACING=having('faces');
-  const HALF=table('half'),PACE=table('walk'),DRIVE=table('drive'),ROAM=table('roam'),SKY=table('sky'),RUSH=table('rush'),OVER=table('over'),SPEED=table('speed'),BESIDE=table('beside'),AT=table('at'),LONG=table('ms');
+  const HALF=table('half'),PACE=table('walk'),DRIVE=table('drive'),ROAM=table('roam'),SKY=table('sky'),RUSH=table('rush'),OVER=table('over'),SPEED=table('speed'),BESIDE=table('beside'),LONG=table('ms');
   // The same seed tells the same story. From every bag everything comes once before anything comes again.
   let seed=0,bags=new Map();
   const random=()=>{seed=(seed+0x6D2B79F5)|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
@@ -573,7 +574,7 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
     CHAIR(){dressing('chair')},HAMPER(){dressing('hamper')},LINE(){dressing('line')},
     // Two pairs are tried on and go back, the third one it is.
     SHOES(){
-      const x=free(X+80,90),box=put(x+36,STORY_THINGS.shoes,{age:0,back:true});end=Math.max(end,x+100);
+      const x=free(X+80,90),box=put(x+36,STORY_THINGS.shoes,{age:0,back:true,street:[-28,28]});end=Math.max(end,x+100);
       now={stop:FIGS.reach,x,ms:5000,during(t){box.age=t;const f=t>4300?FIGS.cheer:t>1200&&t<2000||t>2600&&t<3400?FIGS.ponder:FIGS.reach;become(f,fig!==f)}};
     },
     // A jump over whoever sits on the way.
@@ -717,10 +718,10 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
       return;
     }
     // What stands on the ground comes along with the world. At a place just passed on the way the hero stops beside it.
-    const beside=(what==='banana'?told.at(-2)==='WATER'?'WATER':'BAKERY':what==='photo'?told.at(-2)==='WEDDING'?'WEDDING':'FLOWERS':BESIDE[what])===told.at(-2)&&told.length>1;
+    const beside=told.length>1&&told.at(-2) in(BESIDE[what]||{});
     // In a hurry: the bush or the tree is close by, with nobody around.
     const hurry=told.at(-2)==='urgent';
-    const x=hurry?free(X+110,125):beside?spot+(what==='banana'?42:what==='photo'?told.at(-2)==='WEDDING'?-42:-29:AT[what]):what==='drink'&&told.at(-2)==='banana'||NOTICE.includes(what)&&told.at(-2)==='GAP'?X:!told[1]?X:running?free(f.floor?end:X+70):free(X+(['bed','eat','draw'].includes(what)?70:48),what==='house'?82:62);
+    const x=hurry?free(X+110,125):beside?spot+BESIDE[what][told.at(-2)]:what==='drink'&&told.at(-2)==='banana'||NOTICE.includes(what)&&told.at(-2)==='GAP'?X:!told[1]?X:running?free(f.floor?end:X+70):free(X+(['bed','eat','draw'].includes(what)?70:48),what==='house'?82:62);
     if(f.floor||beside)end=Math.max(end,x+(hurry?150:70));
     if(what==='behindBush'){put(x,f.air.replace(/<g data-do="follow".*?<\/g>/,''),{front:true});now={stop:{...f,air:''},x,ms:4200};end=Math.max(end,x+150);return}
     now={stop:f,x,slow:what==='bed'?650:0,ms:LONG[what]||3000};
@@ -899,8 +900,14 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
     for(const it of things)if(it.ola)it.busy=smooth(1.25-Math.abs(it.x-X-14)/36);
     // Whoever has run away over the end of the line does not wait there to be met again.
     for(const it of things)if(!it.hold&&it.x>tip+4&&it.v>FAST&&(it.passed||=it.up>.5))it.gone=true;
-    for(const it of things){if(it.x<=it.until){it.gone=true;it.up=0}if(it.lives&&it.x<tip-30)it.age+=dt;// What stands further ahead sets off when the way has got there.
+    for(const it of things){if(it.x<=it.until){it.gone=true;it.up=0}if(it.lives&&(it.distant||it.x<tip-30))it.age+=dt;// What stands further ahead sets off when the way has got there.
       it.x+=it.held||it.rests||!it.hold&&!it.up&&it.x>tip+4?0:(stay&&it.f&&it.v>0&&it.v<40&&Math.abs(it.x-X)<52?it.v+45:it.act||it.hold?it.v:past(it.v))*dt/1000;if(!it.hold||it.gone)it.up=toward(it.up,!it.gone&&it.x<=tip+4?1:0,dt/420)}
+    // Sprinters take off from the blocks, accelerate into a run and finish in a full sprint.
+    for(const it of things)if(it.sprint&&!it.held&&!red&&it.up>.8&&(it.sprint.at>0||it.x-X<260)){
+      const sp=it.sprint;sp.at+=dt;
+      if(sp.stage===0&&sp.at>=sp.wait){sp.stage=1;it.f=FIGS.runNumber;draw(it.f.floor+it.f.air,it.extra)}
+      if(sp.stage===1){it.v=Math.min(125,65+(sp.at-sp.wait)/8);if(sp.at>=sp.wait+700){sp.stage=2;it.f=FIGS.sprint;draw(it.f.floor+it.f.air,it.extra);it.v=190}}
+    }
     for(const it of things)if(it.act){
       const what=it.act[0],long=TAKES[what]||0;it.at+=dt;
       if(what==='come'&&it.x>X-heroX*.55)it.at=long;
@@ -936,7 +943,7 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
       // The landscape waits until it has the sky to itself. Far away as it is, it stays in view for long.
       const x=X+ahead()-60,edge=X+width-heroX+30;
       grove=Math.max(grove,edge+10);
-      if(!red&&!things.some(o=>(o.land||o.grove)&&o.x+(o.half||20)>x-45)){ship=pick('rockets',['starship','falcon']);put(x,STORY_THINGS[ship],{sky:true,flat:true,up:1,hold:true,distant:true,age:0,lives:true});launch=0;rockets++;grove=edge+430;nextFlight=Math.max(nextFlight,14000);
+      if(!red&&!things.some(o=>(o.land||o.grove)&&o.x+(o.half||20)>x-45)){ship=pick('rockets',['starship','falcon']);put(x,STORY_THINGS[ship],{sky:true,flat:true,up:1,hold:true,distant:true,age:950,lives:true});launch=0;rockets++;grove=edge+430;nextFlight=Math.max(nextFlight,14000);
         // The ship needs its time in space. Only what has started can come back.
         const back=(X-marks[0])/KILOMETRE+1.2+random()*.8;if(back<9.2)landing=back;
       }

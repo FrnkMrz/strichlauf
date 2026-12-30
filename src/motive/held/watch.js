@@ -7,6 +7,6 @@ motif('Auf die Uhr schauen',{
       air:'<g data-do="follow" data-j="4" data-from="5,-29"><circle class="w" cx="6" cy="-28" r="3.2"/></g>'}
   },
   rules:{
-    watch:{beside:'CHURCH',at:0,halt:true}
+    watch:{beside:{CHURCH:0},halt:true}
   }
 });

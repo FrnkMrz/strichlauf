@@ -9,7 +9,7 @@ Vorher lesen: [AGENTS.md](../AGENTS.md) (Branch, Pull Request, kein eigener Merg
 1. `git fetch && git switch -c feature/<name> origin/main && npm ci && npx playwright install chromium firefox webkit`
 2. Art des Motivs bestimmen (Abschnitt 4), **eine neue Datei** in `src/motive/` anlegen, zeichnen und die Regeln dazuschreiben.
 3. `npm run motive -- <name>` und `bilder/motive.png` **ansehen**. Verbessern, bis man es ohne Erklärung erkennt.
-4. `npm start`, dann das Motiv in der Galerie <http://localhost:8010/galerie.html> anklicken. Für ein Bild aus einem echten Lauf `npm run szenen -- <name>` und `bilder/szenen.png` **ansehen**: Steht es richtig, passt die Größe zu den Figuren, ist etwas davor?
+4. `npm start`, dann das Motiv im Katalog <http://localhost:8010/demo/katalog.html> anklicken. Für ein Bild aus einem echten Lauf `npm run szenen -- <name>` und `bilder/szenen.png` **ansehen**: Steht es richtig, passt die Größe zu den Figuren, ist etwas davor?
 5. `npm test` in allen drei Browsern, `npm run viele` (Abschnitt 8).
 6. Pull Request gegen `main` mit Bild, Startnummer der gezeigten Szene und Ergebnis der Prüfungen.
 
@@ -23,16 +23,16 @@ Bilder ansehen ist kein Schritt zum Weglassen. Fast jeder Fehler in Zeichnungen 
 | `src/regie.js` | Reihenfolgen: welcher Halt auf welchen Ort folgt und welche Landschaften nebeneinanderstehen |
 | `src/story.js` | Technik: Ablauf, Bewegungen, besondere Ereignisse. Für neue Motive meist nicht nötig |
 | `src/motif.js` | Sammelt die Motive ein |
-| `galerie.html` | Alle Motive mit Suche und Vorschau |
+| `demo/katalog.html` | Alle Motive mit Suche und Vorschau |
 | `tests/test.cjs`, `tools/` | Prüfungen und Bilder |
 
-Ordner: `held` (was das Männchen tut), `menschen`, `wegrand` (Dinge, Tiere, Fahrzeuge, Stände), `landschaft`, `himmel`. Neue Dateien werden von selbst gefunden, sie müssen nirgends angemeldet werden. Zwei Dateien dürfen sich nicht nur in der Groß- und Kleinschreibung unterscheiden.
+Ordner: `held` (was das Männchen tut), `menschen`, `wegrand` (Dinge, Tiere, Fahrzeuge, Stände), `landschaft`, `skylines` (Städte und Heimat-Silhouetten), `himmel`. Neue Dateien werden von selbst gefunden, sie müssen nirgends angemeldet werden. Zwei Dateien dürfen sich nicht nur in der Groß- und Kleinschreibung unterscheiden.
 
 ### Aufbau einer Datei
 
 ```js
 // Ein Satz auf Englisch, was die Szene erzählt.
-motif('Bank',{                          // deutscher Titel für die Galerie, einmalig
+motif('Bank',{                          // deutscher Titel für den Katalog, einmalig
   figures:{mechanic:{time:…,poses:[…]}}, // Menschen
   things:{bank:'<path …/>'},             // alles andere
   rules:{                                // was wann vorkommt, nach Namen
@@ -45,7 +45,7 @@ motif('Bank',{                          // deutscher Titel für die Galerie, ein
 
 Alle drei Teile sind freiwillig. Großgeschriebene Namen (`BANK`) bezeichnen eine Szene oder ein Ereignis, kleingeschriebene (`hydrant`) direkt eine Zeichnung. Jeder Name von Figur, Ding oder Regel ist über alle Dateien hinweg nur einmal vergeben, sonst bricht das Laden mit einer Meldung ab. Eine Figur und ein Ding dürfen sich denselben Namen teilen, besser ist es ohne.
 
-Zeichnungen anderer Dateien darf jede Szene mitbenutzen, etwa `person(x,'farmer')` oder `things.tractor`. Vor dem Zeichnen in der Galerie nachsehen, was es schon gibt.
+Zeichnungen anderer Dateien darf jede Szene mitbenutzen, etwa `person(x,'farmer')` oder `things.tractor`. Vor dem Zeichnen im Katalog nachsehen, was es schon gibt.
 
 ## 3. Zeichnen
 
@@ -257,12 +257,12 @@ rules:{
   JUICE:{place:84}                          // stellt das Ding juice auf und lässt 84 Platz
 }
 // src/motive/held/sipJuice.js
-rules:{sipJuice:{beside:'JUICE',at:46,halt:true}}   // hält 46 neben der Mitte des Stands
+rules:{sipJuice:{beside:{JUICE:46},halt:true}}   // hält 46 neben der Mitte des Stands
 // src/regie.js
 place:[['JUICE','sipJuice'],…]
 ```
 
-`place:[60,true]` stellt den Ort hinter die Menschen, wie bei der Kirche. Soll der Stand auch ohne Halt am Weg vorkommen, bekommt `juice` zusätzlich `sights:1,once:true`.
+Dieselbe Figur kann an mehreren Orten halten: `drink` hat `beside:{WATER:36,SPAETI:46}`. `place:[60,true]` stellt den Ort hinter die Menschen, wie bei der Kirche. Soll der Stand auch ohne Halt am Weg vorkommen, bekommt `juice` zusätzlich `sights:1,once:true`.
 
 Mehr Eigenes geht mit einer Funktion in `EVENTS` in `src/story.js`:
 
@@ -303,7 +303,7 @@ Jede Frage mit Ja führt zu einer Regel bei dem Namen, der `people`, `sights` od
 | Gibt es das auch oder nur nachts? | `dark:1`, bei „nur“ ohne `sights` |
 | Ist es auffällig oder groß? | `once:true`. Es kommt dann höchstens einmal je Lauf |
 | Kommt es als Szene **und** als Halt vor? | gleicher Name bis auf die Schreibung (`SNACK`, `snack`). `once` erkennt sie so als dasselbe |
-| Ist es nur Teil von etwas anderem und soll in der Galerie trotzdem zu sehen sein? | `shown:'SHOTPUT'` nennt, was die Vorschau zeigen soll |
+| Ist es nur Teil von etwas anderem und soll im Katalog trotzdem zu sehen sein? | `shown:'SHOTPUT'` nennt, was die Vorschau zeigen soll |
 
 Was der Ablauf von selbst einhält und was niemand aushebeln darf:
 
@@ -368,7 +368,7 @@ npm test
 | Befehl | Wofür |
 | --- | --- |
 | `npm start` | Von Hand ansehen auf <http://localhost:8010>, `?lauf=33` für eine bestimmte Startnummer |
-| <http://localhost:8010/galerie.html#wegrand/bank> | Ein Motiv allein, immer wieder. Bei Fehlern in einer Datei steht die Meldung im Terminal und in der Konsole des Browsers |
+| <http://localhost:8010/demo/katalog.html#wegrand/bank> | Ein Motiv allein, immer wieder. Bei Fehlern in einer Datei steht die Meldung im Terminal und in der Konsole des Browsers |
 | `npm run motive -- a,b` | Zeichnungen groß, Figuren in acht Augenblicken. Rote Linien: Boden, höchste Stelle, oberer Bildrand |
 | `npm run szenen -- a b:500:4:800` | Sucht Läufe, in denen es vorkommt. `b:500:4:800` heißt: 500 ms warten, vier Bilder, alle 800 ms. `VON=50` beginnt bei einer anderen Startnummer, `BREITE=1000` nimmt ein breiteres Bild |
 | `npm run viele` | Eine Minute lang Hunderte Läufe: Gedränge, Überschneidungen, Tempo, und wie oft jedes Motiv vorkommt |
@@ -380,7 +380,7 @@ Wenn etwas nicht klappt:
 | --- | --- |
 | „weder Szene noch Figur“, „steht in regie.js, gibt es aber nicht“ | Tippfehler oder fehlende Zeichnung |
 | „Regel … gibt es nicht oder ihr Wert stimmt nicht“ | Regel falsch geschrieben oder Zahl statt `true` |
-| „Den Namen … gibt es schon“ | In der Galerie nach dem Namen suchen und anders benennen |
+| „Den Namen … gibt es schon“ | Im Katalog nach dem Namen suchen und anders benennen |
 | `… is not defined` in einer Szene | Hilfe fehlt in der Klammer von `scene(x,{…})` |
 | „nicht zu sehen“ | Die Vorschau findet keinen Weg zum Motiv: Regel oder Folge fehlt, oder `shown` angeben |
 | „… breit, half ist …“ | Landschaft breiter als angegeben, sie würde in den Nachbarn ragen |
@@ -399,8 +399,9 @@ Wenn etwas nicht klappt:
 
 - [ ] das Motiv ohne Erklärung zu erkennen ist, bei Tag und, falls es dort vorkommt, bei Nacht
 - [ ] alle Fragen aus Abschnitt 5 beantwortet und eingetragen sind
-- [ ] die Vorschau in der Galerie die Szene richtig zeigt
+- [ ] die Vorschau im Katalog die Szene richtig zeigt
 - [ ] `npm test` in Chromium, Firefox und WebKit grün ist und `npm run viele` nichts Neues meldet
+- [ ] `npm run katalog` die Liste in `docs/katalog.md` erneuert hat
 - [ ] der Pull Request Bild, Startnummer und Prüfergebnis enthält, und offene Punkte ehrlich nennt
 - [ ] die Befunde des Codex-Reviews behoben sind
 

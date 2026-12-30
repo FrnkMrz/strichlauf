@@ -7,6 +7,6 @@ motif('Pizza essen',{
       air:'<g data-do="follow" data-j="4"><path d="M-3-4 11-2-1 5Z" fill="#f2c230" stroke="#20242f" stroke-width="1.2" stroke-linejoin="round"/><path d="M-3-4-1 5" stroke="#c58a4a" stroke-width="3" stroke-linecap="round"/><circle cx="2.5" cy="-.8" r="1.5" fill="#d6006e"/></g>'}
   },
   rules:{
-    slice:{beside:'PIZZA',at:46,halt:true}
+    slice:{beside:{PIZZA:46},halt:true}
   }
 });
