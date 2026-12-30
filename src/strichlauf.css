@@ -1,5 +1,6 @@
 /* The strip, the watch beside it and the drawing over the mark. The parent of the strip needs a position, so that the way over from the mark is measured from it. */
 .strichlauf{display:block;flex:1;min-width:0;height:71px;margin:0;padding:0;border:0;background:none;cursor:pointer;-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.strichlauf[hidden]{display:none}
 .strichlauf:focus-visible{-webkit-mask:none;mask:none;outline:3px solid #3a45d6;outline-offset:-4px}
 .strichlauf svg{display:block;width:100%;height:71px}
 .strichlauf-watch{display:grid;flex:none;width:82px;padding:5px 0;border:2px solid #20242f;border-radius:12px;color:#20242f;text-align:center;font-size:13px;line-height:17px;font-variant-numeric:tabular-nums;white-space:nowrap}

@@ -1197,14 +1197,16 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
     // The mark is never left halfway when nobody sees the story.
     if(logo&&!strip.clientWidth){logo.style.opacity='';logo.style.transform=''}
   }
-  const restart=number=>{seed=number;bags=new Map();begin();paint()};
+  // A number asked for before the strip has its size counts from then on.
+  let wanted;
+  const restart=number=>{if(!seen)wanted=number;seed=number;bags=new Map();begin();paint()};
   strip.onclick=()=>{playing=!playing;play()};
   // Nothing moves while the page hides the strip.
   new ResizeObserver(()=>{
     if(strip.clientWidth){
       width=strip.clientWidth/SCALE;heroX=width*.42;
       svg.setAttribute('viewBox',`0 -60.5 ${width} ${HEIGHT/SCALE}`);
-      if(!seen){seen=true;restart(Math.floor(Math.random()*1e9));if(calm)advance(15000)}
+      if(!seen){seen=true;restart(wanted??Math.floor(Math.random()*1e9));if(calm)advance(15000)}
       paint();
     }
     play();

@@ -7,5 +7,4 @@ const story=strichlauf({strip:$('story'),watch:$('storyWatch'),units:()=>units,
 const show=number=>{$('seed').value=number;story.restart(number)};
 $('again').onsubmit=e=>{e.preventDefault();show(+$('seed').value)};
 $('other').onclick=()=>show(1+Math.floor(Math.random()*999999));
-// The story begins by itself with a chance number as soon as it has its width. Here the number should be known.
-requestAnimationFrame(()=>requestAnimationFrame(()=>{show(+wanted.get('lauf')||1+Math.floor(Math.random()*999999));if(!story.playing)story.advance(15000)}));
+show(+wanted.get('lauf')||1+Math.floor(Math.random()*999999));

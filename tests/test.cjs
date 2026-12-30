@@ -5,7 +5,7 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
 (async()=>{
   await new Promise(done=>server.listen(0,'127.0.0.1',done));
   const home='http://127.0.0.1:'+server.address().port+'/',browser=await launcher.launch();
-  const errors=[],open=async(address,options={},ready=()=>document.getElementById('seed').value)=>{
+  const errors=[],open=async(address,options={},ready=()=>document.querySelector('#story[title] svg[viewBox]'))=>{
     const page=await browser.newPage({locale:'de-DE',viewport:{width:1200,height:700},...options});
     page.on('pageerror',e=>{if(!/^ResizeObserver loop completed/.test(e.message))errors.push(e.message)});
     page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
@@ -52,6 +52,19 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
   for(const reducedMotion of ['no-preference','reduce']){
     const page=await open('tests/einbinden.html',{reducedMotion},()=>document.getElementById('lauf').title);
     assert.deepEqual(await page.evaluate(()=>{lauf.restart(7);const s=lauf.advance(60000);return [s.told.length>0,s.watch,document.getElementById('lauf').title]}),[true,'',reducedMotion==='reduce'?'Geschichte weitererzählen':'Geschichte anhalten']);
+    await page.close();
+  }
+  // A number given right at the beginning is kept, also when the strip becomes visible only later.
+  for(const hidden of [false,true]){
+    const page=await open('tests/einbinden.html?lauf=7'+(hidden?'&versteckt':''),{},()=>document.getElementById('lauf').title);
+    assert.equal(await page.isVisible('#lauf'),!hidden);
+    if(hidden)await page.evaluate(()=>{document.getElementById('lauf').hidden=false});
+    await page.waitForFunction(()=>lauf.moving);
+    assert.deepEqual(await page.evaluate(()=>{
+      document.getElementById('lauf').click();
+      const plan=lauf.round().join(' ');lauf.restart(7);
+      return plan===lauf.round().join(' ')?'':plan;
+    }),'',String(hidden));
     await page.close();
   }
   // Every line of every drawing is complete. WebKit alone complains about it, so it is counted here.
