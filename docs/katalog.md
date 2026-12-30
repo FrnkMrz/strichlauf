@@ -7,10 +7,10 @@
 | --- | ---: |
 | Das Männchen | 163 |
 | Menschen | 188 |
-| Am Wegrand | 220 |
+| Am Wegrand | 222 |
 | Landschaft | 201 |
 | Skylines und Heimat-Silhouetten | 113 |
-| Himmel und Raketen | 19 |
+| Himmel und Raketen | 17 |
 | **Gesamt** | **904** |
 
 ## Das Männchen
@@ -510,6 +510,7 @@
 - [Pinguine](../src/motive/wegrand/penguins.js): `penguins`, `PENGUINS`
 - [Pistenraupe](../src/motive/wegrand/groomer.js): `groomer`, `GROOMER`
 - [Pizzastand](../src/motive/wegrand/pizza.js): `pizza`, `PIZZA`
+- [Polarlicht-Welle](../src/motive/wegrand/polarlicht.js): `polarlicht`
 - [Prozession](../src/motive/wegrand/prozession.js): `prozession`, `PROZESSION`
 - [Radarkontrolle](../src/motive/wegrand/radar.js): `officer`, `radar`, `RADAR`
 - [Rasenmäher](../src/motive/wegrand/mower.js): `mower`
@@ -545,6 +546,7 @@
 - [St.-Martin-Laterne](../src/motive/wegrand/laternenzug.js): `laternenzug`
 - [Stadtführung](../src/motive/wegrand/stadtfuehrung.js): `stadtfuehrung`, `STADTFUEHRUNG`
 - [Startblöcke](../src/motive/wegrand/sprintstart.js): `starter`, `blocks`, `startblock`, `SPRINTSTART`
+- [Sternschnuppe](../src/motive/wegrand/sternschnuppe.js): `sternschnuppe`
 - [Storch am Weg](../src/motive/wegrand/storchNah.js): `storchNah`
 - [Straßenlaterne](../src/motive/wegrand/lamp.js): `lamp`
 - [Straßenwalze](../src/motive/wegrand/strassenwalze.js): `strassenwalze`
@@ -927,10 +929,8 @@
 - [Kunstflug mit Schrauben](../src/motive/himmel/aerobatRoll.js): `aerobatRoll`
 - [Landung der Raumkapsel](../src/motive/himmel/capsule.js): `capsule`
 - [Modellflugzeug](../src/motive/himmel/modellflugzeug.js): `modellflugzeug`
-- [Polarlicht-Welle](../src/motive/himmel/polarlicht.js): `polarlicht`
 - [Rakete mit landender Stufe](../src/motive/himmel/falcon.js): `falcon`
 - [Segelflugzeug](../src/motive/himmel/glider.js): `glider`
 - [Starship](../src/motive/himmel/starship.js): `starship`
-- [Sternschnuppe](../src/motive/himmel/sternschnuppe.js): `sternschnuppe`
 - [Wasserflugzeug](../src/motive/himmel/wasserflugzeug.js): `wasserflugzeug`
 - [Zeppelin](../src/motive/himmel/zeppelin.js): `zeppelin`
