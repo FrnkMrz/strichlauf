@@ -197,7 +197,7 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
   // Twelve whole runs, watched closely. They are the same in every pass, so once for each browser is enough.
   assert.deepEqual(await page.evaluate(()=>{
     const wrong=new Set(),big=['bank','atm','workshop','radar','gas','firehouse','recycling','woodpile','camping','easterwell','camper','suv','slurry','nightcall','shotput','discus','javelin','sprintstart','relay','motorbike','simson','lemonade','grandparents','shellgame','yoyo','pramdog','handcart','pramjog','figureskater','windsurfer','fibre','turtle','demo','wedding','beer','fair','works','team','race','band','snack','pizza','doner','xmas','ghosts','family','laola','biketour','peloton','bikefamily','polar','snowmobile','groomer','gelato','pineapple','joggler','ironing','guide','influencer','kindergarten','drums','strings','brass','grill','trex','waiter','unicycle','stilts','bubbles','chess','surfer','kitesurfer','jam','crash','yeti','mower'];let red=0,rockets=0,landings=0,eclipses=0;const ships=new Set();
-    for(let seed=1;seed<=12;seed++){
+    for(let seed=1;seed<=20;seed++){
       const check=(ok,what)=>ok||wrong.add(seed+' '+what);
       story.restart(seed);let s,alone=0,most=0,after=0,met=[],line=null,held=null,flown={},sights=0,full=0,mixed=0;const whole=!story.round().includes('GAP');story.restart(seed);
       for(let i=0;i<1500;i++){
