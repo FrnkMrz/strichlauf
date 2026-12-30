@@ -5,13 +5,13 @@
 
 | Kategorie | Anzahl |
 | --- | ---: |
-| Das Männchen | 162 |
-| Menschen | 189 |
-| Am Wegrand | 217 |
+| Das Männchen | 163 |
+| Menschen | 188 |
+| Am Wegrand | 220 |
 | Landschaft | 201 |
-| Skylines und Heimat-Silhouetten | 112 |
+| Skylines und Heimat-Silhouetten | 113 |
 | Himmel und Raketen | 19 |
-| **Gesamt** | **900** |
+| **Gesamt** | **904** |
 
 ## Das Männchen
 
@@ -155,6 +155,7 @@
 - [Uhr vom Ladegerät](../src/motive/held/watchCharge.js): `watchCharge`
 - [Unter der Glasscheibe durch](../src/motive/held/paneroll.js): `glazierHigh`, `paneHigh`
 - [Unterarmstütz](../src/motive/held/plank.js): `plank`
+- [Unterführung (Abtauchen)](../src/motive/held/senke.js): `senke`
 - [Vom Gespenst verfolgt](../src/motive/held/haunted.js): `haunted`
 - [Vom Hund verfolgt](../src/motive/held/chased.js): `chased`
 - [Waden dehnen](../src/motive/held/calfStretch.js): `calfStretch`
@@ -172,7 +173,7 @@
 - [Zähne putzen](../src/motive/held/brushTeeth.js): `brushTeeth`
 - [Zebrastreifen](../src/motive/held/zebra.js): `zebra`
 - [Zehen berühren](../src/motive/held/toes.js): `toes`
-- [Ziel](../src/motive/held/finish.js): `finish`
+- [Ziel](../src/motive/held/finish.js): `finish`, `finishBanner`
 - [Zu Hause](../src/motive/held/house.js): `house`
 - [Zug](../src/motive/held/train.js): `train`
 - [Zugreifen](../src/motive/held/reach.js): `reach`
@@ -184,7 +185,6 @@
 - [Am Kopf kratzen](../src/motive/menschen/headScratch.js): `headScratch`
 - [Angler](../src/motive/menschen/angler.js): `angler`
 - [Apfelesser](../src/motive/menschen/appleBite.js): `appleBite`
-- [Astronaut](../src/motive/menschen/astronaut.js): `astronaut`
 - [Auf Mäuerchen balancieren](../src/motive/menschen/balancieren.js): `balancieren`
 - [Bäcker mit Riesen-Baguette](../src/motive/menschen/baeckereiBaguette.js): `baeckereiBaguette`
 - [Ballett-Pirouette](../src/motive/menschen/balletSpin.js): `balletSpin`
@@ -397,6 +397,7 @@
 - [Bücherregal](../src/motive/wegrand/buecherregal.js): `buecherregal`
 - [Bullriding](../src/motive/wegrand/bullrider.js): `bullrider`, `BULLRIDER`
 - [Bungee-Springer](../src/motive/wegrand/bungee.js): `bungee`, `BUNGEE`
+- [Bunte Laufgruppe](../src/motive/wegrand/laufgruppeBunt.js): `laufgruppeBunt`, `LAUFGRUPPEBUNT`
 - [Burg](../src/motive/wegrand/castle.js): `castle`
 - [Camping mit Wohnwagen](../src/motive/wegrand/camping.js): `awning`, `CAMPING`
 - [Capoeira-Duo](../src/motive/wegrand/capoeiraDuo.js): `capoeiraDuo`, `CAPOEIRADUO`
@@ -451,6 +452,7 @@
 - [Hochzeit](../src/motive/wegrand/wedding.js): `bride`, `groom`, `heart`, `WEDDING`
 - [Holzspalter](../src/motive/wegrand/holzspalter.js): `holzspalter`
 - [Holzstoß](../src/motive/wegrand/woodpile.js): `woodpile`
+- [Hongkong Ding-Ding](../src/motive/wegrand/dingDing.js): `dingDing`
 - [Humanoider Roboter](../src/motive/wegrand/roboter.js): `roboter`
 - [Hund am Baum](../src/motive/wegrand/dogTree.js): `dogTree`
 - [Hydrant](../src/motive/wegrand/hydrant.js): `hydrant`
@@ -554,6 +556,7 @@
 - [Tauziehen](../src/motive/wegrand/tugOfWar.js): `tugOfWar`, `TUGOFWAR`
 - [Taxi](../src/motive/wegrand/taxi.js): `taxi`
 - [Taxistand](../src/motive/wegrand/taxistand.js): `taxistand`
+- [Techniker am Kabelverzweiger](../src/motive/wegrand/kabelverzweiger.js): `kabelverzweiger`, `KABELVERZWEIGER`
 - [Teermaschine](../src/motive/wegrand/teermaschine.js): `teermaschine`
 - [Telefonzelle](../src/motive/wegrand/telefonzelle.js): `telefonzelle`
 - [Tisch mit Fingerhaklern](../src/motive/wegrand/fingerhakler.js): `fingerhakler`, `FINGERHAKLER`
@@ -880,6 +883,7 @@
 - [Prag](../src/motive/skylines/skyPrag.js): `skyPrag`
 - [Reykjavík](../src/motive/skylines/skyReykjavik.js): `skyReykjavik`
 - [Rio de Janeiro](../src/motive/skylines/skyRio.js): `skyRio`
+- [Rollhofen](../src/motive/skylines/rollhofen.js): `rollhofen`
 - [Rom](../src/motive/skylines/skyRom.js): `skyRom`
 - [Salzburg](../src/motive/skylines/skySalzburg.js): `skySalzburg`
 - [San Francisco](../src/motive/skylines/skySanFrancisco.js): `skySanFrancisco`
