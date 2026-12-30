@@ -397,7 +397,7 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
       if(night)await page.click('#toggleNight');
       assert.deepEqual(await page.evaluate(async()=>(await window.axe.run()).violations.map(v=>v.id)),[],width+(night?' Nacht':' Tag'));
     }
-    await page.fill('#search','feuerwehr');assert.equal(await cards.count(),3);
+    await page.fill('#search','feuerwehr');assert.equal(await cards.count(),4);
     await page.fill('#search','rothenberg');assert.equal(await cards.count(),1);
     await cards.first().focus();await page.keyboard.press('Enter');
     assert.equal(await page.locator('#grid .card[aria-pressed=true]').count(),1);assert.match(await page.locator('#about').textContent(),/^Festung Rothenberg/);
