@@ -7,6 +7,6 @@ motif("Mönch",{
       air:"<g data-do=\"follow\" data-j=\"2\"><path d=\"M-6-13H6L8 14H-8Z\" fill=\"#8a5a33\" stroke=\"#20242f\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/></g>"}
   },
   rules:{
-    moench:{people:1,walk:10,once:true}
+    moench:{people:1,walk:10,foot:true,once:true}
   }
 });

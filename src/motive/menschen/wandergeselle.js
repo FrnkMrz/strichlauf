@@ -7,6 +7,6 @@ motif("Wandergeselle",{
       air:"<g data-do=\"follow\" data-j=\"0\"><path d=\"M-9-2H9M-5-2-4-7H4L5-2Z\" fill=\"#20242f\"/></g><g data-do=\"follow\" data-j=\"6\"><path d=\"M2 2-14-8\" fill=\"none\" stroke=\"#8a5a33\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"-13\" cy=\"-8\" r=\"4.5\" fill=\"#d21f2b\" stroke=\"#20242f\" stroke-width=\"1.2\"/></g>"}
   },
   rules:{
-    wandergeselle:{people:1,walk:14,once:true}
+    wandergeselle:{people:1,walk:14,foot:true,once:true}
   }
 });
