@@ -451,7 +451,7 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
     RUNNER:()=>overtaker(),
     JOGGER:x=>oncoming(x)
   };
-  const ON_FOOT=['grandpa','grandma',...RUNNERS,'trex','waiter','nursery','nurseryKid','pineapple','joggling','ironing','blind','guide','stroll','strollWoman','strollKid','jog','jogWoman','run','bananaRunner','hero','hike'];
+  const ON_FOOT=['grandpa','grandma',...RUNNERS,'trex','waiter','nursery','nurseryKid','pineapple','joggling','ironing','blind','guide','stroll','strollWoman','strollKid','jog','jogWoman','run','sprint','bananaRunner','hero','hike'];
   const PACE={pramTwin:14,pramDog:12,handcart:13,phoneWalk:15,pram:14,dog:12,hike:13,poles:18,rollator:7,astronaut:16},FACING=['yoyo','wave','clap','sign','bell','juggler','balloons','hoop','trumpet','lifter','rope','farmer','cheer','photo','map','listen'];
   // How fast a sight moves, to the left with a minus. Vehicles come from behind or towards the hero.
   const DRIVE={camper:135,suv:195,slurry:88,motorbike:235,simson:112,car:210,omnibus:125,caravan:150,truck:140,fire:260,tractor:84},ROAM={boars:13,hedgehog:4,ducks:11,goose:15,rabbit:85,fox:-60,snail:1.5,turtle:1.2,mower:7,polar:9,frog:9,hotAir:-9,plane:55};

@@ -14,34 +14,42 @@ vm.runInNewContext(
 );
 const { STORY_FIGURES, STORY_THINGS } = sandbox.__exports;
 
-function extractArray(name) {
-  const m = storySrc.match(new RegExp(`\\bconst\\s+${name}\\s*=\\s*(\\[[\\s\\S]*?\\])(?=[,;])`));
-  if (!m) return [];
-  try {
-    return vm.runInNewContext(m[1], {});
-  } catch {
-    return [];
+// Extracts a balanced [...] or {...} literal assigned to `name` in src/story.js,
+// supporting comma-separated multi-declarations such as `const REGIONS=[...],WARM=[...],WINTER=[...];`.
+function extractLiteral(name, openChar, closeChar) {
+  const match = new RegExp(`\\b${name}\\s*=\\s*\\${openChar}`).exec(storySrc);
+  if (!match) throw new Error(`Konnte ${name} in src/story.js nicht finden`);
+  const start = match.index + match[0].length - 1;
+  let depth = 0;
+  let quote = null;
+  for (let i = start; i < storySrc.length; i++) {
+    const ch = storySrc[i];
+    if (quote) {
+      if (ch === '\\') { i++; continue; }
+      if (ch === quote) quote = null;
+      continue;
+    }
+    if (ch === "'" || ch === '"' || ch === '`') { quote = ch; continue; }
+    if (ch === openChar) depth++;
+    else if (ch === closeChar && --depth === 0) {
+      return vm.runInNewContext('(' + storySrc.slice(start, i + 1) + ')', {});
+    }
   }
+  throw new Error(`Unvollständiges Literal für ${name} in src/story.js`);
 }
 
-function extractKeys(name) {
-  const m = storySrc.match(new RegExp(`\\bconst\\s+${name}\\s*=\\s*\\{([^}]*)\\}`));
-  if (!m) return [];
-  return [...m[1].matchAll(/([A-Za-z0-9_]+)\s*:/g)].map(r => r[1]);
-}
-
-const regions = extractArray('REGIONS');
-const warm = extractArray('WARM');
-const winter = extractArray('WINTER');
-const streets = extractArray('STREETS');
-const halfKeys = extractKeys('HALF');
+const regions = extractLiteral('REGIONS', '[', ']');
+const warm = extractLiteral('WARM', '[', ']');
+const winter = extractLiteral('WINTER', '[', ']');
+const streets = extractLiteral('STREETS', '[', ']');
+const half = extractLiteral('HALF', '{', '}');
 
 const landscapeSet = new Set([
   ...regions.flat(),
   ...warm.flat(),
   ...winter.flat(),
   ...streets,
-  ...halfKeys
+  ...Object.keys(half)
 ]);
 landscapeSet.delete('CITY');
 
@@ -94,4 +102,4 @@ ${fmtList(things)}
 `;
 
 fs.writeFileSync(path.join(root, 'docs/katalog.md'), md, 'utf8');
-console.log(`docs/katalog.md aktualisiert (${figures.length} Figuren, ${allThings.length} Dinge/Hintergründe).`);
+console.log(`docs/katalog.md aktualisiert (${figures.length} Figuren, ${landscapes.length} Hintergründe, ${sky.length} Himmel, ${things.length} Dinge).`);
