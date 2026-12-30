@@ -172,6 +172,8 @@ Blass, weit weg, niemand geht hin. Ordner `landschaft`.
 
    Eine Gegend ist eine Liste von Stücken, die zusammenpassen. Aus Gegenden mit mehr als drei Stücken werden drei oder vier ausgelost, kürzere kommen ganz und in dieser Reihenfolge. Lieber eine vorhandene ergänzen oder ein kurzes neues Paar anlegen: `['greenhouse','fields']`.
 
+   **Städte** heißen `sky` und dann groß weiter (`skyRom`, Ordner `skylines`). Eine Gegend mit einer solchen Stadt gilt als Städtegruppe, und davon kommt höchstens eine je Lauf. Darum gehören Städte eines Landes oder Erdteils zusammen in eine Gegend und nicht einzeln zwischen Wald und Dorf.
+
 Häuser, die dicht an dicht in der Stadt stehen, gehören dort nach `STREETS`. Sie dürfen höchstens 56 zu jeder Seite breit sein.
 
 ### B. Ding oder Tier am Wegesrand

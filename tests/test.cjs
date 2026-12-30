@@ -369,6 +369,21 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
     story.restart(7);const before=story.advance(90000).told.join();story.show('BANK');story.restart(7);if(story.advance(90000).told.join()!==before)wrong.push('Lauf nach der Vorschau anders');
     return [wrong,never];
   }),[['held/run: nicht zu sehen'],['held/finish','skylines/skyline']]);
+  // At most one group of cities per run, so that woods and villages keep their place. In the long run there are several.
+  {
+    const cities=await page.evaluate(()=>{
+      if(story.playing)document.getElementById('story').click();
+      const groups=[REGIE.REGIONS,REGIE.WARM,REGIE.WINTER].flat().map(place=>place.filter(name=>/^sky[A-Z]/.test(name))).filter(place=>place.length),runs=[];
+      for(let seed=1;seed<=14;seed++){
+        const seen=new Set();story.restart(seed);
+        for(let i=0,s;i<700&&!s?.told.includes('END');i++){s=story.advance(500);s.near.filter(name=>/^sky[A-Z]/.test(name)).forEach(name=>seen.add(name))}
+        runs.push({seed,seen:[...seen],one:groups.some(place=>[...seen].every(name=>place.includes(name)))});
+      }
+      return runs;
+    });
+    assert.deepEqual(cities.filter(run=>!run.one||run.seen.length>4),[]);
+    assert.ok(new Set(cities.flatMap(run=>run.seen)).size>8,'zu wenige Städte');
+  }
   // The catalogue: a card for everything, found by its German name and chosen by the address. By day and by night, narrow and wide.
   for(const width of [320,375,1200]){
     const page=await open('demo/katalog.html#wegrand/polar',{viewport:{width,height:700}},()=>document.querySelectorAll('#grid .card').length>300&&document.querySelector('#story[title] svg[viewBox]')),cards=page.locator('#grid .card:visible');
