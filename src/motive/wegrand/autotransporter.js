@@ -1,0 +1,8 @@
+motif("Autotransporter",{
+  things:{
+    autotransporter:"<path d=\"M-54-7H46V-11H-54ZM-52-26H22V-29H-52ZM-48-26V-11M-8-26V-11M18-26V-11\" fill=\"#8b90a0\" stroke=\"#20242f\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><path d=\"M24-11V-32H38Q43-31 45-22L50-18V-11Z\" fill=\"#3a45d6\" stroke=\"#20242f\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><path d=\"M29-28H38L41-20H29Z\" fill=\"#cfe4fb\" stroke=\"#20242f\" stroke-width=\"1.3\"/><path d=\"M-46-31V-37L-38-43H-26L-20-37-16-35V-31Z\" fill=\"#d6006e\" stroke=\"#20242f\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><path d=\"M-10-31V-37L-2-43H10L16-37 20-35V-31Z\" fill=\"#f2c230\" stroke=\"#20242f\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><path d=\"M-44-13V-19L-36-24H-24L-18-19-14-17V-13Z\" fill=\"#2f7d4f\" stroke=\"#20242f\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><circle cx=\"-40\" cy=\"-5\" r=\"5\" fill=\"#20242f\"/><circle cx=\"-40\" cy=\"-5\" r=\"2.0\" fill=\"white\"/><path data-do=\"spin\" data-x=\"-40\" data-y=\"-5\" data-r=\"5\" d=\"M-3.3 0H3.3M0 -3.3V3.3\" fill=\"none\" stroke=\"#8b90a0\" stroke-width=\"1.1\"/><circle cx=\"-26\" cy=\"-5\" r=\"5\" fill=\"#20242f\"/><circle cx=\"-26\" cy=\"-5\" r=\"2.0\" fill=\"white\"/><path data-do=\"spin\" data-x=\"-26\" data-y=\"-5\" data-r=\"5\" d=\"M-3.3 0H3.3M0 -3.3V3.3\" fill=\"none\" stroke=\"#8b90a0\" stroke-width=\"1.1\"/><circle cx=\"36\" cy=\"-5\" r=\"5\" fill=\"#20242f\"/><circle cx=\"36\" cy=\"-5\" r=\"2.0\" fill=\"white\"/><path data-do=\"spin\" data-x=\"36\" data-y=\"-5\" data-r=\"5\" d=\"M-3.3 0H3.3M0 -3.3V3.3\" fill=\"none\" stroke=\"#8b90a0\" stroke-width=\"1.1\"/>"
+  },
+  rules:{
+    autotransporter:{sights:1,dark:1,drive:135,once:true}
+  }
+});
