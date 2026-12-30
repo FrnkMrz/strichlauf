@@ -1,9 +1,9 @@
 {
   "name": "strichlauf",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "Ein Strichmännchen läuft zehn Kilometer, und unterwegs passiert allerhand.",
-  "license": "(AGPL-3.0-only AND CC-BY-4.0)",
+  "license": "(AGPL-3.0-only AND CC-BY-NC-4.0)",
   "repository": "github:FrnkMrz/strichlauf",
   "scripts": {
     "build": "node build.cjs",

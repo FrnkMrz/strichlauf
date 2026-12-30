@@ -15,4 +15,8 @@ Wie man etwas einbaut, steht Schritt für Schritt in [docs/szenen-bauen.md](docs
 
 ## Rechte
 
-Mit deinem Beitrag bestätigst du, dass er von dir stammt oder du ihn weitergeben darfst, und stellst ihn unter die Lizenzen dieses Repos: Code unter [AGPL-3.0](LICENSE), Zeichnungen unter [CC BY 4.0](LICENSE-ZEICHNUNGEN.txt). Damit dürfen alle die Zeichnungen verwenden, auch in Filmen und auch kommerziell, solange die Quelle genannt wird.
+Veröffentlicht wird dein Beitrag unter den Lizenzen dieses Repos: Code unter [AGPL-3.0](LICENSE), Zeichnungen unter [CC BY-NC 4.0](LICENSE-ZEICHNUNGEN.txt).
+
+Dazu bestätigst du einmal die kurze [Beitragsvereinbarung](BEITRAGSVEREINBARUNG.md). Darin sagst du, dass der Beitrag von dir stammt oder du ihn weitergeben darfst, und erlaubst Frank März die weitere Nutzung, auch kommerziell und in Filmen. Deine eigenen Rechte behältst du. Ohne diese Bestätigung wird kein Beitrag von anderen übernommen.
+
+Beim ersten Pull Request fragt dich der Dienst [CLA assistant](https://cla-assistant.io) von SAP danach. Du meldest dich dort mit GitHub an und stimmst mit einem Klick zu. Der Dienst speichert deinen GitHub-Namen und den Zeitpunkt.

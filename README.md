@@ -76,6 +76,10 @@ Wer mitmachen will, liest [CONTRIBUTING.md](CONTRIBUTING.md) und für neue Szene
 | Was | Lizenz |
 | --- | --- |
 | Programmcode, alles außer den Zeichnungen | [AGPL-3.0](LICENSE) |
-| Zeichnungen: `src/figures.js` und in `src/motive/` alles unter `figures` und `things` | [CC BY 4.0](LICENSE-ZEICHNUNGEN.txt), bitte mit „Strichlauf, Frank März und Mitwirkende“ nennen |
+| Zeichnungen: `src/figures.js` und in `src/motive/` alles unter `figures` und `things` | [CC BY-NC 4.0](LICENSE-ZEICHNUNGEN.txt), bitte mit „Strichlauf, Frank März und Mitwirkende“ nennen |
+
+**Nicht kommerziell:** Die Zeichnungen darfst du mit Namensnennung weitergeben und verändern, auch in eigenen Videos, solange es nicht um Geld geht. Wer sie kommerziell nutzen will, fragt vorher Frank März, am einfachsten über ein [Issue](https://github.com/FrnkMrz/strichlauf/issues).
+
+Frühere Fassungen, bis Version 0.2.0 vom 30.12.2026, sind unter CC BY 4.0 erschienen und dürfen so weiter genutzt werden.
 
 Name und Logo von MissingMile gehören nicht dazu.

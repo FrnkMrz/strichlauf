@@ -45,5 +45,5 @@ body:
     attributes:
       label: Rechte
       options:
-        - label: Idee und Skizze stammen von mir und dürfen unter den Lizenzen dieses Repos verwendet werden.
+        - label: Idee und Skizze stammen von mir, und ich stimme der [Beitragsvereinbarung](https://github.com/FrnkMrz/strichlauf/blob/main/BEITRAGSVEREINBARUNG.md) zu.
           required: true

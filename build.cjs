@@ -1,7 +1,7 @@
 // Puts everything into one file for other pages: dist/strichlauf.js and dist/strichlauf.css.
 const fs=require('node:fs'),path=require('node:path'),{version}=require('./package.json'),sources=require('./sources.cjs');
 const dist=path.join(__dirname,'dist');
-const note=`/*! Strichlauf ${version}, https://github.com/FrnkMrz/strichlauf\n * Code: AGPL-3.0-only. Drawings: CC BY 4.0, Strichlauf, Frank März and contributors. */\n`;
+const note=`/*! Strichlauf ${version}, https://github.com/FrnkMrz/strichlauf\n * Code: AGPL-3.0-only. Drawings: CC BY-NC 4.0, no commercial use, Strichlauf, Frank März and contributors. */\n`;
 fs.mkdirSync(dist,{recursive:true});
 fs.writeFileSync(path.join(dist,'strichlauf.js'),note+sources.all());
 fs.writeFileSync(path.join(dist,'strichlauf.css'),note+sources.read('strichlauf.css'));
