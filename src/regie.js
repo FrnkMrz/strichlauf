@@ -3,8 +3,8 @@
 const REGIE=(()=>{
   const BEFORE={
     plan:['think','draw','heights','desk'],
-    warm:['lunge','toes','thigh','yoga','bend','arms','jack','sideLunge','knees','legSwing'],
-    strong:['squat','pushup','burpee'],
+    warm:['lunge','toes','thigh','yoga','bend','arms','jack','sideLunge','knees','legSwing','buttKicks','shoulderRoll','hipCircle','calfStretch','lungeTwist','windmillStretch','ankleCircle','neckStretch','catCow','downDog','skaterHops','airRope','shadowBox'],
+    strong:['squat','pushup','burpee','plank','sidePlank','climbers','tuckJump'],
     start:['press','forgotStart','satellite']
   };
   const STREETS=['gables','towers','townhall','shops','crane','dome','towers','gables'];
@@ -24,7 +24,7 @@ const REGIE=(()=>{
     extra:[['LEAP'],['LEAP'],['LEAP'],['UNDERPASS'],['PANE'],['PANEROLL'],['log'],['barrier'],['HILL'],['FAR'],['drone'],['chased'],['LIGHT'],['phone'],['withDog'],['SIGNPOST','map'],['WARNING','trip','limp'],['bales'],['puddle'],['lace'],['wave']]
   };
   const AFTER={
-    cool:['toes','thigh','bend','lunge','yoga','squat','sideLunge','pushup'],
+    cool:['toes','thigh','bend','lunge','yoga','squat','sideLunge','pushup','shoulderRoll','hipCircle','calfStretch','lungeTwist','windmillStretch','ankleCircle','neckStretch','catCow','downDog'],
     finish:[['selfie'],['won'],['cheer'],['BAND','dance']],
     rest:[['SNACK','sausage'],['SPAETI','drink'],['GELATO','cone'],['PIZZA','slice'],['DONER','kebab'],['WATER','drink'],['massage'],['massage'],['flat'],['WATER','drink','talk'],['WATER','banana']],
     // Not everybody goes home at once.
