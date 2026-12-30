@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self';style-src 'self';img-src 'self' data:">
+<title>Strichlauf – Katalog aller Motive</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="katalog.css">
+<body>
+<main>
+  <header class="top">
+    <div>
+      <h1>Strichlauf – Motivkatalog</h1>
+      <p class="lead">Alle Figuren, Hintergründe, Himmelsobjekte und Dinge auf einen Blick. <a href="../index.html">Zurück zum Lauf</a></p>
+    </div>
+    <div class="toggles" role="group" aria-label="Ansicht">
+      <button type="button" id="toggleMotion" aria-pressed="false">Anhalten</button>
+      <button type="button" id="toggleNight" aria-pressed="false">Nachtansicht</button>
+    </div>
+  </header>
+
+  <section class="controls" aria-label="Filter">
+    <label class="search-wrap" for="search">
+      <span class="sr-only">Motiv suchen</span>
+      <input id="search" type="search" placeholder="Motiv suchen (z. B. rothenberg, spaeti, jet) …" autocomplete="off">
+    </label>
+    <div class="filters" id="filters" role="group" aria-label="Kategorien"></div>
+  </section>
+
+  <p class="summary" id="summary" aria-live="polite"></p>
+  <div class="grid" id="grid"></div>
+  <div id="engineHost" hidden aria-hidden="true"></div>
+</main>
+<script src="../src/figures.js"></script>
+<script src="../src/stick.js"></script>
+<script src="../src/story-figures.js"></script>
+<script src="../src/story.js"></script>
+<script src="katalog.js"></script>
+</body>
+</html>

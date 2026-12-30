@@ -133,7 +133,7 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
         if(what==='haunted')check(all.slice(go,i).includes('NIGHT'),'Gespenst am hellen Tag');
         if(what==='SKIER')check(all.slice(go,i).includes('SNOW'),'Ski ohne Schnee');
         if(what==='kiss')check(all[i-1]==='house','Kuss nicht daheim');
-        if(what==='drink')check(['WATER','banana'].includes(all[i-1]),'Trinken ohne Wasser');
+        if(what==='drink')check(['WATER','banana','SPAETI'].includes(all[i-1]),'Trinken ohne Wasser');
         if(what==='urgent')check(all.slice(go,i).includes('drink')&&['behindTree','behindBush','TOILET'].includes(all[i+1]),'muss ohne Trinken oder ohne Baum');
         if(what==='TOILET')check(all[i-1]==='urgent','Häuschen ohne Grund');
         if(what==='RED')check(all.slice(i,i+3).join()==='RED,STOP,GREEN','Uhr an der Ampel');
@@ -337,6 +337,19 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
     const spare=['strollWet','strollWomanWet','strollKidWet','skyline'];
     const source=fs.readFileSync(path.join(__dirname,'../src/story.js'),'utf8'),words=new Set(source.match(/\w+/g));
     assert.deepEqual((await page.evaluate(()=>Object.keys({...STORY_FIGURES,...STORY_THINGS}))).filter(name=>!words.has(name)&&!spare.includes(name)),[]);
+  }
+  // The interactive motif catalog renders all figures and things cleanly, filters, switches night mode and passes axe.
+  for(const width of [375,1200]){
+    const kpage=await open('demo/katalog.html',{viewport:{width,height:700}},()=>document.querySelectorAll('#grid .card').length>300);
+    assert.deepEqual(await kpage.evaluate(()=>[document.documentElement.scrollWidth<=innerWidth,document.querySelectorAll('#grid .card').length===Object.keys(STORY_FIGURES).length+Object.keys(STORY_THINGS).length]),[true,true],String(width));
+    await kpage.fill('#search','rothenberg');
+    assert.equal(await kpage.evaluate(()=>document.querySelectorAll('#grid .card:not([hidden])').length),1);
+    await kpage.fill('#search','');
+    await kpage.evaluate(axe);
+    assert.deepEqual(await kpage.evaluate(async()=>(await window.axe.run()).violations.map(v=>v.id)),[]);
+    await kpage.click('#toggleNight');
+    assert.deepEqual(await kpage.evaluate(async()=>(await window.axe.run()).violations.map(v=>v.id)),[]);
+    await kpage.close();
   }
   assert.deepEqual(errors,[]);
   console.log(engine+': Geschichte geprüft');
