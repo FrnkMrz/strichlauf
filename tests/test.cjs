@@ -5,11 +5,11 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
 (async()=>{
   await new Promise(done=>server.listen(0,'127.0.0.1',done));
   const home='http://127.0.0.1:'+server.address().port+'/',browser=await launcher.launch();
-  const errors=[],open=async(address,options={})=>{
+  const errors=[],open=async(address,options={},ready=()=>document.getElementById('seed').value)=>{
     const page=await browser.newPage({locale:'de-DE',viewport:{width:1200,height:700},...options});
     page.on('pageerror',e=>{if(!/^ResizeObserver loop completed/.test(e.message))errors.push(e.message)});
     page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
-    await page.goto(home+address);await page.waitForFunction(()=>document.getElementById('seed').value);
+    await page.goto(home+address);await page.waitForFunction(ready);
     return page;
   };
   try{
@@ -45,6 +45,13 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
       if(s.told.length||most<wide)wrong.push('geht nicht hinaus '+most);
       return wrong.slice(0,5);
     }),[]);
+    await page.close();
+  }
+  // The built file with nothing but a strip, as the README shows it: no watch, no sign, moving or still.
+  require('../build.cjs');
+  for(const reducedMotion of ['no-preference','reduce']){
+    const page=await open('tests/einbinden.html',{reducedMotion},()=>document.getElementById('lauf').title);
+    assert.deepEqual(await page.evaluate(()=>{lauf.restart(7);const s=lauf.advance(60000);return [s.told.length>0,s.watch,document.getElementById('lauf').title]}),[true,'',reducedMotion==='reduce'?'Geschichte weitererzählen':'Geschichte anhalten']);
     await page.close();
   }
   // Every line of every drawing is complete. WebKit alone complains about it, so it is counted here.
