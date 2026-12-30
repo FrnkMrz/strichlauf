@@ -298,6 +298,46 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
     }
     return wrong;
   }),[]);
+  // Every motif is entered wherever it has to be, see docs/szenen-bauen.md. A name with a slip in it would otherwise just never come, or break a run now and then.
+  assert.deepEqual(await page.evaluate(()=>{
+    const I=story.inside,T=STORY_THINGS,F=STORY_FIGURES,wrong=[],say=(ok,what)=>{if(!ok)wrong.push(what)};
+    const svg=I.piece('svg',{width:800,height:300,viewBox:'-400 -200 800 300'});document.body.append(svg);
+    const box=markup=>{const g=I.piece('g',{});I.draw(markup,g);for(const e of g.querySelectorAll('[data-do]'))e.remove();svg.replaceChildren(g);return g.getBBox()};
+    // The barriers to jump over and the fence of the spectators are old namesakes.
+    for(const name of Object.keys(T))say(name==='barrier'||!(name in F),name+': Figur und Ding heißen gleich');
+    const land=[...new Set([I.REGIONS,I.WARM,I.WINTER].flat(2).filter(n=>n!=='CITY'))];
+    for(const name of [...land,...I.STREETS]){
+      if(!(name in T)){say(false,name+': Landschaft ohne Zeichnung');continue}
+      say(!/#20242f|#d6006e|#3a45d6|class=/.test(T[name]),name+': Landschaft muss blass sein');
+      // The train is hidden until it comes.
+      const b=box(T[name]),wide=Math.max(-b.x,b.x+b.width);
+      if(name!=='railway'&&!I.STREETS.includes(name))say(wide<=(I.HALF[name]||30)+4,`${name}: ${Math.ceil(wide)} breit, in HALF steht ${I.HALF[name]||'nichts, also 30'}`);
+    }
+    for(const name of Object.keys(I.HALF))say(land.includes(name),name+': in HALF, aber in keiner Landschaft');
+    for(const [name,markup] of Object.entries(T))say(box(markup).y>=-61,name+': ragt oben hinaus');
+    for(const f of Object.values(I.FIGS)){
+      say(f.time>0&&f.keys.length&&f.keys.every(k=>k.length===11&&k.every(p=>p.length===2&&p.every(Number.isFinite))),f.name+': jede Haltung braucht elf Punkte');
+      say(f.keys.every(k=>k[0][1]>=-55),f.name+': Kopf ragt oben hinaus');
+    }
+    for(const name of [...I.RUN.people,...I.BEFORE.people,...I.AFTER.people])say(name in I.ONES||name in F,name+': weder in ONES noch eine Figur');
+    for(const name of [...I.RUN.sights,...I.RUN.dark,...I.WIDE])say(name in I.SIGHTS||name in T,name+': weder in SIGHTS noch ein Ding');
+    const {people,sights,dark,...plans}=I.RUN,{people:before,...first}=I.BEFORE,{people:after,...last}=I.AFTER;
+    const planned=[...Object.values(plans),...Object.values(first),...Object.values(last),I.HALTS,I.WEAR,I.TEN,I.DRONES,I.PRAMS,I.NOTICE].flat(3);
+    for(const name of planned)say(name in I.EVENTS||name in F,name+': weder in EVENTS noch eine Figur');
+    for(const name of I.JUMPS)say(name in F&&name in I.OVER,name+': Sprung ohne Figur oder ohne Eintrag in OVER');
+    for(const name of [...Object.keys(I.RUSH),...Object.keys(I.OVER)])say(name in F,name+': in RUSH oder OVER, aber keine Figur');
+    const all=new Set([...people,...sights,...dark,...planned,...Object.keys(F),...Object.keys(T),...Object.keys(I.ONES),...Object.keys(I.SIGHTS),...Object.keys(I.EVENTS)]),small=new Set([...all].map(n=>n.toLowerCase()));
+    for(const list of ['FROST','FINE','GREEN','SUMMER','DAYLIGHT','GROUPS','SLOW','FACING','LITTER','LEAPS','DRIVE','ROAM','PACE'])for(const name of Array.isArray(I[list])||I[list] instanceof Set?I[list]:Object.keys(I[list]))say(all.has(name),`${name}: steht in ${list}, gibt es aber nicht`);
+    for(const name of I.BIG)say(small.has(name),name+': steht in BIG, gibt es aber nicht (dort alles klein geschrieben)');
+    svg.remove();
+    return wrong;
+  }),[]);
+  // And nothing has been drawn in vain. The umbrellas get their name put together, the skyline waits for a page that wants it.
+  {
+    const spare=['strollWet','strollWomanWet','strollKidWet','skyline'];
+    const source=fs.readFileSync(path.join(__dirname,'../src/story.js'),'utf8'),words=new Set(source.match(/\w+/g));
+    assert.deepEqual((await page.evaluate(()=>Object.keys({...STORY_FIGURES,...STORY_THINGS}))).filter(name=>!words.has(name)&&!spare.includes(name)),[]);
+  }
   assert.deepEqual(errors,[]);
   console.log(engine+': Geschichte geprüft');
   }finally{await browser.close();server.close()}

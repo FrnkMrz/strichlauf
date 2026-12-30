@@ -8,7 +8,10 @@
   "scripts": {
     "build": "node build.cjs",
     "start": "node demo/server.cjs",
-    "test": "node tests/test.cjs"
+    "test": "node tests/test.cjs",
+    "motive": "node tools/motive.cjs",
+    "szenen": "node tools/szenen.cjs",
+    "viele": "node tools/viele.cjs"
   },
   "devDependencies": {
     "axe-core": "4.14.1",
