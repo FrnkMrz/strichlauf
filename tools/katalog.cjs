@@ -59,11 +59,18 @@ const skySet = new Set([
   'hotAir', 'plane', 'rainbow', 'ufo', 'cloud'
 ]);
 
+const skylineSet = new Set([
+  'skyline', 'rothenberg', 'glatzenstein', 'schnaittach',
+  'hohenstein', 'moritzberg', 'lauf', 'nuernberg'
+]);
+const isSkyline = name => skylineSet.has(name) || /^sky[A-Z]/.test(name);
+
 const figures = Object.keys(STORY_FIGURES).sort();
 const allThings = Object.keys(STORY_THINGS).sort();
-const landscapes = allThings.filter(k => landscapeSet.has(k) && !skySet.has(k));
+const skylines = allThings.filter(k => isSkyline(k));
+const landscapes = allThings.filter(k => landscapeSet.has(k) && !skySet.has(k) && !isSkyline(k));
 const sky = allThings.filter(k => skySet.has(k));
-const things = allThings.filter(k => !landscapeSet.has(k) && !skySet.has(k));
+const things = allThings.filter(k => !landscapeSet.has(k) && !skySet.has(k) && !isSkyline(k));
 
 const fmtList = list => list.map(k => `\`${k}\``).join(', ');
 
@@ -77,6 +84,7 @@ const md = `# Strichlauf – Motivkatalog
 | Kategorie | Anzahl |
 | --- | ---: |
 | Figuren (\`STORY_FIGURES\`) | ${figures.length} |
+| Skylines & Heimat-Silhouetten | ${skylines.length} |
 | Hintergründe & Landschaften | ${landscapes.length} |
 | Himmel & Raketen | ${sky.length} |
 | Orte, Gebäude, Fahrzeuge & Dinge | ${things.length} |
@@ -87,6 +95,10 @@ const md = `# Strichlauf – Motivkatalog
 ## Figuren (${figures.length})
 
 ${fmtList(figures)}
+
+## Skylines & Heimat-Silhouetten (${skylines.length})
+
+${fmtList(skylines)}
 
 ## Hintergründe & Landschaften (${landscapes.length})
 
@@ -102,4 +114,4 @@ ${fmtList(things)}
 `;
 
 fs.writeFileSync(path.join(root, 'docs/katalog.md'), md, 'utf8');
-console.log(`docs/katalog.md aktualisiert (${figures.length} Figuren, ${landscapes.length} Hintergründe, ${sky.length} Himmel, ${things.length} Dinge).`);
+console.log(`docs/katalog.md aktualisiert (${figures.length} Figuren, ${skylines.length} Skylines, ${landscapes.length} Hintergründe, ${sky.length} Himmel, ${things.length} Dinge).`);
