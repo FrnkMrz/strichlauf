@@ -1074,7 +1074,7 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
     else if(act.over){
       own=X-act.x>act.range[0];
       if(X-act.x>act.range[1]){if(act.more){act.more--;act.x+=act.gap}else now=null;own=false}else if(own){
-        if(fig!==act.over)become(act.over,act.over.once);
+        if(fig!==act.over)become(act.over,act.over.once||Boolean(act.over.air));
         want=act.gap?115:60;
         // Some jumps go along with the way: hands on the stone when the hero is above it.
         if(act.over.once){const n=act.over.keys.length,[a,b]=act.range;figTime=Math.max(0,Math.min(1,(X-act.x-a)/(b-a)))*act.over.time*(n-1)/n}
@@ -1108,7 +1108,8 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
         const hit=things.find(o=>!o.reacted&&!o.gone&&!o.land&&o.up>.6&&Math.abs(o.x-X)<(o.sky?90:52)&&COMBOS.react(nameOf(o)));
         if(hit){hit.reacted=true;const poseName=COMBOS.react(nameOf(hit));if(FIGS[poseName])react={fig:FIGS[poseName],left:1050}}
       }
-      become(rise>0?FIGS.uphill:rise<0?FIGS.downhill:react?react.fig:gait);
+      const nextFig=rise>0?FIGS.uphill:rise<0?FIGS.downhill:react?react.fig:gait;
+      become(nextFig,Boolean(react&&nextFig===react.fig&&fig!==nextFig&&nextFig.air));
     }else react=null;
     mix=Math.min(1,mix+dt/(now?.slow||280));
     const q=smooth(mix),next_=poseAt(fig,figTime);
