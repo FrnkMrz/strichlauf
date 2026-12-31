@@ -865,7 +865,7 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
         if(pickItem.plan.includes('START')&&pickItem.line?.start&&STORY_THINGS[pickItem.line.start]){end=Math.max(end,X+ahead()+12);place(pickItem.line.start,pickItem.line.start==='start'?20:96,{name:pickItem.line.start})}
         if(pickItem.plan.includes('FINISH')&&pickItem.line?.finish&&STORY_THINGS[pickItem.line.finish]){end=Math.max(end,X+ahead()+12);place(pickItem.line.finish,96,{name:pickItem.line.finish})}
         if(pickItem.name==='eclipse')eclipse=1;
-        else if(['starship','falcon'].includes(pickItem.name)){ship=pickItem.name;put(X+ahead()-40,STORY_THINGS[ship],{sky:true,flat:true,up:1,hold:true,distant:true,age:950,lives:true})}
+        else if(ROCKETS.includes(pickItem.name)){ship=pickItem.name;put(X+ahead()-40,STORY_THINGS[ship],{sky:true,flat:true,up:1,hold:true,distant:true,age:950,lives:true})}
         else if(['catcher','capsule'].includes(pickItem.name)){ship=pickItem.name==='capsule'?'falcon':'starship';put(X+ahead()-40,STORY_THINGS[pickItem.name],{sky:true,flat:true,up:1,hold:true,distant:true,age:0,lives:true})}
         else if(pickItem.sky){const v=SKY[pickItem.name];put(X-heroX-30,STORY_THINGS[pickItem.name],{name:pickItem.name,sky:true,up:1,hold:true,flat:true,fly:true,v})}
       }else{single=null;plan=['RUN']}
@@ -967,10 +967,11 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
     // One motif alone: no opening, no rockets but the one that is wanted, and the right one on top of every bag.
     weather=single.weather;opening=opened;nextFlight=single.sky?3000:Infinity;launch=landing=eclipseAt=0;
     for(const [bag,name] of Object.entries(single.bags||{}))bags.set(bag,Array(9).fill(name));
-    if(single.name==='eclipse')eclipseAt=.62;else if(['starship','falcon'].includes(single.name))launch=.62;else if(['catcher','capsule'].includes(single.name)){landing=.62;ship=single.name==='capsule'?'falcon':'starship'}
+    if(single.name==='eclipse')eclipseAt=.62;else if(ROCKETS.includes(single.name))launch=.62;else if(['catcher','capsule'].includes(single.name)){landing=.62;ship=single.name==='capsule'?'falcon':'starship'}
   }
   // How a motif can be seen: the plan of a short run, its weather and what has to come out of which bag. Null for what is only a part of others.
   let single=null,playlist=null;
+  const ROCKETS=['starship','falcon','ariane6','longMarch','electron'];
   const LANDS=[...REGIONS,...WARM,...WINTER,STREETS].flat(),WAYS=Object.values(RUN).flat(),STANDING=[['COFFEE'],['SHOES'],['load'],['shower'],['forgotStop'],['house','kiss'],['house','LAUNDRY'],...AFTER.home.map(what=>['house',what]),...[...Object.values(BEFORE).flat(),...AFTER.cool,...NOTICE,...WEAR].map(what=>[what]),...AFTER.finish,...AFTER.rest,...AFTER.outside];
   function alone_(name){
     const rules=STORY_RULES[name]||{},short=list=>list.filter(what=>what.includes(name)).sort((a,b)=>a.length-b.length)[0];
@@ -983,7 +984,7 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
       const c=COMBOS.CLUSTERS.find(it=>it.id===name);
       return run(['SHOW'],{cluster:c.id,weather:c.weather?.[0]||'sun'});
     }
-    if(['starship','falcon','catcher','capsule'].includes(name))return run(['RUN','RUN','RUN','RUN'],{bags:{rockets:name}});
+    if([...ROCKETS,'catcher','capsule'].includes(name))return run(['RUN','RUN','RUN','RUN'],{bags:{rockets:name}});
     const line=LINES.find(it=>it.start!=='start'&&it.start===name||it.finish===name);
     if(line)return run(line.start===name?['RUN']:['FINISH'],{line});
     if(rules.sky)return run(['RUN'],{sky:true,bags:{sky:name}});
@@ -1190,9 +1191,9 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
       // The landscape waits until it has the sky to itself. Far away as it is, it stays in view for long.
       const x=X+ahead()-60,edge=X+width-heroX+30;
       grove=Math.max(grove,edge+10);
-      if(!red&&!things.some(o=>(o.land||o.grove)&&o.x+(o.half||20)>x-45)){ship=pick('rockets',['starship','falcon']);put(x,STORY_THINGS[ship],{sky:true,flat:true,up:1,hold:true,distant:true,age:950,lives:true});launch=0;rockets++;grove=edge+430;nextFlight=Math.max(nextFlight,14000);
-        // The ship needs its time in space. Only what has started can come back.
-        const back=(X-marks[0])/KILOMETRE+1.2+random()*.8;if(back<goalKm-.8)landing=back;
+      if(!red&&!things.some(o=>(o.land||o.grove)&&o.x+(o.half||20)>x-45)){ship=pick('rockets',ROCKETS);put(x,STORY_THINGS[ship],{sky:true,flat:true,up:1,hold:true,distant:true,age:950,lives:true});launch=0;rockets++;grove=edge+430;nextFlight=Math.max(nextFlight,14000);
+        // The ship needs its time in space. Reusable rockets return later for a landing.
+        const back=(X-marks[0])/KILOMETRE+1.2+random()*.8;if(back<goalKm-.8&&(ship==='starship'||ship==='falcon'))landing=back;
       }
     }
     if(landing&&running&&X>marks[0]+KILOMETRE*landing){
