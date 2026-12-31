@@ -272,7 +272,7 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
       ...kilometres.flatMap((what,i)=>[...(hour==='evening'&&i===late?['NIGHT']:hour==='morning'&&i===bright?['DAY']:[]),...what,...(i<lastIdx?['STONE']:[]),...(vaults.includes(i)?['VAULT']:[]),...(i===wheel?['cartwheel']:i===trick?[joy]:[]),...(winds.has(i)&&kilometres[i+1]?.[0]!=='urgent'&&!what.includes('FAR')?['FAR']:[]),...about(i)]),'LAST','CROWD','sprint',
       ...(stopLate?['FINISH',...pick('finish',AFTER.finish),'forgotStop','STOP']:['FINISH','STOP',...pick('finish',AFTER.finish)]),...(random()<.35?[pick('cool',AFTER.cool)]:[]),
       // One of three showers, 1 brief post-run refresh, then straight home or outside to fix the track & unwind.
-      showerKind,...(!early?['COFFEE']:[choice('rest',AFTER.rest)[0]]),...(!fine||hour==='evening'||random()<.55?['house',...(random()<.35?['kiss']:[]),...(random()<.25?['LAUNDRY']:[]),...(missed?['draw']:[]),homeEnd]:[...(missed?['draw']:[]),...choice('outside',AFTER.outside)]),'END'
+      showerKind,...(!early?['COFFEE']:choice('rest',AFTER.rest)),...(!fine||hour==='evening'||random()<.55?['house',...(random()<.35?['kiss']:[]),...(random()<.25?['LAUNDRY']:[]),...(missed?['draw']:[]),homeEnd]:[...(missed?['draw']:[]),...choice('outside',AFTER.outside)]),'END'
     ].filter((what,i,all)=>what!==all[i-1]).map(what=>what==='forgotStart'?pick('notice',NOTICE):what==='drone'?pick('drones',DRONES):what==='pram'?pick('prams',PRAMS):what),{line,mood,goalKm,paceSec,season});
   }
 
