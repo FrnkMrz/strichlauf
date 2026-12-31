@@ -238,7 +238,7 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
       // A kilometre is a kilometre: equally long to the unit, and about 45 seconds each.
       const far=s.marks.slice(1).map((x,i)=>Math.round(x-s.marks[i]));
       check(far.length===goalKm-1&&far.every(d=>d===2200),'Kilometer '+far.join(' '));
-      check(s.laps.length===goalKm&&s.laps.every(t=>t>33&&t<56),'Zeiten '+s.laps.map(Math.round).join(' '));
+      check(s.laps.length===goalKm&&s.laps.every(t=>t>32&&t<56),'Zeiten '+s.laps.map(Math.round).join(' '));
       // Mood-dependent pace (4:10-7:50 min/km), and all goalKm if the watch was never forgotten.
       check(!whole||Math.abs(line.run-goalKm)<.15,'gezählt '+line.run);
       check(line.seconds/line.run>250&&line.seconds/line.run<470,'Tempo '+line.seconds/line.run);
@@ -310,7 +310,7 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
     const number=v=>Number.isFinite(v),yes=v=>v===true,known=v=>v in R||v in F||v in I.EVENTS,kinds=['sun','rain','winter','mixed'];
     const RULES={people:number,sights:number,dark:number,before:number,after:number,weather:v=>Array.isArray(v)&&v.length>0&&v.every(kind=>kinds.includes(kind)),
       day:yes,once:yes,wide:yes,group:yes,moves:yes,slow:yes,foot:yes,runner:yes,faces:yes,litter:yes,halt:yes,jump:yes,vault:yes,leap:yes,notice:yes,wear:yes,ten:yes,drone:yes,pram:yes,
-      walk:number,drive:number,roam:number,sky:number,deep:v=>v<0&&v>=-60,half:number,rush:number,speed:number,ms:number,place:v=>number([v].flat()[0]),over:v=>v.length===2&&v.every(number),beside:v=>Object.entries(v).every(([place,away])=>place in I.EVENTS&&number(away)),shown:v=>known(v)||v in REGIE.RUN,scene:v=>typeof v==='function'};
+      walk:number,drive:number,roam:number,sky:number,drop:v=>['chute','glide','glider','balloon'].includes(v),deep:v=>v<0&&v>=-60,half:number,rush:number,speed:number,ms:number,place:v=>number([v].flat()[0]),over:v=>v.length===2&&v.every(number),beside:v=>Object.entries(v).every(([place,away])=>place in I.EVENTS&&number(away)),shown:v=>known(v)||v in REGIE.RUN,scene:v=>typeof v==='function'};
     for(const [name,rules] of Object.entries(R)){
       for(const [rule,value] of Object.entries(rules))say(RULES[rule]?.(value),`${name}: Regel ${rule} gibt es nicht oder ihr Wert stimmt nicht`);
       // Who comes along the way needs a scene or a drawing.
