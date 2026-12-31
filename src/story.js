@@ -357,15 +357,16 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
   const TAKES={come:6000,ride:500,wheelie:1700,stoppie:1300,hop:1100,flip:1100,turn:3200,spin:1000};
   const behind=(name,v,size=1,back=0)=>person(X-heroX-30-back,name,{v,size});
   const BUILD=[1,.95,1.05,.92,1.02,.98];
-  const overtaker=()=>behind(pick('runners',RUNNERS),88+random()*28,pick('build',BUILD)),oncoming=x=>person(x+90,pick('runners',RUNNERS),{v:-42-random()*26,left:true,size:pick('build',BUILD)});
+  const overtaker=()=>behind(pick('runners',RUNNERS),Math.max(88+random()*28,speed+35),pick('build',BUILD)),oncoming=x=>person(x+90,pick('runners',RUNNERS),{v:-42-random()*26,left:true,size:pick('build',BUILD)});
   const mirrored=html=>'<g transform="scale(-1 1)">'+html+'</g>';
   // Whoever throws and whoever judges behind the thrower, with the same clock. Reserve the full flight & landing zone, plus a synchronized slapstick target.
   const throwing=(x,name,far)=>{
     person(x+8,'judge',{shift:0});
     person(x+32,name,{shift:0});
-    const hit=typeof COMBOS!=='undefined'?COMBOS.pick(name,weather,pick):null;
+    const wanted=typeof COMBOS!=='undefined'&&single?.asked&&COMBOS.THROW[name]?.find(c=>c.id===single.asked);
+    const hit=wanted||(typeof COMBOS!=='undefined'?COMBOS.pick(name,weather,pick):null);
     const span=Math.max(far,hit?hit.at+(hit.room||44)/2:far);
-    if(hit)put(x+32+hit.at,hit.svg,{back:true,shift:0,room:hit.room||44,name:'combo_'+hit.id});
+    if(hit&&STORY_THINGS[hit.id])put(x+32+hit.at,STORY_THINGS[hit.id],{back:true,shift:0,room:hit.room||44,name:hit.id});
     put(x+32+span/2,'',{back:true,minor:true,room:span});
     return span+68;
   };
@@ -373,7 +374,16 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
   const helpers={put,person,behind,throwing,overtaker,oncoming,mirrored,random,pick,some,BUILD,figs:FIGS,things:STORY_THINGS,get edge(){return X-heroX},get close(){return X-heroX*.8},get raining(){return raining}};
   const scene_=(name,x)=>STORY_RULES[name].scene(x,helpers);
   const sight=(x,wide)=>{
-    const name=wide&&!night?fitting('wide',WIDE):night?met.includes('GHOSTS')||halting()?fitting('dark',DARK):'GHOSTS':fitting('sights',SIGHTS);
+    let name=null;
+    if(!wide&&!night&&typeof COMBOS!=='undefined'){
+      const lands=things.filter(o=>o.land&&!o.gone&&o.name in COMBOS.THEMES).map(o=>o.name);
+      if(lands.length){
+        const valid=SIGHTS.filter(n=>!UNFIT[weather].has(n)&&(!STORY_RULES[n]?.once||!met.includes(n))&&!resting.has(n));
+        const picked=COMBOS.regional(lands,valid,random);
+        if(picked&&random()<.35)name=picked;
+      }
+    }
+    name||=wide&&!night?fitting('wide',WIDE):night?met.includes('GHOSTS')||halting()?fitting('dark',DARK):'GHOSTS':fitting('sights',SIGHTS);
     return sightOf(name,x);
   };
   const sightOf=(name,x)=>{
@@ -685,7 +695,7 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
   const met_=()=>!!now?.t&&now.pass===undefined||things.some(o=>!o.land&&!o.sky&&!o.grove&&!o.stone&&!o.flat&&!o.gone&&Math.abs(o.x-X)<240);
   const visit=dt=>{
     if(single||playlist||!running||!marks.length||X<marks[0]+KILOMETRE*1.5||told.at(-1)==='urgent'||told.includes('FINISH')||met_()){alone=0;return}
-    if((alone+=dt)>3000){alone=-4000;scene++;overtaker()}
+    if((alone+=dt)>2200){alone=-2200;scene++;overtaker()}
   };
   const isCity=place=>place.some(name=>/^sky[A-Z]/.test(name));
   // How large, how strong and how fast something in the sky is, and how high its upper edge: close by, in the middle, far away and very far.
@@ -1194,8 +1204,9 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
   const show=name=>{const it=alone_(name);if(!it)return false;seed=1;bags=new Map();playlist=null;single={...it,asked:name};begin();paint();return true};
   // Continuous mix strip: keeps running without restarting from zero, shows newly added motifs right away and loops the active selection.
   const mix_=({lands=[],actions=[],added}={})=>{
-    const items=actions.map(name=>alone_(name)).filter(Boolean);
-    const addedItem=added?alone_(added):null;
+    const resolve=name=>{const it=alone_(name);return it?{...it,asked:name}:null};
+    const items=actions.map(resolve).filter(Boolean);
+    const addedItem=added?resolve(added):null;
     if(added&&!addedItem&&!lands.includes(added))return false;
     if(!lands.length&&!items.length){playlist=null;single=null;restart(1);return true}
     const fresh=!playlist;
@@ -1206,7 +1217,7 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
       opening=opened;running=true;part='run';gait=FIGS.jog;become(gait);up=1;marks=[X-1300];launch=landing=eclipseAt=0;nextFlight=Infinity;
     }else{
       playlist.lands=[...lands];playlist.actions=items;
-      playlist.urgent=playlist.urgent.filter(it=>items.some(a=>a.name===it.name));
+      playlist.urgent=playlist.urgent.filter(it=>items.some(a=>a.asked===it.asked));
     }
     if(addedItem)applyMixWeather(addedItem);
     else if(lands.length&&!items.length)applyMixWeather({weather:'sun',night:false});

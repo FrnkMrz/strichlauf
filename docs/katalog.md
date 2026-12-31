@@ -6,12 +6,12 @@
 | Kategorie | Anzahl |
 | --- | ---: |
 | Das Männchen | 184 |
-| Menschen | 223 |
-| Am Wegrand | 232 |
+| Menschen | 224 |
+| Am Wegrand | 253 |
 | Landschaft | 236 |
 | Skylines und Heimat-Silhouetten | 113 |
 | Himmel und Raketen | 17 |
-| **Gesamt** | **1005** |
+| **Gesamt** | **1027** |
 
 ## Das Männchen
 
@@ -233,6 +233,7 @@
 - [Brezel-Verkäufer](../src/motive/menschen/brezelBaecker.js): `brezelBaecker`
 - [Brücke turnen](../src/motive/menschen/brueckeTurnen.js): `brueckeTurnen`
 - [Buch auf Bank](../src/motive/menschen/benchBook.js): `benchBook`
+- [Bumerang fegt Hut weg](../src/motive/menschen/bumerangHut.js): `bumerangHut`
 - [Bumerang-Werfer](../src/motive/menschen/bumerang.js): `bumerang`
 - [Bushaltestelle](../src/motive/menschen/bus.js): `bus`, `BUS`
 - [Dartspieler](../src/motive/menschen/dartPlayer.js): `dartPlayer`
@@ -464,6 +465,10 @@
 - [Curling](../src/motive/wegrand/curling.js): `curling`, `CURLING`
 - [Cybercab](../src/motive/wegrand/cybercab.js): `cybercab`
 - [Demonstration](../src/motive/wegrand/demo.js): `protest`, `DEMO`
+- [Diskus flitscht über Ententeich](../src/motive/wegrand/comboEntenDiskus.js): `comboEntenDiskus`
+- [Diskus landet auf Picknick-Decke](../src/motive/wegrand/comboPicknickDiskus.js): `comboPicknickDiskus`
+- [Diskus landet auf Pizzaturm](../src/motive/wegrand/comboPizzaDeckel.js): `comboPizzaDeckel`
+- [Diskus landet im Zylinder](../src/motive/wegrand/comboHutFangen.js): `comboHutFangen`
 - [Diskuswerfen](../src/motive/wegrand/discus.js): `discus`, `DISCUS`
 - [Dönerstand](../src/motive/wegrand/doner.js): `doner`, `DONER`
 - [Driving Range](../src/motive/wegrand/drivingRange.js): `drivingRange`
@@ -502,6 +507,7 @@
 - [Giraffen-Hecke](../src/motive/wegrand/heckeGiraffe.js): `heckeGiraffe`, `HECKEGIRAFFE`
 - [Glasfaserbaustelle](../src/motive/wegrand/fibre.js): `fibre`, `FIBRE`
 - [Glühweinstand](../src/motive/wegrand/mulled.js): `mulled`, `MULLED`
+- [Golfball – Fore! Ducken](../src/motive/wegrand/golfFore.js): `golfFore`, `GOLFFORE`
 - [Hafen mit Kreuzfahrtschiff](../src/motive/wegrand/kreuzfahrtschiff.js): `kreuzfahrtschiff`, `KREUZFAHRTSCHIFF`
 - [Handyladen](../src/motive/wegrand/handyladen.js): `handyladen`
 - [Hase](../src/motive/wegrand/rabbit.js): `rabbit`
@@ -515,6 +521,7 @@
 - [Hongkong Ding-Ding](../src/motive/wegrand/dingDing.js): `dingDing`
 - [Humanoider Roboter](../src/motive/wegrand/roboter.js): `roboter`
 - [Hund am Baum](../src/motive/wegrand/dogTree.js): `dogTree`
+- [Hund fängt Diskus](../src/motive/wegrand/comboHundDiskus.js): `comboHundDiskus`
 - [Hydrant](../src/motive/wegrand/hydrant.js): `hydrant`
 - [Igel](../src/motive/wegrand/hedgehog.js): `hedgehog`
 - [Iglu](../src/motive/wegrand/igloo.js): `igloo`, `IGLOO`
@@ -537,12 +544,17 @@
 - [Konzert auf kleiner Bühne](../src/motive/wegrand/kleineBuehne.js): `kleineBuehne`, `KLEINEBUEHNE`
 - [Kran hebt Klavier](../src/motive/wegrand/kranKlavier.js): `kranKlavier`, `KRANKLAVIER`
 - [Kreide-Hüpfkästchen](../src/motive/wegrand/huepfkaestchen.js): `huepfkaestchen`
+- [Kugel erschreckt Frosch](../src/motive/wegrand/comboFroschSprung.js): `comboFroschSprung`
+- [Kugel katapultiert Ball](../src/motive/wegrand/comboWippeBall.js): `comboWippeBall`
+- [Kugel läutet Dorfglocke](../src/motive/wegrand/comboGlockeBimmelt.js): `comboGlockeBimmelt`
+- [Kugelstoß-Strike in Kegel](../src/motive/wegrand/comboKegelStrike.js): `comboKegelStrike`
 - [Kugelstoßen](../src/motive/wegrand/shotPut.js): `shotPut`, `SHOTPUT`
 - [Kuh](../src/motive/wegrand/cow.js): `cow`
 - [Kürbis](../src/motive/wegrand/pumpkin.js): `pumpkin`
 - [Kürbislaterne](../src/motive/wegrand/kuerbisLaterne.js): `kuerbisLaterne`
 - [Lastenrad mit Hund](../src/motive/wegrand/lastenrad.js): `lastenrad`
 - [Lastwagen](../src/motive/wegrand/truck.js): `truck`
+- [Laubbläser im Gegenwind](../src/motive/wegrand/laubWind.js): `laubWind`, `LAUBWIND`
 - [Laubhaufen](../src/motive/wegrand/leafPile.js): `leafPile`
 - [Leitkegel](../src/motive/wegrand/trafficCone.js): `trafficCone`
 - [Leuchtturm](../src/motive/wegrand/lighthouse.js): `lighthouse`
@@ -554,6 +566,7 @@
 - [Marktbrunnen](../src/motive/wegrand/fountainMarket.js): `fountainMarket`
 - [Maronistand](../src/motive/wegrand/maronistand.js): `maronistand`, `MARONISTAND`
 - [Maulwurf](../src/motive/wegrand/mole.js): `mole`
+- [Maulwurf mit Bauhelm](../src/motive/wegrand/comboMaulwurfHelm.js): `comboMaulwurfHelm`
 - [Maulwurfshügel](../src/motive/wegrand/maulwurfshuegel.js): `maulwurfshuegel`
 - [Meer](../src/motive/wegrand/sea.js): `sea`
 - [Mini-Polonaise](../src/motive/wegrand/polonaise.js): `polonaise`, `POLONAISE`
@@ -597,12 +610,21 @@
 - [Schneepflug](../src/motive/wegrand/plough.js): `plough`, `PLOUGH`
 - [Schwanen-Tretboot](../src/motive/wegrand/swanBoat.js): `swanBoat`, `SWANBOAT`
 - [Seelöwe mit Ball](../src/motive/wegrand/seeloeweBall.js): `seeloeweBall`
+- [Seelöwe spielt Kopfball](../src/motive/wegrand/seeloeweKopfball.js): `seeloeweKopfball`, `SEELOEWEKOPFBALL`
 - [Segway-Fahrer](../src/motive/wegrand/segway.js): `segway`
 - [Seifenkiste](../src/motive/wegrand/seifenkiste.js): `seifenkiste`
 - [Silvester-Feuerwerk](../src/motive/wegrand/silvesterRakete.js): `silvesterRakete`
 - [Simson-Roller](../src/motive/wegrand/simson.js): `simson`
 - [Skateboard am Weg](../src/motive/wegrand/skateboardPark.js): `skateboardPark`
 - [Späti](../src/motive/wegrand/spaeti.js): `spaeti`, `SPAETI`
+- [Speer landet im Autodach](../src/motive/wegrand/comboAutoDach.js): `comboAutoDach`
+- [Speer lässt Ballon platzen](../src/motive/wegrand/comboBallonPlatzt.js): `comboBallonPlatzt`
+- [Speer spießt Brezel auf](../src/motive/wegrand/comboBrezelSpeer.js): `comboBrezelSpeer`
+- [Speer steckt im Heuballen](../src/motive/wegrand/comboHeuballen.js): `comboHeuballen`
+- [Speer streift Hut (Comic-Beule)](../src/motive/wegrand/comboHutBeule.js): `comboHutBeule`
+- [Speer trifft Bogenscheibe](../src/motive/wegrand/comboZielscheibe.js): `comboZielscheibe`
+- [Speer trifft Kürbis](../src/motive/wegrand/comboKuerbisSpeer.js): `comboKuerbisSpeer`
+- [Speer trifft Schwanenboot](../src/motive/wegrand/comboBootSinkt.js): `comboBootSinkt`
 - [Speerwerfen](../src/motive/wegrand/javelin.js): `javelin`, `JAVELIN`
 - [Spielmannszug](../src/motive/wegrand/spielmannszug.js): `spielmannszug`, `SPIELMANNSZUG`
 - [Springreiter](../src/motive/wegrand/springreiter.js): `springreiter`, `SPRINGREITER`
