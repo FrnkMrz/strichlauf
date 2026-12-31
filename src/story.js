@@ -839,7 +839,7 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
         if(pickItem.name==='eclipse')eclipse=1;
         else if(['starship','falcon'].includes(pickItem.name)){ship=pickItem.name;put(X+ahead()-40,STORY_THINGS[ship],{sky:true,flat:true,up:1,hold:true,distant:true,age:950,lives:true})}
         else if(['catcher','capsule'].includes(pickItem.name)){ship=pickItem.name==='capsule'?'falcon':'starship';put(X+ahead()-40,STORY_THINGS[pickItem.name],{sky:true,flat:true,up:1,hold:true,distant:true,age:0,lives:true})}
-        else if(pickItem.sky){const v=SKY[pickItem.name];put(X-heroX-30,STORY_THINGS[pickItem.name],{name:pickItem.name,sky:true,up:1,hold:true,flat:true,fly:true,v})}
+        else if(pickItem.sky){if(STORY_RULES[pickItem.name]?.drop)spawnDrop(pickItem.name,false);else{const v=SKY[pickItem.name];put(X-heroX-30,STORY_THINGS[pickItem.name],{name:pickItem.name,sky:true,up:1,hold:true,flat:true,fly:true,v})}}
       }else{single=null;plan=['RUN']}
     }else if(!plan.length&&single)plan=[...single.plan];
     else if(!plan.length){plan=round();line_=plan.line;goalKm=plan.goalKm||10;paceSec=plan.paceSec||360;runMood=plan.mood||'pannen';if(isCity(line_.after||line_.before||[]))cities=1;if(line_.after)outlook(line_.after);weather=plan.includes('SNOW')?'winter':plan.includes('WET')?'rain':plan.includes('SUN')?'sun':'mixed';const g=typeof COMBOS!=='undefined'&&COMBOS.runningGag?COMBOS.runningGag(weather,random):null;gag=g?{...g,seen:0,nextKm:2.1+random()*1.2}:null}
@@ -1018,6 +1018,15 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
   // ---- Time ----
   const ECLIPSE=15000;
   const toward=(value,goal,most)=>value+Math.max(-most,Math.min(most,goal-value));
+  const spawnDrop=(name,back)=>{
+    const dropMode=STORY_RULES[name].drop,html=back?mirrored(STORY_THINGS[name]):STORY_THINGS[name];
+    // Descend from the top of the sky in 5-7s and land gently right ahead of the runner inside the visible viewport.
+    const startY=64+(SKY_EXTRA>0?SKY_EXTRA*(.7+random()*.24):0),span=Math.max(120,width-heroX);
+    const dropV=startY/(5+random()*2.2);
+    const drift=dropMode==='chute'||dropMode==='balloon'?(back?-1:1)*(4+random()*5):dropMode==='glide'?(back?-1:1)*(14+random()*6):(back?-1:1)*(24+random()*10);
+    const spawnX=dropMode==='chute'||dropMode==='balloon'?X+span*(.45+random()*.35):dropMode==='glide'?(back?X+span*(.68+random()*.24):X+span*(.18+random()*.24)):(back?X+span*(.78+random()*.18):X+span*(.04+random()*.2));
+    put(spawnX,html,{name,sky:true,up:1,hold:true,flat:true,drop:dropMode,dropY:startY,dropV,back,landed:0,v:drift,shift:random()*6000});
+  };
   function step(dt){
     opening+=dt;
     if(opening<opened){
@@ -1185,12 +1194,7 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
         const dropMode=STORY_RULES[name].drop,top=STORY_RULES[name].deep,html=back?mirrored(STORY_THINGS[name]):STORY_THINGS[name];
         const liftSky=SKY_EXTRA>0?SKY_EXTRA*(.15+random()*.62):0;
         if(dropMode){
-          // Descend from the top of the sky in 5-7s and land gently right ahead of the runner inside the visible viewport.
-          const startY=64+(SKY_EXTRA>0?SKY_EXTRA*(.7+random()*.24):0),span=Math.max(120,width-heroX);
-          const dropV=startY/(5+random()*2.2);
-          const drift=dropMode==='chute'||dropMode==='balloon'?(back?-1:1)*(4+random()*5):dropMode==='glide'?(back?-1:1)*(14+random()*6):(back?-1:1)*(24+random()*10);
-          const spawnX=dropMode==='chute'||dropMode==='balloon'?X+span*(.45+random()*.35):dropMode==='glide'?(back?X+span*(.68+random()*.24):X+span*(.18+random()*.24)):(back?X+span*(.78+random()*.18):X+span*(.04+random()*.2));
-          put(spawnX,html,{name,sky:true,up:1,hold:true,flat:true,drop:dropMode,dropY:startY,dropV,back,landed:0,v:drift,shift:random()*6000});
+          spawnDrop(name,back);
         }else if(top){
           // Close by it is large, far away small, pale and slow. With extra sky, aircraft soar much higher overhead.
           const [size,strength,pace,high]=pick('distance',DISTANCES);
