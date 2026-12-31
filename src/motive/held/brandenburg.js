@@ -1,0 +1,6 @@
+// The run begins at the gate and goes on through the city behind it.
+motif('Start am Brandenburger Tor',{
+  things:{
+    brandenburg:'<path d="M-46.2-1V-34H-39.8V-1ZM-30.2-1V-34H-23.8V-1ZM-14.2-1V-34H-7.8V-1ZM7.8-1V-34H14.2V-1ZM23.8-1V-34H30.2V-1ZM39.8-1V-34H46.2V-1Z" fill="#ecd9b0" stroke="#20242f" stroke-width="1.3"/><path d="M-43-4V-31M-27-4V-31M-11-4V-31M11-4V-31M27-4V-31M43-4V-31" stroke="#d8bf8c" stroke-width="1.2"/><path d="M-50 1V-2H-6V1ZM6 1V-2H50V1Z" fill="#d8bf8c" stroke="#20242f" stroke-width="1"/><path d="M-49-34V-40H49V-34Z" fill="#ecd9b0" stroke="#20242f" stroke-width="1.4"/><path d="M-32-40V-46.5H32V-40Z" fill="#d8bf8c" stroke="#20242f" stroke-width="1.4"/><g fill="none" stroke="#4f8a70" stroke-linecap="round" stroke-linejoin="round"><path d="M-9-47V-54M-9-52-4-51M-13-47H-3" stroke-width="2.4"/><path d="M-12.5-47V-59" stroke-width="1"/><path d="M-1-51.5H5L9-56 11.5-54.5M7-51.5H12L16-56 18.5-54.5" stroke-width="2.6"/><path d="M-1-51-2-47M4.5-51 6-47M8-51 9-47M12.5-51 15-48" stroke-width="1.5"/></g><circle cx="-9" cy="-56.6" r="1.9" fill="#4f8a70"/><rect x="-20" y="-41" width="40" height="11" rx="1" fill="#3a45d6" stroke="#20242f" stroke-width="1.4"/><text x="0" y="-32.4" text-anchor="middle" font-size="8.4" font-weight="800" letter-spacing="1.4" fill="white">START</text>'
+  }
+});
