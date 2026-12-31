@@ -45,12 +45,69 @@ requestAnimationFrame(function tick(now){
   last=now;requestAnimationFrame(tick);
 });
 
+const MAX_LANDS=2,MAX_ACTIONS=5;
+let pickedLands=[],pickedActions=[];
+const isLand=card=>card.kind==='landschaft'||card.kind==='skylines';
+const playableName=motif=>names(motif).find(name=>story.inside.canShow(name));
+
+function renderMix(){
+  const active=new Set([...pickedLands,...pickedActions]);
+  for(const other of cards)other.button.setAttribute('aria-pressed',active.has(other));
+  const bar=$('mixbar');bar.replaceChildren();
+  bar.hidden=!active.size;
+  if(!active.size)return;
+  const addGroup=(label,list)=>{
+    if(!list.length)return;
+    const tag=document.createElement('span');tag.className='mix-label';tag.textContent=label;bar.append(tag);
+    for(const card of list){
+      const btn=document.createElement('button');btn.type='button';btn.className='chip';
+      btn.textContent=`${card.motif.title} ×`;
+      btn.setAttribute('aria-label',`${card.motif.title} aus Auswahl entfernen`);
+      btn.onclick=()=>toggle(card,true);
+      bar.append(btn);
+    }
+  };
+  addGroup(`Hintergrund (${pickedLands.length}/${MAX_LANDS}):`,pickedLands);
+  addGroup(`Aktionen (${pickedActions.length}/${MAX_ACTIONS}):`,pickedActions);
+  const clearBtn=document.createElement('button');clearBtn.type='button';clearBtn.className='chip clear';
+  clearBtn.textContent='Leeren';
+  clearBtn.onclick=()=>{pickedLands=[];pickedActions=[];renderMix();story.mix({lands:[],actions:[]});$('about').textContent='Noch nichts ausgewählt.'};
+  bar.append(clearBtn);
+}
+
+function toggle(card,removeOnly=false){
+  const list=isLand(card)?pickedLands:pickedActions,limit=isLand(card)?MAX_LANDS:MAX_ACTIONS;
+  const idx=list.indexOf(card);
+  let added=null;
+  if(idx>=0){
+    list.splice(idx,1);
+  }else if(!removeOnly){
+    const name=playableName(card.motif);
+    const more=rules(card.motif);
+    if(!name||!story.mix({
+      lands:[...pickedLands,...(isLand(card)?[card]:[])].slice(-MAX_LANDS).map(c=>playableName(c.motif)),
+      actions:[...pickedActions,...(!isLand(card)?[card]:[])].slice(-MAX_ACTIONS).map(c=>playableName(c.motif)),
+      added:name
+    })){
+      $('about').textContent=`${card.motif.title}${more?' – '+more:''} – src/motive/${card.motif.file}.js – kommt nicht einzeln vor`;
+      return;
+    }
+    list.push(card);
+    if(list.length>limit)list.shift();
+    added=name;
+    // Without motion there is a picture of the right moment instead.
+    if(!story.playing)for(let i=0;i<80;i++)if(story.advance(400).near.some(n=>card.motif.figures.includes(n)||card.motif.things.includes(n))){story.advance(1200);break}
+    $('about').textContent=`${card.motif.title}${more?' – '+more:''} – src/motive/${card.motif.file}.js`;
+    renderMix();
+    return;
+  }
+  story.mix({lands:pickedLands.map(c=>playableName(c.motif)),actions:pickedActions.map(c=>playableName(c.motif))});
+  renderMix();
+  if(!pickedLands.length&&!pickedActions.length)$('about').textContent='Noch nichts ausgewählt.';
+}
+
 function choose(card){
-  for(const other of cards)other.button.setAttribute('aria-pressed',other===card);
-  const {motif}=card,shown=names(motif).some(name=>story.show(name)),more=rules(motif);
-  // Without motion there is a picture of the right moment instead.
-  if(shown&&!story.playing)for(let i=0;i<80;i++)if(story.advance(400).near.some(name=>motif.figures.includes(name)||motif.things.includes(name))){story.advance(2400);break}
-  $('about').textContent=`${motif.title}${more?' – '+more:''} – src/motive/${motif.file}.js${shown?'':' – kommt nicht einzeln vor'}`;
+  toggle(card,false);
 }
 
 let kind='';

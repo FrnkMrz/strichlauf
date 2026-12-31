@@ -163,6 +163,11 @@ input:focus-visible,button:focus-visible,a:focus-visible{
 /* The run has its own day and night. */
 body.night .show .stage{border-radius:12px;background:#ffffff;--ink:#20242f;--paper:#ffffff;--blue:#3a45d6;--pink:#d6006e;--far:#dfe2ea;--way:#c3c7d0;--water:#cfd8f7}
 .show p{margin:4px 0 0;color:var(--muted);font-size:14px;overflow-wrap:anywhere}
+.mixbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
+.mixbar[hidden]{display:none}
+.mix-label{font-size:12px;font-weight:700;color:var(--muted);margin-right:2px}
+button.chip{min-height:32px;padding:0 10px;border:1px solid var(--accent);border-radius:999px;background:var(--surface);color:var(--fg);font-size:13px;font-weight:600;cursor:pointer}
+button.chip.clear{border-color:var(--border);color:var(--muted)}
 #none a{color:var(--accent);font-weight:600}
 @media(max-width:600px){
   .controls{margin-top:0}
