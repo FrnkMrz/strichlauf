@@ -1214,7 +1214,7 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
     things=things.filter(it=>{
       if(it.x<left-Math.max(120,it.half||0)||it.v>0&&it.x>left+width+60||it.gone&&it.up<=0){it.g.remove();return false}
       // Everything grows out of the line. Above the ground it cannot come from below, there it gets bigger.
-      const [height,,size]=it.flat||it.land||it.name==='senke'?[0,0,1]:heightAt(it.x),high=height>1,k=size*(high?smooth(it.up):1);
+      const [height,,size]=it.flat||it.land||it.name==='senke'?[0,0,1]:heightAt(it.x),high=height>1||FRONT_EXTRA>0,k=size*(high?smooth(it.up):1);
       it.g.setAttribute('transform',`translate(${(it.x-left+(it.shake||0)).toFixed(1)} ${(-height+(high?0:(1-it.up)**2*RISE)).toFixed(1)})`+(Math.abs(k-1)>.001?` scale(${k.toFixed(3)})`:''));
       if(it.grove)it.g.style.opacity=size<.72?(0.62+0.38*(size/.72)).toFixed(2):'';
       if(it.f){
@@ -1256,7 +1256,7 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
     body.setAttribute('d',bodyPath(pose));
     head.setAttribute('cx',pose[0][0].toFixed(1));head.setAttribute('cy',pose[0][1].toFixed(1));
     hero.dataset.role='hero';hero.dataset.motif=react?.upper?react.fig.name:fig.name;
-    hero.setAttribute('transform',`translate(${(heroX+aside()).toFixed(1)} ${(-lift+(1-up)**2*RISE).toFixed(1)}) scale(${heightAt(X)[2].toFixed(3)})`);
+    hero.setAttribute('transform',`translate(${(heroX+aside()).toFixed(1)} ${(-lift+(FRONT_EXTRA?0:(1-up)**2*RISE)).toFixed(1)}) scale(${(heightAt(X)[2]*(FRONT_EXTRA?smooth(up):1)).toFixed(3)})`);
     const dip=hills.some(h=>h.dip&&h.x<left+width+40&&h.x+h.length>left-40)?22:hills.some(h=>h.far&&h.far.some(s=>s>1)&&h.x<left+width+40&&h.x+h.length>left-40)?14:0,cam=Math.max(0,-lift-FRONT_EXTRA);
     clipRect.setAttribute('height',(92.6+SKY_EXTRA+FRONT_EXTRA+dip).toFixed(1));
     svg.setAttribute('viewBox',`0 ${(VIEW_TOP+cam).toFixed(1)} ${width} ${VIEW_HEIGHT}`);
