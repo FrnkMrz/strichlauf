@@ -14,7 +14,7 @@ const cards=STORY_MOTIFS.map(motif=>{
   button.type='button';button.className='card';button.setAttribute('aria-pressed','false');canvas.className='canvas';meta.className='meta';badge.className='badge';title.textContent=motif.title;badge.textContent=KINDS[kind]||kind;
   canvas.append(svg);meta.append(title,badge);button.append(canvas,meta);$('grid').append(button);
   const card={motif,button,svg,kind,text:[motif.title,motif.file,...names(motif)].join(' ').toLowerCase(),parts:null,visible:false};
-  button.onclick=()=>{history.replaceState(null,'','#'+motif.file);choose(card)};
+  button.onclick=()=>{choose(card)};
   return card;
 });
 // The drawings side by side, made only when the card comes into view.
@@ -36,10 +36,11 @@ function fillIn(card){
 const watcher=new IntersectionObserver(all=>{for(const {target,isIntersecting} of all){const card=cards.find(card=>card.button===target);card.visible=isIntersecting;if(isIntersecting&&!card.parts)fillIn(card)}},{rootMargin:'200px'});
 for(const card of cards)watcher.observe(card.button);
 
-let paused=matchMedia('(prefers-reduced-motion: reduce)').matches,elapsed=1200,last=performance.now();
+let paused=matchMedia('(prefers-reduced-motion: reduce)').matches,elapsed=1200,last=performance.now(),zoom=1;
 const motion=()=>{$('toggleMotion').setAttribute('aria-pressed',paused);$('toggleMotion').textContent=paused?'Abspielen':'Anhalten'};motion();
 $('toggleMotion').onclick=()=>{paused=!paused;motion();if(story.playing===paused)$('story').click()};
 $('toggleNight').onclick=()=>{const night=document.body.classList.toggle('night');$('toggleNight').setAttribute('aria-pressed',night);$('toggleNight').textContent=night?'Tagansicht':'Nachtansicht'};
+$('toggleZoom').onclick=()=>{zoom=zoom%3+1;$('story').parentElement.dataset.zoom=String(zoom);$('toggleZoom').textContent=`Größe: ${zoom}×`};
 requestAnimationFrame(function tick(now){
   if(!paused){elapsed+=Math.min(50,now-last);for(const card of cards)if(card.visible&&!card.button.hidden)for(const part of card.parts||[])part(elapsed)}
   last=now;requestAnimationFrame(tick);
@@ -49,6 +50,11 @@ const MAX_LANDS=2,MAX_ACTIONS=5;
 let pickedLands=[],pickedActions=[];
 const isLand=card=>card.kind==='landschaft'||card.kind==='skylines';
 const playableName=motif=>names(motif).find(name=>story.inside.canShow(name));
+const syncHash=()=>{
+  const all=[...pickedLands,...pickedActions].map(c=>c.motif.file);
+  const next=!all.length?location.pathname+location.search:all.length===1?'#'+all[0]:'#mix='+all.join(',');
+  history.replaceState(null,'',next);
+};
 
 function renderMix(){
   const active=new Set([...pickedLands,...pickedActions]);
@@ -71,7 +77,7 @@ function renderMix(){
   addGroup(`Aktionen (${pickedActions.length}/${MAX_ACTIONS}):`,pickedActions);
   const clearBtn=document.createElement('button');clearBtn.type='button';clearBtn.className='chip clear';
   clearBtn.textContent='Leeren';
-  clearBtn.onclick=()=>{pickedLands=[];pickedActions=[];renderMix();story.mix({lands:[],actions:[]});$('about').textContent='Noch nichts ausgewählt.'};
+  clearBtn.onclick=()=>{pickedLands=[];pickedActions=[];renderMix();syncHash();story.mix({lands:[],actions:[]});$('about').textContent='Noch nichts ausgewählt.'};
   bar.append(clearBtn);
 }
 
@@ -99,10 +105,12 @@ function toggle(card,removeOnly=false){
     if(!story.playing)for(let i=0;i<80;i++)if(story.advance(400).near.some(n=>card.motif.figures.includes(n)||card.motif.things.includes(n))){story.advance(1200);break}
     $('about').textContent=`${card.motif.title}${more?' – '+more:''} – src/motive/${card.motif.file}.js`;
     renderMix();
+    syncHash();
     return;
   }
   story.mix({lands:pickedLands.map(c=>playableName(c.motif)),actions:pickedActions.map(c=>playableName(c.motif))});
   renderMix();
+  syncHash();
   if(!pickedLands.length&&!pickedActions.length)$('about').textContent='Noch nichts ausgewählt.';
 }
 
@@ -122,5 +130,18 @@ for(const [value,label] of [['','Alle'],...Object.entries(KINDS)]){
   $('filters').append(button);
 }
 $('search').oninput=filter;filter();
-const hash=()=>{const card=cards.find(card=>card.motif.file===decodeURIComponent(location.hash.slice(1)));if(card){choose(card);card.button.scrollIntoView({block:'center'})}};
+const hash=()=>{
+  let raw='';
+  try{raw=decodeURIComponent(location.hash.slice(1))}catch{return}
+  if(!raw){
+    if(pickedLands.length||pickedActions.length){pickedLands=[];pickedActions=[];renderMix();story.mix({lands:[],actions:[]});$('about').textContent='Noch nichts ausgewählt.'}
+    return;
+  }
+  const files=[...new Set(raw.startsWith('mix=')?raw.slice(4).split(',').filter(Boolean):[raw])];
+  const matched=files.map(f=>cards.find(card=>card.motif.file===f)).filter(Boolean);
+  if(!matched.length)return;
+  pickedLands=[];pickedActions=[];
+  for(const card of matched)toggle(card,false);
+  matched.at(-1).button.scrollIntoView({block:'center'});
+};
 onhashchange=hash;hash();
