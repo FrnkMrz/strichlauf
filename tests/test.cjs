@@ -310,7 +310,7 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
     const number=v=>Number.isFinite(v),yes=v=>v===true,known=v=>v in R||v in F||v in I.EVENTS,kinds=['sun','rain','winter','mixed'];
     const RULES={people:number,sights:number,dark:number,before:number,after:number,weather:v=>Array.isArray(v)&&v.length>0&&v.every(kind=>kinds.includes(kind)),
       day:yes,once:yes,wide:yes,group:yes,moves:yes,slow:yes,foot:yes,runner:yes,faces:yes,litter:yes,halt:yes,jump:yes,vault:yes,leap:yes,notice:yes,wear:yes,ten:yes,drone:yes,pram:yes,
-      walk:number,drive:number,roam:number,sky:number,deep:v=>v<0&&v>=-60,half:number,rush:number,speed:number,ms:number,place:v=>number([v].flat()[0]),over:v=>v.length===2&&v.every(number),beside:v=>Object.entries(v).every(([place,away])=>place in I.EVENTS&&number(away)),shown:v=>known(v)||v in REGIE.RUN,scene:v=>typeof v==='function'};
+      walk:number,drive:number,roam:number,sky:number,drop:v=>['chute','glide','glider','balloon'].includes(v),deep:v=>v<0&&v>=-60,half:number,rush:number,speed:number,ms:number,place:v=>number([v].flat()[0]),over:v=>v.length===2&&v.every(number),beside:v=>Object.entries(v).every(([place,away])=>place in I.EVENTS&&number(away)),shown:v=>known(v)||v in REGIE.RUN,scene:v=>typeof v==='function'};
     for(const [name,rules] of Object.entries(R)){
       for(const [rule,value] of Object.entries(rules))say(RULES[rule]?.(value),`${name}: Regel ${rule} gibt es nicht oder ihr Wert stimmt nicht`);
       // Who comes along the way needs a scene or a drawing.
