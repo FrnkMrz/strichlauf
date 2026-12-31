@@ -13,6 +13,7 @@ const WEATHER={sun:'Sonne',mixed:'wechselhaftem Wetter',rain:'Regen',winter:'Sch
 const borrowed=motif=>[...new Set(motif.rules.flatMap(name=>[...String(STORY_RULES[name].scene||'').matchAll(/things\.(\w+)|'(\w+)'/g)].map(m=>m[1]||m[2])))].filter(name=>name in STORY_FIGURES||name in STORY_THINGS);
 const names=motif=>[...motif.rules,...motif.figures,...motif.things];
 const rules=motif=>{
+  if(motif.specialRule)return motif.specialRule;
   if(motif.cluster){
     const w=motif.cluster.weather;
     return [w&&'nur bei '+w.map(kind=>WEATHER[kind]).join(' oder '),`${motif.cluster.items.length} kombinierte Motive`].filter(Boolean).join(' · ');
@@ -39,7 +40,16 @@ const GAG_IDS=new Set([
   ...(typeof COMBOS!=='undefined'?[...Object.values(COMBOS.THROW||{}).flat().map(c=>c.id),...(COMBOS.RUNNING_GAGS||[]).map(g=>g.id),...Object.keys(COMBOS.REACT||{})]:[]),
   ...(story.inside.NOTICE||[]),'forgotStop','pantomimeWand','laubWind','PHONEBOOTH','HIGHFIVE','SOCCERKICK','GYMJOIN','highFive','kickBall','waveRun'
 ]);
-const ALL_MOTIFS=[...CLUSTER_MOTIFS,...STORY_MOTIFS];
+const SPECIAL_MOTIFS=[{
+  title:'Sonnenfinsternis',
+  file:'himmel/eclipse',
+  rules:['eclipse'],
+  figures:[],
+  things:[],
+  specialRule:'nur bei Sonne, höchstens einmal je Lauf',
+  specialSvg:'<g><circle cx="28" cy="-24" r="14" fill="#ffd866" opacity=".32"/><circle cx="28" cy="-24" r="11.5" fill="none" stroke="#ffd866" stroke-width="1.8"/><circle cx="28" cy="-24" r="10.2" fill="#f5b800"/><circle cx="30" cy="-24" r="9.6" fill="#1c2242"/></g>'
+}];
+const ALL_MOTIFS=[...CLUSTER_MOTIFS,...SPECIAL_MOTIFS,...STORY_MOTIFS];
 const cards=ALL_MOTIFS.map(motif=>{
   const button=document.createElement('button'),canvas=document.createElement('span'),svg=piece('svg',{'aria-hidden':'true'}),meta=document.createElement('span'),title=document.createElement('b'),badge=document.createElement('span'),kind=motif.file.split('/')[0];
   button.type='button';button.className='card';button.setAttribute('aria-pressed','false');canvas.className='canvas';meta.className='meta';badge.className='badge';title.textContent=motif.title;badge.textContent=motif.cluster?`Ensemble (${motif.cluster.items.length})`:(KINDS[kind]||kind);
@@ -52,6 +62,13 @@ const cards=ALL_MOTIFS.map(motif=>{
 });
 // The drawings side by side, made only when the card comes into view.
 function fillIn(card){
+  if(card.motif.specialSvg){
+    card.parts=[];
+    const g=piece('g',{});draw(card.motif.specialSvg,g);card.svg.append(g);
+    card.svg.prepend(piece('path',{d:'M-4 1.5H66',stroke:'var(--ground,#c3c7d0)','stroke-width':1.6}));
+    card.svg.setAttribute('viewBox','-4 -49 70 54');
+    return;
+  }
   let all=card.motif.cluster?card.motif.cluster.items.map(it=>it.id):[...card.motif.figures,...card.motif.things];if(!all.length)all=borrowed(card.motif);
   card.parts=[];let at=0,top=-46;
   for(const name of all.slice(0,4)){
