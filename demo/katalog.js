@@ -35,13 +35,18 @@ const CLUSTER_MOTIFS=(typeof COMBOS!=='undefined'?COMBOS.CLUSTERS||[]:[]).map(c=
   things:c.items.map(it=>it.id).filter(id=>id in STORY_THINGS),
   cluster:c
 }));
+const GAG_IDS=new Set([
+  ...(typeof COMBOS!=='undefined'?[...Object.values(COMBOS.THROW||{}).flat().map(c=>c.id),...(COMBOS.RUNNING_GAGS||[]).map(g=>g.id),...Object.keys(COMBOS.REACT||{})]:[]),
+  ...(story.inside.NOTICE||[]),'forgotStop','pantomimeWand','laubWind'
+]);
 const ALL_MOTIFS=[...CLUSTER_MOTIFS,...STORY_MOTIFS];
 const cards=ALL_MOTIFS.map(motif=>{
   const button=document.createElement('button'),canvas=document.createElement('span'),svg=piece('svg',{'aria-hidden':'true'}),meta=document.createElement('span'),title=document.createElement('b'),badge=document.createElement('span'),kind=motif.file.split('/')[0];
   button.type='button';button.className='card';button.setAttribute('aria-pressed','false');canvas.className='canvas';meta.className='meta';badge.className='badge';title.textContent=motif.title;badge.textContent=motif.cluster?`Ensemble (${motif.cluster.items.length})`:(KINDS[kind]||kind);
   canvas.append(svg);meta.append(title,badge);button.append(canvas,meta);$('grid').append(button);
   const itemTitles=motif.cluster?motif.cluster.items.map(it=>byName.get(it.id)?.title||it.id):[];
-  const card={motif,button,svg,kind,text:[motif.title,motif.file,...names(motif),...itemTitles].join(' ').toLowerCase(),parts:null,visible:false};
+  const isGag=!motif.cluster&&names(motif).some(n=>GAG_IDS.has(n));
+  const card={motif,button,svg,kind,isGag,text:[motif.title,motif.file,...names(motif),...itemTitles,isGag?'gag slapstick':''].join(' ').toLowerCase(),parts:null,visible:false};
   button.onclick=()=>{choose(card)};
   return card;
 });
@@ -205,13 +210,15 @@ function choose(card){
 }
 
 let kind='';
+const matchesKind=(card,k)=>!k||(k==='gags'?card.isGag:card.kind===k);
 const filter=()=>{
   const words=$('search').value.toLowerCase().split(/\s+/).filter(Boolean);let shown=0;
-  for(const card of cards){card.button.hidden=!!kind&&card.kind!==kind||words.some(word=>!card.text.includes(word));if(!card.button.hidden)shown++}
+  for(const card of cards){card.button.hidden=!matchesKind(card,kind)||words.some(word=>!card.text.includes(word));if(!card.button.hidden)shown++}
   $('summary').textContent=`${shown} von ${cards.length} Motiven sichtbar`;$('none').hidden=shown>0;
 };
-for(const [value,label] of [['','Alle'],...Object.entries(KINDS)]){
-  const button=document.createElement('button');button.type='button';button.textContent=`${label} (${value?cards.filter(card=>card.kind===value).length:cards.length})`;button.setAttribute('aria-pressed',value===kind);
+const FILTER_BUTTONS=[['','Alle'],['cluster','Ensembles'],['gags','Gags'],...Object.entries(KINDS).filter(([k])=>k!=='cluster')];
+for(const [value,label] of FILTER_BUTTONS){
+  const button=document.createElement('button');button.type='button';button.textContent=`${label} (${cards.filter(card=>matchesKind(card,value)).length})`;button.setAttribute('aria-pressed',value===kind);
   button.onclick=()=>{kind=value;for(const other of $('filters').children)other.setAttribute('aria-pressed',other===button);filter()};
   $('filters').append(button);
 }
