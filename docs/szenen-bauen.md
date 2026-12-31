@@ -833,3 +833,11 @@ Wenn etwas nicht klappt:
 - [ ] die Befunde des Codex-Reviews behoben sind
 
 Danach entscheidet Frank März. In MissingMile erscheint Neues erst, wenn dort die nächste Version übernommen wird.
+
+## Gruppen
+
+Gruppen stehen als `CLUSTERS` in `src/combos.js`: zwei bis vier Motive, die zusammenpassen und an ihrem Platz bleiben. Sie werden bei jedem Auftritt neu gemischt. Die Abstände rechnet `arrange()` aus.
+
+- `room` ist die Breite, die das Motiv braucht, zu beiden Seiten gleich weit von seiner Mitte.
+- `left:true` schaut nach links zu den anderen. Steht das Motiv ganz links, dreht es sich um.
+- `keep:true` bleibt direkt hinter dem Motiv davor. Nur nötig, wenn beide zusammengehören, zum Beispiel Werfer und Fänger.
