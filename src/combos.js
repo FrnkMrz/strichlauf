@@ -215,6 +215,35 @@ const COMBOS=(()=>{
     skyAmsterdam:['lastenrad','tandemBike'],
     skyNewYork:['taxi','TAXIABWINKEN']
   };
+  // Non-blocking hero micro-reactions while jogging past memorable scenes or sky events.
+  const REACT={
+    golfFore:'duckRun',
+    bumerangHut:'duckRun',
+    comboHutBeule:'duckRun',
+    comboBallonPlatzt:'duckRun',
+    jet:'lookUpRun',
+    aerobatRoll:'lookUpRun',
+    starship:'lookUpRun',
+    falcon:'lookUpRun',
+    zeppelin:'lookUpRun',
+    fliegenderTeppich:'lookUpRun',
+    doppeldecker:'lookUpRun',
+    alien:'wave',
+    roboter:'wave',
+    roboterNachmacher:'wave',
+    taxiAbwinken:'wave',
+    blitzerGag:'wave',
+    elefantDusche:'wave',
+    kaenguru:'wave',
+    seeloeweKopfball:'cheer',
+    torteFliegt:'cheer',
+    kleineBuehne:'cheer',
+    spielmannszug:'cheer',
+    trachtentanz:'cheer',
+    comboBootSinkt:'cheer',
+    comboKegelStrike:'cheer'
+  };
+  const react=name=>REACT[name]||null;
   const pick=(kind,weather,choose)=>{
     const list=(THROW[kind]||[]).filter(c=>!c.weather||c.weather.includes(weather));
     return list.length?choose('combo_'+kind,list):null;
@@ -224,5 +253,5 @@ const COMBOS=(()=>{
     return hits.length?hits[Math.floor(rnd()*hits.length)]:null;
   };
   const all=()=>Object.entries(THROW).flatMap(([kind,list])=>list.map(c=>({kind,...c,svg:STORY_THINGS[c.id]})));
-  return {THROW,THEMES,pick,regional,all};
+  return {THROW,THEMES,REACT,react,pick,regional,all};
 })();
