@@ -1105,9 +1105,10 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
     for(const it of things)if(it.distant)it.x+=speed*dt/1000*.72;
     // An aeroplane passes the runner at the same pace, whether the runner stands or hurries.
     for(const it of things)if(it.fly)it.x+=speed*dt/1000;
-    // Parachutists, paragliders and hang gliders descend from high up and touch down gently on the ground.
+    // Parachutists, paragliders and hang gliders descend from high up and touch down gently in view ahead of the runner.
     for(const it of things)if(it.drop){
       if(it.dropY>0){
+        it.x+=speed*dt/1000*.85;
         it.dropY=Math.max(0,it.dropY-it.dropV*dt/1000);
         if(it.dropY===0){it.v=0;it.landed=1}
       }else if(it.landed)it.landed=Math.min(1000,it.landed+dt);
@@ -1184,11 +1185,11 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
         const dropMode=STORY_RULES[name].drop,top=STORY_RULES[name].deep,html=back?mirrored(STORY_THINGS[name]):STORY_THINGS[name];
         const liftSky=SKY_EXTRA>0?SKY_EXTRA*(.15+random()*.62):0;
         if(dropMode){
-          // Descend from the top of the sky and land gently on the meadow/road inside the visible viewport.
+          // Descend from the top of the sky in 5-7s and land gently right ahead of the runner inside the visible viewport.
           const startY=64+(SKY_EXTRA>0?SKY_EXTRA*(.7+random()*.24):0),span=Math.max(120,width-heroX);
-          const dropV=dropMode==='balloon'?11+random()*4:dropMode==='chute'?15+random()*5:dropMode==='glide'?13+random()*4:16+random()*5;
-          const drift=dropMode==='chute'||dropMode==='balloon'?(back?-1:1)*(5+random()*6):dropMode==='glide'?(back?-1:1)*(16+random()*8):(back?-1:1)*(32+random()*12);
-          const spawnX=dropMode==='chute'||dropMode==='balloon'?X+span*(.22+random()*.52):dropMode==='glide'?(back?X+span*(.48+random()*.42):X+span*(.06+random()*.32)):(back?X+span*(.62+random()*.32):X-heroX*.35);
+          const dropV=startY/(5+random()*2.2);
+          const drift=dropMode==='chute'||dropMode==='balloon'?(back?-1:1)*(4+random()*5):dropMode==='glide'?(back?-1:1)*(14+random()*6):(back?-1:1)*(24+random()*10);
+          const spawnX=dropMode==='chute'||dropMode==='balloon'?X+span*(.45+random()*.35):dropMode==='glide'?(back?X+span*(.68+random()*.24):X+span*(.18+random()*.24)):(back?X+span*(.78+random()*.18):X+span*(.04+random()*.2));
           put(spawnX,html,{name,sky:true,up:1,hold:true,flat:true,drop:dropMode,dropY:startY,dropV,back,landed:0,v:drift,shift:random()*6000});
         }else if(top){
           // Close by it is large, far away small, pale and slow. With extra sky, aircraft soar much higher overhead.
