@@ -361,9 +361,10 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
   const throwing=(x,name,far)=>{
     person(x+8,'judge',{shift:0});
     person(x+32,name,{shift:0});
-    const hit=typeof COMBOS!=='undefined'?COMBOS.pick(name,weather,pick):null;
+    const wanted=typeof COMBOS!=='undefined'&&single?.asked&&COMBOS.THROW[name]?.find(c=>c.id===single.asked);
+    const hit=wanted||(typeof COMBOS!=='undefined'?COMBOS.pick(name,weather,pick):null);
     const span=Math.max(far,hit?hit.at+(hit.room||44)/2:far);
-    if(hit)put(x+32+hit.at,hit.svg,{back:true,shift:0,room:hit.room||44,name:'combo_'+hit.id});
+    if(hit&&STORY_THINGS[hit.id])put(x+32+hit.at,STORY_THINGS[hit.id],{back:true,shift:0,room:hit.room||44,name:hit.id});
     put(x+32+span/2,'',{back:true,minor:true,room:span});
     return span+68;
   };

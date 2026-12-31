@@ -7,11 +7,11 @@
 | --- | ---: |
 | Das Männchen | 163 |
 | Menschen | 161 |
-| Am Wegrand | 199 |
+| Am Wegrand | 211 |
 | Landschaft | 201 |
 | Skylines und Heimat-Silhouetten | 113 |
 | Himmel und Raketen | 17 |
-| **Gesamt** | **854** |
+| **Gesamt** | **866** |
 
 ## Das Männchen
 
@@ -376,6 +376,8 @@
 - [Curling](../src/motive/wegrand/curling.js): `curling`, `CURLING`
 - [Cybercab](../src/motive/wegrand/cybercab.js): `cybercab`
 - [Demonstration](../src/motive/wegrand/demo.js): `protest`, `DEMO`
+- [Diskus flitscht über Ententeich](../src/motive/wegrand/comboEntenDiskus.js): `comboEntenDiskus`
+- [Diskus landet auf Picknick-Decke](../src/motive/wegrand/comboPicknickDiskus.js): `comboPicknickDiskus`
 - [Diskuswerfen](../src/motive/wegrand/discus.js): `discus`, `DISCUS`
 - [Dönerstand](../src/motive/wegrand/doner.js): `doner`, `DONER`
 - [Driving Range](../src/motive/wegrand/drivingRange.js): `drivingRange`
@@ -424,6 +426,7 @@
 - [Hongkong Ding-Ding](../src/motive/wegrand/dingDing.js): `dingDing`
 - [Humanoider Roboter](../src/motive/wegrand/roboter.js): `roboter`
 - [Hund am Baum](../src/motive/wegrand/dogTree.js): `dogTree`
+- [Hund fängt Diskus](../src/motive/wegrand/comboHundDiskus.js): `comboHundDiskus`
 - [Hydrant](../src/motive/wegrand/hydrant.js): `hydrant`
 - [Igel](../src/motive/wegrand/hedgehog.js): `hedgehog`
 - [Iglu](../src/motive/wegrand/igloo.js): `igloo`, `IGLOO`
@@ -441,6 +444,8 @@
 - [Koala am Eukalyptus](../src/motive/wegrand/koalaBaum.js): `koalaBaum`
 - [Koffer](../src/motive/wegrand/suitcase.js): `suitcase`
 - [Konzert auf kleiner Bühne](../src/motive/wegrand/kleineBuehne.js): `kleineBuehne`, `KLEINEBUEHNE`
+- [Kugel katapultiert Ball](../src/motive/wegrand/comboWippeBall.js): `comboWippeBall`
+- [Kugelstoß-Strike in Kegel](../src/motive/wegrand/comboKegelStrike.js): `comboKegelStrike`
 - [Kugelstoßen](../src/motive/wegrand/shotPut.js): `shotPut`, `SHOTPUT`
 - [Kuh](../src/motive/wegrand/cow.js): `cow`
 - [Kürbis](../src/motive/wegrand/pumpkin.js): `pumpkin`
@@ -455,6 +460,7 @@
 - [Marktbrunnen](../src/motive/wegrand/fountainMarket.js): `fountainMarket`
 - [Maronistand](../src/motive/wegrand/maronistand.js): `maronistand`, `MARONISTAND`
 - [Maulwurf](../src/motive/wegrand/mole.js): `mole`
+- [Maulwurf mit Bauhelm](../src/motive/wegrand/comboMaulwurfHelm.js): `comboMaulwurfHelm`
 - [Maulwurfshügel](../src/motive/wegrand/maulwurfshuegel.js): `maulwurfshuegel`
 - [Meer](../src/motive/wegrand/sea.js): `sea`
 - [Mini-Trampolin](../src/motive/wegrand/miniTrampolin.js): `miniTrampolin`
@@ -498,6 +504,12 @@
 - [Simson-Roller](../src/motive/wegrand/simson.js): `simson`
 - [Skateboard am Weg](../src/motive/wegrand/skateboardPark.js): `skateboardPark`
 - [Späti](../src/motive/wegrand/spaeti.js): `spaeti`, `SPAETI`
+- [Speer landet im Autodach](../src/motive/wegrand/comboAutoDach.js): `comboAutoDach`
+- [Speer lässt Ballon platzen](../src/motive/wegrand/comboBallonPlatzt.js): `comboBallonPlatzt`
+- [Speer steckt im Heuballen](../src/motive/wegrand/comboHeuballen.js): `comboHeuballen`
+- [Speer streift Hut (Comic-Beule)](../src/motive/wegrand/comboHutBeule.js): `comboHutBeule`
+- [Speer trifft Bogenscheibe](../src/motive/wegrand/comboZielscheibe.js): `comboZielscheibe`
+- [Speer trifft Schwanenboot](../src/motive/wegrand/comboBootSinkt.js): `comboBootSinkt`
 - [Speerwerfen](../src/motive/wegrand/javelin.js): `javelin`, `JAVELIN`
 - [Spielmannszug](../src/motive/wegrand/spielmannszug.js): `spielmannszug`, `SPIELMANNSZUG`
 - [Springreiter](../src/motive/wegrand/springreiter.js): `springreiter`, `SPRINGREITER`
