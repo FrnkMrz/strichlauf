@@ -264,13 +264,15 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
     if(!winds.size)winds.add(midIdx.find(i=>!kilometres[i].includes('FAR'))??3);
     // Now and then the run begins before sunrise (waking up in bed), or it gets dark towards the end (optionally heading to bed).
     const firstPlan=pick('plan',BEFORE.plan),homeEnd=season==='newyear'&&AFTER.home.includes('toastGlass')&&random()<.55?'toastGlass':hour==='evening'&&random()<.5?'bed':pick('home',AFTER.home);
+    // At the finish: 1 brief celebration, optional single quick stretch, 1 of 3 showers (curtain / open / garden), then straight home to fix the track & relax.
+    const showerKind=fine&&random()<.35?'showerGarden':random()<.5?'showerOpen':'shower';
     return Object.assign([
       ...(hour==='morning'?['NIGHT',...(random()<.65&&firstPlan!=='alarmClock'?['alarmClock']:[])]:[]),firstPlan,...(early?['COFFEE']:[]),...(random()<.8?[choice('wear',WEAR)]:[]),...(random()<.4?['SHOES']:[]),...(random()<.6?['load']:[]),...some('warm',BEFORE.warm,3),pick('strong',BEFORE.strong),
       ...(start==='forgotStart'?['START','PEOPLE','forgotStart','RECORD']:[start,'START','RECORD']),{sun:'SUN',rain:'WET',winter:'SNOW',mixed:'RUN'}[weather],
       ...kilometres.flatMap((what,i)=>[...(hour==='evening'&&i===late?['NIGHT']:hour==='morning'&&i===bright?['DAY']:[]),...what,...(i<lastIdx?['STONE']:[]),...(vaults.includes(i)?['VAULT']:[]),...(i===wheel?['cartwheel']:i===trick?[joy]:[]),...(winds.has(i)&&kilometres[i+1]?.[0]!=='urgent'&&!what.includes('FAR')?['FAR']:[]),...about(i)]),'LAST','CROWD','sprint',
-      ...(stopLate?['FINISH',...pick('finish',AFTER.finish),'forgotStop','STOP']:['FINISH','STOP',...pick('finish',AFTER.finish)]),...(random()<.65?some('cool',AFTER.cool,2):[]),
-      // The shower belongs to the finish, everything else comes after it.
-      'shower','PEOPLE',...(early?[]:['COFFEE']),...choice('rest',AFTER.rest),...(!fine||hour==='evening'||random()<.5?['house',...(random()<.5?['kiss']:[]),...(random()<.8?['LAUNDRY']:[]),...(missed?['draw']:[]),homeEnd]:[...(missed?['draw']:[]),...choice('outside',AFTER.outside)]),'END'
+      ...(stopLate?['FINISH',...pick('finish',AFTER.finish),'forgotStop','STOP']:['FINISH','STOP',...pick('finish',AFTER.finish)]),...(random()<.35?[pick('cool',AFTER.cool)]:[]),
+      // One of three showers, 1 brief post-run refresh, then straight home or outside to fix the track & unwind.
+      showerKind,...(!early?['COFFEE']:choice('rest',AFTER.rest)),...(!fine||hour==='evening'||random()<.55?['house',...(random()<.35?['kiss']:[]),...(random()<.25?['LAUNDRY']:[]),...(missed?['draw']:[]),homeEnd]:[...(missed?['draw']:[]),...choice('outside',AFTER.outside)]),'END'
     ].filter((what,i,all)=>what!==all[i-1]).map(what=>what==='forgotStart'?pick('notice',NOTICE):what==='drone'?pick('drones',DRONES):what==='pram'?pick('prams',PRAMS):what),{line,mood,goalKm,paceSec,season});
   }
 
@@ -636,7 +638,7 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
     const x=free(X+80,90),box=put(x+36,STORY_THINGS[name],{age:0,back:true});end=Math.max(end,x+100);
     now={stop:FIGS.reach,x,ms:4000,during(t){box.age=t;if(t>3100)become(FIGS.cheer,fig!==FIGS.cheer)}};
   };
-  const discipline=(what,how,long)=>{makeRoom(long+40);const x=end+70;put(x,STORY_THINGS[what]);end=x+long-60;now={over:FIGS[how],x:x+(how==='longJump'?40:0),range:OVER[how]}};
+  const discipline=(what,how,long)=>{makeRoom(long+40);const x=end+70;put(x,STORY_THINGS[what]);end=x+long-60;now={over:FIGS[how],x:x+(how==='longJump'||how==='tripleJump'?40:0),range:OVER[how]}};
   const pane=(who,what)=>{
     makeRoom(150);const x=end+50,first=person(x-22,who,{back:true}),glass=put(x,STORY_THINGS[what],{front:true,age:0}),second=person(x+22,who,{left:true});
     end=x+80;return [x,glass,first,second];
@@ -731,7 +733,7 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
       now=how==='statue'?{stop:FIGS.statue,x,ms:2600,hop:true}:{over:FIGS[how],x,range:OVER[how]};
     },
     // Into the sand, over the bar and over three hurdles.
-    LONGJUMP(){discipline('sandpit','longJump',170)},HIGHJUMP(){discipline('highbar','highJump',150)},POLEVAULT(){discipline('vaultbar','poleVault',150)},
+    LONGJUMP(){discipline('sandpit','longJump',170)},TRIPLEJUMP(){discipline('sandpit','tripleJump',170)},HIGHJUMP(){discipline('highbar','highJump',150)},POLEVAULT(){discipline('vaultbar','poleVault',150)},
     HURDLES(){makeRoom(290);const x=end+40;for(const i of [0,1,2])put(x+i*82,STORY_THINGS.hurdle);end=x+240;now={over:FIGS.bales,x,range:OVER.bales,more:2,gap:82}},
     // Straight through the pane, or below it.
     PANE(){
@@ -922,7 +924,10 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
       now={stop:f,x,ms:3600};person(x+34,'listen',{left:true});return;
     }
     // Behind the curtain only the head can be seen.
-    if(what==='shower'){const x=free(X+80,70);put(x,STORY_THINGS.curtain,{front:true,cabin:true});end=Math.max(end,x+80);now={stop:f,x,ms:5200};return}
+    if(what==='shower'||what==='showerOpen'||what==='showerGarden'){
+      const x=free(X+80,70),prop=what==='shower'?STORY_THINGS.curtain:what==='showerOpen'?STORY_THINGS.showerWalkin:STORY_THINGS.gardenShower;
+      put(x,prop,{front:what==='shower',back:what!=='shower',cabin:true});end=Math.max(end,x+80);now={stop:f,x,ms:4600};return;
+    }
     // First sit down on the table, then swing the legs up and lie down. Afterwards the same way back.
     if(what==='massage'){
       const x=free(X+80,90);
@@ -972,7 +977,7 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
   // How a motif can be seen: the plan of a short run, its weather and what has to come out of which bag. Null for what is only a part of others.
   let single=null,playlist=null;
   const ROCKETS=['starship','falcon','falconShip','ariane6','longMarch','electron'];
-  const LANDS=[...REGIONS,...WARM,...WINTER,STREETS].flat(),WAYS=Object.values(RUN).flat(),STANDING=[['COFFEE'],['SHOES'],['load'],['shower'],['forgotStop'],['house','kiss'],['house','LAUNDRY'],...AFTER.home.map(what=>['house',what]),...[...Object.values(BEFORE).flat(),...AFTER.cool,...NOTICE,...WEAR].map(what=>[what]),...AFTER.finish,...AFTER.rest,...AFTER.outside];
+  const LANDS=[...REGIONS,...WARM,...WINTER,STREETS].flat(),WAYS=Object.values(RUN).flat(),STANDING=[['COFFEE'],['SHOES'],['load'],['shower'],['showerOpen'],['showerGarden'],['forgotStop'],['house','kiss'],['house','LAUNDRY'],...AFTER.home.map(what=>['house',what]),...[...Object.values(BEFORE).flat(),...AFTER.cool,...NOTICE,...WEAR].map(what=>[what]),...AFTER.finish,...AFTER.rest,...AFTER.outside];
   function alone_(name){
     const rules=STORY_RULES[name]||{},short=list=>list.filter(what=>what.includes(name)).sort((a,b)=>a.length-b.length)[0];
     if(rules.shown)return alone_(rules.shown);
@@ -1386,7 +1391,7 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
   const nameOf=o=>o.f?.name||o.name||Object.keys(STORY_THINGS).find(k=>STORY_THINGS[k].length>30&&o.src===STORY_THINGS[k])||'';
   const cover_=()=>eclipse>0;
   const near_=()=>[...new Set([fig.name,...(eclipse>ECLIPSE*.35&&eclipse<ECLIPSE*.65?['eclipse']:[]),...things.filter(o=>o.up>.8&&o.x>X-heroX*.5&&o.x<X+ahead()*.8).map(nameOf)])];
-  const advance=ms=>{for(let i=0;i<ms;i+=16)step(16);paint();return {told:[...told],line:[line_.start,line_.finish],near:near_(),rockets,landings,ship,eclipses,eclipse:cover_(),figure:fig.name,moved:figTime,crowd:crowd(),who:[...new Map(things.filter(o=>!o.land&&!o.sky&&!o.stone&&!o.gone&&!o.minor&&o.x>X-heroX&&o.x<X+width-heroX).map(o=>[o.scene,(o.f?.name||o.name||Object.keys(STORY_THINGS).find(k=>STORY_THINGS[k].length>30&&o.src===STORY_THINGS[k])||'?')+(Math.abs(o.v)>FAST?'>':'')])).values()].join(' '),crossed:(()=>{const all=things.filter(o=>stays(o)&&!o.minor&&o.up>.5&&o.x>X-heroX*.8&&o.x<X+ahead());return all.flatMap(a=>all.filter(b=>b.scene>a.scene&&Math.abs(a.x-b.x)<(a.f&&b.f?18:30)).map(b=>[a,b].map(o=>o.f?.name||o.name||o.g.innerHTML.length).join('+')))})(),flying:things.filter(o=>o.fly).map(o=>[o.g.dataset.n||=String(++flights),o.x-X]),beside:things.some(o=>o.home&&o.up>.05)&&things.some(o=>o.cabin&&o.up>.05),waiting:things.filter(o=>o.held).length,scene:things.map(o=>o.land?o.name:'').join(' '),stuck:things.some(o=>(o.sky||o.air)&&o.held),umbrellas:things.some(o=>/Wet$/.test(o.f?.name)),wet:wet>0,falling:snow>0||wet>0,watch:(watch?.textContent||''),run,seconds,paused:watch?.classList.contains('paused'),marks:[...marks],laps:[...laps],red:!!red,moving:red?things.filter(o=>!o.sky&&!o.air&&!o.land&&!o.shore&&!o.held&&o.up>.5&&Math.abs(o.v)>3&&(o.v>0?o.x<red.left+20&&o.x>red.left-20:o.x>red.right-10&&o.x<red.right+20)).length:0,strangers:part==='after'&&now&&X>marks[0]+KILOMETRE*goalKm+60?things.filter(o=>!o.gone&&o.way_).length:0,land:things.filter(o=>o.land&&!o.gone).length,packed:things.some(o=>o.land&&things.some(q=>q!==o&&(q.land?Math.abs(q.x-o.x)<o.half+q.half+(STREETS.includes(o.name)&&STREETS.includes(q.name)?0:165):q.grove&&Math.abs(q.x-o.x)<o.half+20))),weather,goalKm,paceSec,mood:runMood,season:currentSeason(),misfit:[...things.filter(o=>o.land&&(weather==='winter'||weather==='rain')&&WARM.flat().includes(o.name)&&!REGIONS.flat().includes(o.name)).map(o=>o.name),...met.filter(what=>part==='run'&&UNFIT[weather].has(what)&&!showered.has(what))].join(),company:!!now?.t&&now.pass===undefined||things.some(o=>!o.land&&!o.sky&&!o.grove&&!o.stone&&!o.flat&&Math.abs(o.x-X)<240),crowded:things.some(o=>o.stone&&things.some(q=>q!==o&&!q.land&&!q.v&&!q.flat&&!q.grove&&Math.abs(q.x-o.x)<22)),met:[...met],now:now?.stop?.name||now?.rush?.name||'',X,part,running,blocked:!!now?.stop&&!!now.t&&(things.some(o=>o.street&&X>o.x+o.street[0]-4&&X<o.x+o.street[1]+4)||hills.some(h=>!h.far&&X>h.x&&X<h.x+h.length)),things:things.length}};
+  const advance=ms=>{for(let i=0;i<ms;i+=16)step(16);paint();return {told:[...told],line:[line_.start,line_.finish],near:near_(),rockets,landings,ship,eclipses,eclipse:cover_(),figure:fig.name,moved:figTime,crowd:crowd(),who:[...new Map(things.filter(o=>!o.land&&!o.sky&&!o.stone&&!o.gone&&!o.minor&&o.x>X-heroX&&o.x<X+width-heroX).map(o=>[o.scene,(o.f?.name||o.name||Object.keys(STORY_THINGS).find(k=>STORY_THINGS[k].length>30&&o.src===STORY_THINGS[k])||'?')+(Math.abs(o.v)>FAST?'>':'')])).values()].join(' '),crossed:(()=>{const all=things.filter(o=>stays(o)&&!o.minor&&o.up>.5&&o.x>X-heroX*.8&&o.x<X+ahead());return all.flatMap(a=>all.filter(b=>b.scene>a.scene&&Math.abs(a.x-b.x)<(a.f&&b.f?18:30)).map(b=>[a,b].map(o=>o.f?.name||o.name||o.g.innerHTML.length).join('+')))})(),flying:things.filter(o=>o.fly).map(o=>[o.g.dataset.n||=String(++flights),o.x-X]),beside:things.some(o=>o.home&&o.up>.05)&&things.some(o=>o.cabin&&o.up>.05),waiting:things.filter(o=>o.held).length,scene:things.map(o=>o.land?o.name:'').join(' '),stuck:things.some(o=>(o.sky||o.air)&&o.held),umbrellas:things.some(o=>/Wet$/.test(o.f?.name)),wet:wet>0,falling:snow>0||wet>0,watch:(watch?.textContent||''),run,seconds,paused:watch?.classList.contains('paused'),marks:[...marks],laps:[...laps],red:!!red,moving:red?things.filter(o=>!o.sky&&!o.air&&!o.land&&!o.shore&&!o.held&&o.up>.5&&Math.abs(o.v)>3&&(o.v>0?o.x<red.left+20&&o.x>red.left-20:o.x>red.right-10&&o.x<red.right+20)).length:0,strangers:part==='after'&&now&&X>marks[0]+KILOMETRE*goalKm+60?things.filter(o=>!o.gone&&o.way_).length:0,land:things.filter(o=>o.land&&!o.gone).length,packed:things.some(o=>o.land&&things.some(q=>q!==o&&(q.land?Math.abs(q.x-o.x)<o.half+q.half+(STREETS.includes(o.name)&&STREETS.includes(q.name)?0:165):q.grove&&Math.abs(q.x-o.x)<o.half+20))),weather,goalKm,paceSec,mood:runMood,season:currentSeason(),misfit:[...things.filter(o=>o.land&&(weather==='winter'||weather==='rain')&&WARM.flat().includes(o.name)&&!REGIONS.flat().includes(o.name)).map(o=>o.name),...met.filter(what=>part==='run'&&UNFIT[weather].has(what)&&!showered.has(what))].join(),company:!!now?.t&&now.pass===undefined||told.at(-1)==='urgent'||things.some(o=>!o.land&&!o.sky&&!o.grove&&!o.stone&&!o.flat&&Math.abs(o.x-X)<240),crowded:things.some(o=>o.stone&&things.some(q=>q!==o&&!q.land&&!q.v&&!q.flat&&!q.grove&&Math.abs(q.x-o.x)<22)),met:[...met],now:now?.stop?.name||now?.rush?.name||'',X,part,running,blocked:!!now?.stop&&!!now.t&&(things.some(o=>o.street&&X>o.x+o.street[0]-4&&X<o.x+o.street[1]+4)||hills.some(h=>!h.far&&X>h.x&&X<h.x+h.length)),things:things.length}};
   const loop=at=>{
     const dt=Math.min(50,at-before);
     before=at;

@@ -116,8 +116,8 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
       const allWarm=[...REGIE.BEFORE.warm,...REGIE.BEFORE.strong];
       all.forEach((what,i)=>{
         if(['think','draw','desk','load','satellite','press',...allWarm].includes(what))check(i<go||i>stop&&!beforeOnly.includes(what),what+' unterwegs');
-        if(['LIGHT','RED','GREEN','CROSSING','BARRIER','TRAIN','XMAS','BRIDGE','TUNNEL','SKIER','HILL','FAR','GROUP','puddle','log','barrier','bales','drone','cup','STONE','urgent','LEAP','VAULT','PANE','PANEROLL','UNDERPASS','twirl','LEMONADE','LONGJUMP','HIGHJUMP','POLEVAULT','HURDLES'].includes(what))check(i>go&&i<stop,what+' nicht beim Lauf');
-        if(['selfie','won','dance','kiss','massage','shower','flat','house','bed','eat'].includes(what))check(i>stop,what+' vor dem Ziel');
+        if(['LIGHT','RED','GREEN','CROSSING','BARRIER','TRAIN','XMAS','BRIDGE','TUNNEL','SKIER','HILL','FAR','GROUP','puddle','log','barrier','bales','drone','cup','STONE','urgent','LEAP','VAULT','PANE','PANEROLL','UNDERPASS','twirl','LEMONADE','LONGJUMP','TRIPLEJUMP','HIGHJUMP','POLEVAULT','HURDLES'].includes(what))check(i>go&&i<stop,what+' nicht beim Lauf');
+        if(['selfie','won','dance','kiss','massage','shower','showerOpen','showerGarden','flat','house','bed','eat'].includes(what))check(i>stop,what+' vor dem Ziel');
         if(what==='cup')check(all[i-1]==='WATER','Becher ohne Wasser');
         if(what==='dance')check(all[i-1]==='BAND','Tanz ohne Musik');
         if(what==='NIGHT')check(i===0&&all.slice(go,stop).includes('DAY')||i>go+(stop-go)/2&&i<stop&&!all.includes('DAY'),'nur morgens oder abends dunkel');
@@ -148,9 +148,10 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
       check(all.goalKm>=7&&all.goalKm<=12&&all.filter(what=>what==='STONE').length===all.goalKm-1,'Kilometersteine passen zur Distanz');
       check(all.includes('COFFEE'),'kein Kaffee');
       check(all.filter(what=>['WARDROBE','CHAIR','HAMPER','LINE'].includes(what)).length<2,'zweimal angezogen');
-      check(all.filter(what=>['LONGJUMP','HIGHJUMP','POLEVAULT','HURDLES'].includes(what)).length<(all.includes('SNOW')?1:2),'Zehnkampf doppelt oder im Schnee');
+      check(all.filter(what=>['LONGJUMP','TRIPLEJUMP','HIGHJUMP','POLEVAULT','HURDLES'].includes(what)).length<(all.includes('SNOW')?1:2),'Zehnkampf doppelt oder im Schnee');
       check(all.filter(what=>what==='VAULT').length<3,'zu viele Sprünge über Steine');
-      check(all.filter(what=>what==='shower').length===1&&at('shower')>stop&&(!all.includes('house')||at('shower')<at('house')-1),'nicht im Ziel geduscht');
+      const showers=['shower','showerOpen','showerGarden'],shAt=all.findIndex(w=>showers.includes(w));
+      check(all.filter(what=>showers.includes(what)).length===1&&shAt>stop&&(!all.includes('house')||shAt<at('house')-1),'nicht im Ziel geduscht');
       // Two kilometres of running, then more and more.
       const second=all.indexOf('STONE',at('STONE')+1),busy=(from,to)=>all.slice(from,to).filter(what=>['PEOPLE','SIGHT','WIDE'].includes(what)).length;
       check(all.slice(all.indexOf('RECORD')+1,second).every(what=>['RUN','STONE','SNOW','WET','SUN','puddle','log','barrier','WARNING','trip','limp','HILL','FAR'].includes(what)),'am Anfang nur laufen');
@@ -158,7 +159,7 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
       // The way leads into the depth from the very beginning, and again later.
       check(all.indexOf('FAR')<at('STONE')&&all.filter(what=>what==='FAR').length>1,'zu wenig Tiefe');
       const stretches=all.slice(0,go).filter(what=>allWarm.includes(what)),after=all.slice(stop).filter(what=>REGIE.AFTER.cool.includes(what));
-      check([4,5].includes(stretches.length)&&new Set(stretches).size===stretches.length&&[0,2,3].includes(after.length)&&new Set(after).size===after.length,'Dehnen');
+      check([4,5].includes(stretches.length)&&new Set(stretches).size===stretches.length&&[0,1,2,3].includes(after.length)&&new Set(after).size===after.length,'Dehnen');
       check(!all.includes('GAP')||all.includes('draw')&&all.lastIndexOf('draw')>stop,'Lücke nicht repariert');
       const gaps=all.flatMap((what,i)=>what==='GAP'?[all[i-1]==='STOP'?all[i-2]:all[i-1]]:[]);
       const mishaps=gaps.length+(all[go+1]==='PEOPLE'&&notice.includes(all[go+2])?1:0)+(all.includes('forgotStop')?1:0);
@@ -176,7 +177,7 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
       check(all.filter(what=>what==='RECORD').length===all.filter(what=>what==='STOP').length,'Uhr');
       check([...REGIE.AFTER.home,...all.includes('house')?[]:REGIE.AFTER.outside.map(s=>s.at(-1))].includes(all.at(-2)),'Ende');
     }
-    for(const what of ['LIGHT','RED','GAP','CROSSING','BRIDGE','SIGNPOST','BAKERY','CHURCH','WATER','cup','drink','TOILET','behindTree','behindBush','FLOWERS','FAR','TUNNEL','SNACK','SNOW','NIGHT','kiss','pram','withDog','eat','bed','read','satellite','somersault','handstand','log','barrier','ZEBRA','BARRIER','XMAS','deckchair','house','WARDROBE','LONGJUMP','HIGHJUMP','POLEVAULT','HURDLES','CHAIR','HAMPER','LINE','SHOES','LEAP','VAULT','PANE','PANEROLL','UNDERPASS','LEMONADE','twirl','droneParcel','droneDrink','droneParty','pramTwin','pramJog','pramDog','limp','drone','bales','WEDDING','shower','phoneCall','phoneSearch','phoneDeep','pushup','burpee','haunted','PIZZA','DONER','GELATO','FLORIST','LAUNDRY','WIDE',...notice])if(!seen.has(what))wrong.push('nie: '+what);
+    for(const what of ['LIGHT','RED','GAP','CROSSING','BRIDGE','SIGNPOST','BAKERY','CHURCH','WATER','cup','drink','TOILET','behindTree','behindBush','FLOWERS','FAR','TUNNEL','SNACK','SNOW','NIGHT','kiss','pram','withDog','eat','bed','read','satellite','somersault','handstand','log','barrier','ZEBRA','BARRIER','XMAS','deckchair','house','WARDROBE','LONGJUMP','TRIPLEJUMP','HIGHJUMP','POLEVAULT','HURDLES','CHAIR','HAMPER','LINE','SHOES','LEAP','VAULT','PANE','PANEROLL','UNDERPASS','LEMONADE','twirl','droneParcel','droneDrink','droneParty','pramTwin','pramJog','pramDog','limp','drone','bales','WEDDING','shower','showerOpen','showerGarden','phoneCall','phoneSearch','phoneDeep','pushup','burpee','haunted','PIZZA','DONER','GELATO','FLORIST','LAUNDRY','WIDE',...notice])if(!seen.has(what))wrong.push('nie: '+what);
     // Every weather gets its turn (full-rain runs are rare, short showers happen in mixed weather), and so do morning and evening.
     if(rain<12||rain>55||Math.min(snow,shine)<40||dark<90)wrong.push(['Wetter',rain,snow,shine,dark].join(' '));
     // Not only at the lights and the barrier: it may happen wherever the hero stands.
@@ -217,7 +218,7 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
         if(s.part==='run'){sights++;if(s.crowd>4)full++;if(s.crossed.length)mixed++}
         check(!s.eclipse||s.weather==='sun'&&s.eclipses===1,'Sonnenfinsternis ohne Sonne oder doppelt');
         check(!s.umbrellas||s.wet,'Schirm ohne Regen');
-        check(!s.falling||!s.told.includes('shower')&&!s.told.includes('house'),'Regen oder Schnee nach dem Lauf');
+        check(!s.falling||!s.told.some(w=>['shower','showerOpen','showerGarden','house'].includes(w)),'Regen oder Schnee nach dem Lauf');
         check(s.part==='run'||!/\bspent\b/.test(s.who),'erschöpft im Ziel');
         // The watch counts what is recorded and stands still as long as it is stopped.
         if(s.paused){if(held)check(s.watch===held,'Uhr läuft trotz Stopp');held=s.watch}else held=null;

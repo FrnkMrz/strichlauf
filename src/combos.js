@@ -351,7 +351,7 @@ const COMBOS=(()=>{
     {id:'clusterStrassenbau',title:'Straßenbau-Kolonne',weather:['sun','mixed'],items:[{id:'trafficCone',room:32},{id:'teermaschine',room:78},{id:'strassenwalze',room:64},{id:'worker',room:50,left:true}]},
     {id:'clusterKranKlavier',title:'Klavier am Kran',items:[{id:'trafficCone',room:32},{id:'kranKlavier',room:70},{id:'headScratch',room:34,left:true},{id:'fotograf',room:38,left:true}]},
     {id:'clusterVermessung',title:'Vermessungstrupp',weather:['sun','mixed'],items:[{id:'vermesser',room:104},{id:'trafficCone',keep:true,room:32},{id:'reflektor',keep:true,room:42,left:true},{id:'toolbox',room:32}]},
-    {id:'clusterSchweisswerk',title:'Werkstatt-Hof',items:[{id:'workshop',room:98},{id:'schweisser',room:50},{id:'gabelstapler',room:66},{id:'toolbox',room:32}]},
+    {id:'clusterSchweisswerk',title:'Werkstatt-Hof',items:[{id:'workshop',room:98},{id:'schweisser',room:94},{id:'gabelstapler',room:66}]},
     {id:'clusterHolzplatz',title:'Holzplatz am Waldrand',weather:['sun','mixed'],items:[{id:'woodpile',room:86},{id:'holzspalter',room:58},{id:'digger',room:98}]},
     // Street-Food, Genuss & Märkte (8)
     {id:'clusterFoodFestival',title:'Street-Food-Festival',seasons:['summer','spring'],items:[{id:'pizza',room:76},{id:'snack',room:76},{id:'doner',room:76},{id:'brezelstand',room:66}]},
@@ -378,7 +378,7 @@ const COMBOS=(()=>{
     {id:'clusterTanzBattle',title:'Streetdance-Battle',items:[{id:'breakdance',room:50},{id:'moonwalk',room:40},{id:'flossDance',room:42},{id:'tapDance',room:44,left:true}]},
     {id:'clusterJonglierTreff',title:'Jonglier-Wiese',weather:['sun','mixed'],items:[{id:'ringJonglage',room:44},{id:'diabolo',room:48},{id:'jojoProfi',room:46},{id:'hulaDrei',room:42,left:true}]},
     {id:'clusterKunstMeile',title:'Künstler-Allee',weather:['sun','mixed'],items:[{id:'strassenmaler',room:54},{id:'parkMaler',room:62},{id:'painter',room:82},{id:'benchSketch',room:38}]},
-    {id:'clusterTortenSlapstick',title:'Kellner-Chaos',items:[{id:'torteFliegt',room:54},{id:'waiter',room:40},{id:'pizzaTurm',room:42},{id:'fotograf',room:38,left:true}]},
+    {id:'clusterTortenSlapstick',title:'Kellner-Chaos',items:[{id:'torteFliegt',room:54},{id:'pizzaTurm',room:42},{id:'fotograf',room:38,left:true}]},
     // Sport, Fitness & Park (8)
     {id:'clusterParkSport',title:'Park-Sporttag',weather:['sun','mixed'],seasons:['spring','summer'],items:[{id:'parkYoga',room:54},{id:'taiChi',room:48},{id:'slackliner',room:70},{id:'bballDribble',room:44,left:true}]},
     {id:'clusterTrampolinSpass',title:'Sprung-Arena',weather:['sun','mixed'],items:[{id:'miniTrampolin',room:34},{id:'trampolinSalto',room:44},{id:'pogoBounce',room:34},{id:'seilspringer',room:42,left:true}]},

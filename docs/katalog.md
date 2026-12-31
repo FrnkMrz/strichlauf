@@ -5,13 +5,13 @@
 
 | Kategorie | Anzahl |
 | --- | ---: |
-| Das Männchen | 192 |
+| Das Männchen | 195 |
 | Menschen | 224 |
 | Am Wegrand | 259 |
 | Landschaft | 288 |
 | Skylines und Heimat-Silhouetten | 113 |
 | Himmel und Raketen | 23 |
-| **Gesamt** | **1099** |
+| **Gesamt** | **1102** |
 
 ## Das Männchen
 
@@ -54,6 +54,7 @@
 - [Brücke über den Fluss](../src/motive/held/bridge.js): `river`
 - [Burpee](../src/motive/held/burpee.js): `burpee`
 - [Döner essen](../src/motive/held/kebab.js): `kebab`
+- [Dreisprung](../src/motive/held/tripleJump.js): `tripleJump`, `TRIPLEJUMP`
 - [Drohne](../src/motive/held/drone.js): `drone`
 - [Drohne mit Getränk](../src/motive/held/droneDrink.js): `droneDrink`
 - [Drohne mit Paket](../src/motive/held/droneParcel.js): `droneParcel`
@@ -67,6 +68,7 @@
 - [Foto machen](../src/motive/held/photo.js): `photo`
 - [Frieren](../src/motive/held/freeze.js): `freeze`
 - [Fußball mitkicken](../src/motive/held/kickBall.js): `kickBall`, `ballPass`, `SOCCERKICK`
+- [Gartendusche](../src/motive/held/showerGarden.js): `showerGarden`, `gardenShower`
 - [Gehen](../src/motive/held/walk.js): `walk`
 - [Gewonnen](../src/motive/held/won.js): `won`
 - [Gruppen-Umarmung](../src/motive/held/groupHug.js): `groupHug`
@@ -116,6 +118,7 @@
 - [Nachdenken](../src/motive/held/think.js): `think`
 - [Nacken dehnen](../src/motive/held/neckStretch.js): `neckStretch`
 - [Oberschenkel dehnen](../src/motive/held/thigh.js): `thigh`
+- [Offene Dusche](../src/motive/held/showerOpen.js): `showerOpen`, `showerWalkin`
 - [Orangensaft-Presse](../src/motive/held/juicePress.js): `juicer`
 - [Partydrohne](../src/motive/held/droneParty.js): `droneParty`
 - [Pasta kochen](../src/motive/held/cookPan.js): `cookPan`
