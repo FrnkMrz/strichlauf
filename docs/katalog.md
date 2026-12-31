@@ -5,13 +5,13 @@
 
 | Kategorie | Anzahl |
 | --- | ---: |
-| Das Männchen | 184 |
+| Das Männchen | 186 |
 | Menschen | 224 |
 | Am Wegrand | 259 |
 | Landschaft | 236 |
 | Skylines und Heimat-Silhouetten | 113 |
 | Himmel und Raketen | 17 |
-| **Gesamt** | **1033** |
+| **Gesamt** | **1035** |
 
 ## Das Männchen
 
@@ -57,6 +57,7 @@
 - [Drohne](../src/motive/held/drone.js): `drone`
 - [Drohne mit Getränk](../src/motive/held/droneDrink.js): `droneDrink`
 - [Drohne mit Paket](../src/motive/held/droneParcel.js): `droneParcel`
+- [Ducken im Lauf](../src/motive/held/duckRun.js): `duckRun`
 - [Durch die Glasscheibe](../src/motive/held/pane.js): `glazier`, `glazierGone`, `burst`, `pane`
 - [Dusche](../src/motive/held/shower.js): `shower`, `curtain`
 - [Eis essen](../src/motive/held/cone.js): `cone`
@@ -153,6 +154,7 @@
 - [Start und Ziel beim Dorflauf](../src/motive/held/bunting.js): `startBunting`, `finishBunting`
 - [Start und Ziel beim großen Marathon](../src/motive/held/gantry.js): `startGantry`, `finishGantry`
 - [Start vergessen](../src/motive/held/forgotStart.js): `forgotStart`
+- [Staunend hochschauen](../src/motive/held/lookUpRun.js): `lookUpRun`
 - [Stolpern](../src/motive/held/trip.js): `trip`
 - [Stopp vergessen](../src/motive/held/forgotStop.js): `forgotStop`
 - [Strecke am Laptop](../src/motive/held/laptopRoute.js): `laptopRoute`
