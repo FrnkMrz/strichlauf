@@ -10,8 +10,8 @@
 | Am Wegrand | 259 |
 | Landschaft | 288 |
 | Skylines und Heimat-Silhouetten | 113 |
-| Himmel und Raketen | 18 |
-| **Gesamt** | **1094** |
+| Himmel und Raketen | 22 |
+| **Gesamt** | **1098** |
 
 ## Das Männchen
 
@@ -1106,6 +1106,7 @@
 
 ## Himmel und Raketen
 
+- [Ariane 6](../src/motive/himmel/ariane6.js): `ariane6`
 - [Doppeldecker mit Banner](../src/motive/himmel/doppeldecker.js): `doppeldecker`
 - [Düsenflugzeug](../src/motive/himmel/jet.js): `jet`
 - [Fallschirmspringer](../src/motive/himmel/fallschirmspringer.js): `fallschirmspringer`
@@ -1114,12 +1115,15 @@
 - [Gleitschirm](../src/motive/himmel/paraglider.js): `paraglider`
 - [Hängegleiter](../src/motive/himmel/hangGlider.js): `hangGlider`
 - [Hubschrauber](../src/motive/himmel/heli.js): `heli`
+- [Internationale Raumstation (ISS)](../src/motive/himmel/iss.js): `iss`
 - [Kunstflug](../src/motive/himmel/aerobat.js): `aerobat`
 - [Kunstflug mit Schrauben](../src/motive/himmel/aerobatRoll.js): `aerobatRoll`
 - [Kunstflug-Show (Looping & Schraube)](../src/motive/himmel/aerobatShow.js): `aerobatShow`
 - [Landung der Raumkapsel](../src/motive/himmel/capsule.js): `capsule`
+- [Langer Marsch 5](../src/motive/himmel/longMarch.js): `longMarch`
 - [Modellflugzeug](../src/motive/himmel/modellflugzeug.js): `modellflugzeug`
 - [Rakete mit landender Stufe](../src/motive/himmel/falcon.js): `falcon`
+- [Rocket Lab Electron](../src/motive/himmel/electron.js): `electron`
 - [Segelflugzeug](../src/motive/himmel/glider.js): `glider`
 - [Starship](../src/motive/himmel/starship.js): `starship`
 - [Wasserflugzeug](../src/motive/himmel/wasserflugzeug.js): `wasserflugzeug`
