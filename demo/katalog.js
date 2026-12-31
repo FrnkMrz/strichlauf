@@ -1,25 +1,53 @@
-// Every motif as a card with its drawings. A click plays it alone in the strip above. #wegrand/bank in the address chooses one.
-const $=id=>document.getElementById(id),KINDS={held:'Das Männchen',menschen:'Menschen',wegrand:'Am Wegrand',landschaft:'Landschaft',skylines:'Skylines',himmel:'Himmel'};
-const story=strichlauf({strip:$('story'),label:playing=>playing?'Vorschau anhalten':'Vorschau weiterspielen'}),{FIGS,poseAt,bodyPath,draw,animate,piece,line}=story.inside;
+// Every motif and ensemble cluster as a card with its drawings. A click adds it to the continuous strip above, and hovering over any figure in the strip explains what it is doing.
+const $=id=>document.getElementById(id),KINDS={cluster:'Ensembles',held:'Das Männchen',menschen:'Menschen',wegrand:'Am Wegrand',landschaft:'Landschaft',skylines:'Skylines',himmel:'Himmel'};
+const SEASON_DATES={christmas:new Date(2026,11,24),newyear:new Date(2026,11,31),easter:new Date(2026,3,5),summer:new Date(2026,6,15),autumn:new Date(2026,9,15)};
+let selectedMood='',selectedSeason='';
+const story=strichlauf({
+  strip:$('story'),
+  label:playing=>playing?'Vorschau anhalten':'Vorschau weiterspielen',
+  date:()=>SEASON_DATES[selectedSeason]||new Date(),
+  mood:()=>selectedMood
+}),{FIGS,poseAt,bodyPath,draw,animate,piece,line}=story.inside;
 const WEATHER={sun:'Sonne',mixed:'wechselhaftem Wetter',rain:'Regen',winter:'Schnee'},walk=poseAt(FIGS.walk,0);
 // Where there is no drawing of its own, the scene borrows some.
 const borrowed=motif=>[...new Set(motif.rules.flatMap(name=>[...String(STORY_RULES[name].scene||'').matchAll(/things\.(\w+)|'(\w+)'/g)].map(m=>m[1]||m[2])))].filter(name=>name in STORY_FIGURES||name in STORY_THINGS);
 const names=motif=>[...motif.rules,...motif.figures,...motif.things];
 const rules=motif=>{
-  const all=motif.rules.map(name=>STORY_RULES[name]),has=key=>all.some(rule=>rule[key]),weather=all.find(rule=>rule.weather)?.weather;
+  if(motif.cluster){
+    const w=motif.cluster.weather;
+    return [w&&'nur bei '+w.map(kind=>WEATHER[kind]).join(' oder '),`${motif.cluster.items.length} kombinierte Motive`].filter(Boolean).join(' · ');
+  }
+  const all=motif.rules.map(name=>STORY_RULES[name]).filter(Boolean),has=key=>all.some(rule=>rule[key]),weather=all.find(rule=>rule.weather)?.weather;
   return [weather&&'nur bei '+weather.map(kind=>WEATHER[kind]).join(' oder '),has('dark')&&!has('sights')&&!has('people')&&'nur nachts',has('day')&&'nicht im Dunkeln',has('once')&&'höchstens einmal je Lauf'].filter(Boolean).join(', ');
 };
-const cards=STORY_MOTIFS.map(motif=>{
+// Lookup map from any technical figure/thing/rule name back to its human-readable German motif metadata (for strip hover tooltips).
+const byName=new Map();
+for(const m of STORY_MOTIFS){
+  for(const n of names(m))if(!byName.has(n))byName.set(n,m);
+  for(const n of names(m))if(!byName.has(n.toLowerCase()))byName.set(n.toLowerCase(),m);
+}
+const clusterById=new Map((typeof COMBOS!=='undefined'?COMBOS.CLUSTERS||[]:[]).map(c=>[c.id,c]));
+const CLUSTER_MOTIFS=(typeof COMBOS!=='undefined'?COMBOS.CLUSTERS||[]:[]).map(c=>({
+  title:c.title,
+  file:'cluster/'+c.id,
+  rules:[c.id],
+  figures:c.items.map(it=>it.id).filter(id=>id in STORY_FIGURES),
+  things:c.items.map(it=>it.id).filter(id=>id in STORY_THINGS),
+  cluster:c
+}));
+const ALL_MOTIFS=[...CLUSTER_MOTIFS,...STORY_MOTIFS];
+const cards=ALL_MOTIFS.map(motif=>{
   const button=document.createElement('button'),canvas=document.createElement('span'),svg=piece('svg',{'aria-hidden':'true'}),meta=document.createElement('span'),title=document.createElement('b'),badge=document.createElement('span'),kind=motif.file.split('/')[0];
-  button.type='button';button.className='card';button.setAttribute('aria-pressed','false');canvas.className='canvas';meta.className='meta';badge.className='badge';title.textContent=motif.title;badge.textContent=KINDS[kind]||kind;
+  button.type='button';button.className='card';button.setAttribute('aria-pressed','false');canvas.className='canvas';meta.className='meta';badge.className='badge';title.textContent=motif.title;badge.textContent=motif.cluster?`Ensemble (${motif.cluster.items.length})`:(KINDS[kind]||kind);
   canvas.append(svg);meta.append(title,badge);button.append(canvas,meta);$('grid').append(button);
-  const card={motif,button,svg,kind,text:[motif.title,motif.file,...names(motif)].join(' ').toLowerCase(),parts:null,visible:false};
+  const itemTitles=motif.cluster?motif.cluster.items.map(it=>byName.get(it.id)?.title||it.id):[];
+  const card={motif,button,svg,kind,text:[motif.title,motif.file,...names(motif),...itemTitles].join(' ').toLowerCase(),parts:null,visible:false};
   button.onclick=()=>{choose(card)};
   return card;
 });
 // The drawings side by side, made only when the card comes into view.
 function fillIn(card){
-  let all=[...card.motif.figures,...card.motif.things];if(!all.length)all=borrowed(card.motif);
+  let all=card.motif.cluster?card.motif.cluster.items.map(it=>it.id):[...card.motif.figures,...card.motif.things];if(!all.length)all=borrowed(card.motif);
   card.parts=[];let at=0,top=-46;
   for(const name of all.slice(0,4)){
     const g=piece('g',{}),inner=piece('g',{}),f=FIGS[name];let part;
@@ -41,6 +69,62 @@ const motion=()=>{$('toggleMotion').setAttribute('aria-pressed',paused);$('toggl
 $('toggleMotion').onclick=()=>{paused=!paused;motion();if(story.playing===paused)$('story').click()};
 $('toggleNight').onclick=()=>{const night=document.body.classList.toggle('night');$('toggleNight').setAttribute('aria-pressed',night);$('toggleNight').textContent=night?'Tagansicht':'Nachtansicht'};
 $('toggleZoom').onclick=()=>{zoom=zoom%3+1;$('story').parentElement.dataset.zoom=String(zoom);$('toggleZoom').textContent=`Größe: ${zoom}×`};
+const startFreshRun=()=>{
+  pickedLands=[];pickedActions=[];renderMix();syncHash();
+  story.restart(Math.floor(Math.random()*1e9));
+  const moodLabel=$('pickMood').selectedOptions[0]?.textContent||'Lauf: Zufall';
+  const seasonLabel=$('pickSeason').selectedOptions[0]?.textContent||'Zeit: Heute';
+  $('about').textContent=`Neuer Lauf gestartet (${moodLabel} · ${seasonLabel}). Fahre oben über Figuren für Details.`;
+};
+$('pickMood').onchange=()=>{selectedMood=$('pickMood').value;startFreshRun()};
+$('pickSeason').onchange=()=>{selectedSeason=$('pickSeason').value;startFreshRun()};
+$('newRun').onclick=startFreshRun;
+
+// Live hover tooltip over the strip: identifies the exact figure, prop, ensemble cluster, or hero pose under/near the pointer.
+const tipEl=$('hoverTip'),stripEl=$('story');
+const describeNode=el=>{
+  const key=el?.dataset?.motif;
+  if(!key)return null;
+  const m=byName.get(key)||byName.get(key.toLowerCase());
+  const isHero=el.dataset.role==='hero';
+  const cl=el.dataset.cluster?clusterById.get(el.dataset.cluster):null;
+  const kindLabel=m?KINDS[m.file.split('/')[0]]||'':'';
+  const title=isHero?`Läufer: ${m?.title||key}`:(m?.title||key);
+  const details=[
+    isHero?'Hauptfigur · aktuelle Aktion':kindLabel,
+    cl?`Ensemble: ${cl.title}`:'',
+    m?rules(m):''
+  ].filter(Boolean).join(' · ');
+  return {title,details,key};
+};
+stripEl.addEventListener('mousemove',e=>{
+  let hit=e.target.closest?.('[data-motif]');
+  // Thin stick figures are easier to inspect if nearby nodes within 24 px also trigger the tooltip.
+  if(!hit){
+    let best=null,bestDist=24;
+    for(const el of stripEl.querySelectorAll('[data-motif]')){
+      const r=el.getBoundingClientRect();
+      if(!r.width&&!r.height)continue;
+      const dx=e.clientX<r.left?r.left-e.clientX:e.clientX>r.right?e.clientX-r.right:0;
+      const dy=e.clientY<r.top?r.top-e.clientY:e.clientY>r.bottom?e.clientY-r.bottom:0;
+      const dist=Math.hypot(dx,dy);
+      if(dist<bestDist){bestDist=dist;best=el}
+    }
+    hit=best;
+  }
+  const info=describeNode(hit);
+  if(!info){tipEl.hidden=true;return}
+  tipEl.replaceChildren();
+  const b=document.createElement('b');b.textContent=info.title;
+  const s=document.createElement('span');s.textContent=info.details||'Szene am Streckenrand';
+  const c=document.createElement('code');c.textContent=info.key;
+  tipEl.append(b,s,c);
+  const box=stripEl.parentElement.getBoundingClientRect();
+  const x=Math.max(90,Math.min(box.width-90,e.clientX-box.left));
+  tipEl.style.left=`${x.toFixed(0)}px`;
+  tipEl.hidden=false;
+});
+stripEl.addEventListener('mouseleave',()=>{tipEl.hidden=true});
 requestAnimationFrame(function tick(now){
   if(!paused){elapsed+=Math.min(50,now-last);for(const card of cards)if(card.visible&&!card.button.hidden)for(const part of card.parts||[])part(elapsed)}
   last=now;requestAnimationFrame(tick);
@@ -103,7 +187,8 @@ function toggle(card,removeOnly=false){
     added=name;
     // Without motion there is a picture of the right moment instead.
     if(!story.playing)for(let i=0;i<80;i++)if(story.advance(400).near.some(n=>card.motif.figures.includes(n)||card.motif.things.includes(n))){story.advance(1200);break}
-    $('about').textContent=`${card.motif.title}${more?' – '+more:''} – src/motive/${card.motif.file}.js`;
+    const sourceNote=card.motif.cluster?`Ensemble (${card.motif.cluster.id})`:`src/motive/${card.motif.file}.js`;
+    $('about').textContent=`${card.motif.title}${more?' – '+more:''} – ${sourceNote}`;
     renderMix();
     syncHash();
     return;

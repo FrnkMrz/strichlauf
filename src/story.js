@@ -4,7 +4,7 @@
 // start: what the figure is made of at the beginning, optional. Without it the figure runs in from the left and leaves to the right.
 //   mark is the svg on the page with a viewBox of 100 by 100, strokes are its five lines in the order of LIMBS, dot is its head, weight and radius are their sizes.
 // units and language are asked again and again, so they may change on the way. label names the button.
-function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.documentElement.lang||'de',label=playing=>playing?'Geschichte anhalten':'Geschichte weitererzählen',calm=matchMedia('(prefers-reduced-motion: reduce)').matches,date=()=>new Date()}){
+function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.documentElement.lang||'de',label=playing=>playing?'Geschichte anhalten':'Geschichte weitererzählen',calm=matchMedia('(prefers-reduced-motion: reduce)').matches,date=()=>new Date(),mood:wantedMood=()=>''}){
   const logo=start?.mark;
   const currentSeason=()=>typeof COMBOS!=='undefined'?COMBOS.seasonOf(typeof date==='function'?date():date):'summer';
   // The colours have names, so that night can fall. By day everything is as in figures.js.
@@ -183,7 +183,8 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
     const weather=pick('weather',WEATHER_MIX),choice=(bag,list)=>choose(bag,list,weather),snowy=weather==='winter',fine=weather!=='rain'&&!snowy;
     const season=currentSeason();
     // Every run has its own character: leisurely, fast, chaotic (more mishaps/showers), or globetrotter.
-    const mood=pick('mood',['genuss','tempo','pannen','welt']);
+    const forcedMood=typeof wantedMood==='function'?wantedMood():wantedMood;
+    const mood=['genuss','tempo','pannen','welt'].includes(forcedMood)?forcedMood:pick('mood',['genuss','tempo','pannen','welt']);
     const goalKm=mood==='tempo'?7+Math.floor(random()*2):mood==='genuss'?11+Math.floor(random()*2):mood==='welt'?10+Math.floor(random()*2):10;
     const paceSec=mood==='tempo'?275+Math.floor(random()*30):mood==='genuss'?395+Math.floor(random()*45):mood==='welt'?335+Math.floor(random()*35):345+Math.floor(random()*35);
     const midCount=goalKm-3,lastIdx=goalKm-1;
@@ -326,6 +327,9 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
   const put=(x,html,more={})=>{
     const g=piece('g',{}),thing={x,g,v:0,up:0,scene,src:html,...more};
     draw(html,g);
+    const tag=more.f?.name||more.name||'';
+    if(tag)g.dataset.motif=tag;
+    if(more.cluster)g.dataset.cluster=more.cluster;
     if(thing.land||thing.sky)land.append(g);else if(thing.back)land.after(g);else(thing.front?front:world).append(g);
     things.push(thing);
     return thing;
@@ -394,24 +398,30 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
   const scene_=(name,x)=>STORY_RULES[name].scene(x,helpers);
   // Places a multi-motif themed ensemble cluster (all items share one scene ID, so apart() shifts them together).
   const ruleKeysFor=id=>NAMES.filter(k=>k.toLowerCase()===id.toLowerCase());
-  const placeCluster=x=>{
+  const placeCluster=(x,wantedId)=>{
     if(typeof COMBOS==='undefined'||!COMBOS.cluster)return 0;
     const now_=raining&&weather==='mixed'?'rain':weather;
-    const canUse=id=>{
-      if(id.startsWith('cluster'))return !before_(id);
-      if(!(id in STORY_THINGS)&&!(id in FIGS))return false;
-      const keys=[id,...ruleKeysFor(id)];
-      if(keys.some(k=>UNFIT[now_].has(k)||UNFIT[weather].has(k)))return false;
-      if(night&&keys.some(k=>DAYLIGHT.includes(k)))return false;
-      return !before_(id);
-    };
-    const picked=COMBOS.cluster(now_,!!night,currentSeason(),canUse,random);
-    if(!picked)return 0;
+    let picked=null;
+    if(wantedId){
+      const found=COMBOS.CLUSTERS?.find(c=>c.id===wantedId);
+      if(found)picked={...found,active:found.items.filter(it=>it.id in STORY_THINGS||it.id in FIGS)};
+    }else{
+      const canUse=id=>{
+        if(id.startsWith('cluster'))return !before_(id);
+        if(!(id in STORY_THINGS)&&!(id in FIGS))return false;
+        const keys=[id,...ruleKeysFor(id)];
+        if(keys.some(k=>UNFIT[now_].has(k)||UNFIT[weather].has(k)))return false;
+        if(night&&keys.some(k=>DAYLIGHT.includes(k)))return false;
+        return !before_(id);
+      };
+      picked=COMBOS.cluster(now_,!!night,currentSeason(),canUse,random);
+    }
+    if(!picked||!picked.active?.length)return 0;
     met.push(picked.id);
     for(const it of picked.active){
       met.push(it.id);
-      if(it.id in STORY_THINGS)put(x+it.dx,STORY_THINGS[it.id],{back:true,name:it.id,room:it.room||42});
-      else if(it.id in FIGS)person(x+it.dx,it.id,{back:true,left:!!it.left,room:it.room||42});
+      if(it.id in STORY_THINGS)put(x+it.dx,STORY_THINGS[it.id],{back:true,name:it.id,cluster:picked.id,room:it.room||42});
+      else if(it.id in FIGS)person(x+it.dx,it.id,{back:true,left:!!it.left,cluster:picked.id,room:it.room||42});
     }
     const last=picked.active.at(-1);
     return (last?.dx||0)+(last?.room||56)/2+16;
@@ -621,7 +631,11 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
     WIDE(){if(!roomy()){now={pass:X+20,then(){}};return}makeRoom(330);end=Math.max(end+30,apart(()=>sight(end+30,true),space())+70)},
     SIGHT(){if(!roomy())return;makeRoom(130);end=Math.max(end+30,apart(()=>sight(end+30),space())+70)},
     // The one motif somebody wants to see.
-    SHOW(){end+=30;const target=single?.name;end=apart(()=>(PEOPLE.run.includes(target)||!SIGHTS.includes(target)&&!DARK.includes(target)?somebodyOf:sightOf)(target,end),space())+70},
+    SHOW(){
+      end+=30;
+      if(single?.cluster){end=apart(()=>placeCluster(end,single.cluster),space())+70;return}
+      const target=single?.name;end=apart(()=>(PEOPLE.run.includes(target)||!SIGHTS.includes(target)&&!DARK.includes(target)?somebodyOf:sightOf)(target,end),space())+70;
+    },
     // The couple stands in front of the church, so that there is a picture to take.
     WEDDING(){makeRoom(170);spot=end+50;person(spot,'bride');person(spot+30,'groom',{left:true});put(spot+15,STORY_THINGS.heart);put(spot+74,STORY_THINGS.church,{back:true});end+=180},
     XMAS(){makeRoom(90);put(end+30,STORY_THINGS.xmas);end+=78},
@@ -909,6 +923,10 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
     const run=(what,more)=>{const weather=more?.weather||(kind(what)==='mixed'?'sun':kind(what));return {name,weather:what.some(it=>UNFIT[weather].has(it))?kind(what):weather,plan:['START','RECORD',...({sun:['SUN'],rain:['WET'],winter:['SNOW']}[weather]||[]),...(more?.night?['NIGHT']:[]),...what,'RUN','END'],...more}};
     if(name==='RUN')return run(['RUN']);
     if(name==='eclipse')return run(['RUN','RUN'],{weather:'sun'});
+    if(typeof COMBOS!=='undefined'&&COMBOS.CLUSTERS?.some(c=>c.id===name)){
+      const c=COMBOS.CLUSTERS.find(it=>it.id===name);
+      return run(['SHOW'],{cluster:c.id,weather:c.weather?.[0]||'sun'});
+    }
     if(['starship','falcon','catcher','capsule'].includes(name))return run(['RUN','RUN','RUN','RUN'],{bags:{rockets:name}});
     const line=LINES.find(it=>it.start!=='start'&&it.start===name||it.finish===name);
     if(line)return run(line.start===name?['RUN']:['FINISH'],{line});
@@ -1170,6 +1188,7 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
       it.g.setAttribute('transform',`translate(${(it.x-left+(it.shake||0)).toFixed(1)} ${(-height+(high?0:(1-it.up)**2*RISE)).toFixed(1)})`+(Math.abs(k-1)>.001?` scale(${k.toFixed(3)})`:''));
       if(it.grove)it.g.style.opacity=size<.72?(0.62+0.38*(size/.72)).toFixed(2):'';
       if(it.f){
+        if(it.g.dataset.motif!==it.f.name)it.g.dataset.motif=it.f.name;
         const at=time+it.shift,t=it.reverse?it.f.time-at%it.f.time:at,own=poseAt(it.f,t),calm=it.calm&&ON_FOOT.includes(it.f.name),rest=calm?poseAt(it.f.name==='joggling'?FIGS.juggler:FIGS.listen,time):it.rest&&poseAt(it.rest,t),busy=calm?1-it.calm:it.busy,joints=rest?rest.map((p,i)=>p.map((v,d)=>v+(own[i][d]-v)*busy)):own;
         it.body.setAttribute('d',bodyPath(joints));
         it.head.setAttribute('cx',joints[0][0].toFixed(1));it.head.setAttribute('cy',joints[0][1].toFixed(1));
@@ -1206,6 +1225,7 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
     all.forEach((r,i)=>recorded.children[i].setAttribute('d',way(r.a,r.b)||'M-99 0h0'));
     body.setAttribute('d',bodyPath(pose));
     head.setAttribute('cx',pose[0][0].toFixed(1));head.setAttribute('cy',pose[0][1].toFixed(1));
+    hero.dataset.role='hero';hero.dataset.motif=react?.upper?react.fig.name:fig.name;
     hero.setAttribute('transform',`translate(${(heroX+aside()).toFixed(1)} ${(-lift+(1-up)**2*RISE).toFixed(1)}) scale(${heightAt(X)[2].toFixed(3)})`);
     const dip=hills.some(h=>h.dip&&h.x<left+width+40&&h.x+h.length>left-40)?22:hills.some(h=>h.far&&h.far.some(s=>s>1)&&h.x<left+width+40&&h.x+h.length>left-40)?14:0,cam=Math.max(0,-lift);
     clipRect.setAttribute('height',(92.6+dip).toFixed(1));
