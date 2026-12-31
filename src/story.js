@@ -4,9 +4,13 @@
 // start: what the figure is made of at the beginning, optional. Without it the figure runs in from the left and leaves to the right.
 //   mark is the svg on the page with a viewBox of 100 by 100, strokes are its five lines in the order of LIMBS, dot is its head, weight and radius are their sizes.
 // units and language are asked again and again, so they may change on the way. label names the button.
-function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.documentElement.lang||'de',label=playing=>playing?'Geschichte anhalten':'Geschichte weitererzählen',calm=matchMedia('(prefers-reduced-motion: reduce)').matches,date=()=>new Date(),mood:wantedMood=()=>''}){
+function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.documentElement.lang||'de',label=playing=>playing?'Geschichte anhalten':'Geschichte weitererzählen',calm=matchMedia('(prefers-reduced-motion: reduce)').matches,date=()=>new Date(),mood:wantedMood=()=>'',sky:extraSky=0,foreground:extraFront=0,theme:wantedTheme=()=>null}){
   const logo=start?.mark;
   const currentSeason=()=>typeof COMBOS!=='undefined'?COMBOS.seasonOf(typeof date==='function'?date():date):'summer';
+  const activeTheme=()=>(typeof wantedTheme==='function'?wantedTheme():wantedTheme)||null;
+  const FICTIONAL=new Set(['alien','ufo','ritterDrache','einhorn','nessie','yeti','fliegenderTeppich','roboter','roboterNachmacher','ghost','ghosts','haunted','clusterSciFiTreff','clusterMaerchenWelt']);
+  const isFictional=id=>FICTIONAL.has(id)||FICTIONAL.has(String(id||'').toLowerCase());
+  const SKY_EXTRA=Math.max(0,Number(extraSky)||0),FRONT_EXTRA=Math.max(0,Number(extraFront)||0);
   // The colours have names, so that night can fall. By day everything is as in figures.js.
   const COLOURS={'#20242f':['ink','#eef0ff'],white:['paper','#1c2242'],'#3a45d6':['blue','#97a0ff'],'#d6006e':['pink','#ff5fa8'],'#dfe2ea':['far','#3c456f'],'#c3c7d0':['way','#7780a8'],'#cfd8f7':['water','#2c3a7a']};
   const tint=e=>{
@@ -189,8 +193,9 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
     const goalKm=mood==='tempo'?7+Math.floor(random()*2):mood==='genuss'?11+Math.floor(random()*2):mood==='welt'?10+Math.floor(random()*2):10;
     const paceSec=mood==='tempo'?275+Math.floor(random()*30):mood==='genuss'?395+Math.floor(random()*45):mood==='welt'?335+Math.floor(random()*35):345+Math.floor(random()*35);
     const midCount=goalKm-3,lastIdx=goalKm-1;
+    const themeNow=activeTheme();
     // Most runs begin and end quite ordinarily. Only now and then there is a famous gate, with the landscape that belongs to it.
-    const famous=LINES.filter(it=>(it.after||it.before)&&it.weather.includes(weather)),line=random()<(mood==='welt'?.36:.18)&&famous.length?pick('famous '+weather,famous):pick('lines',LINES.filter(it=>!it.after&&!it.before));
+    const famous=themeNow?.lands?.length?[]:LINES.filter(it=>(it.after||it.before)&&it.weather.includes(weather)),line=random()<(mood==='welt'?.36:.18)&&famous.length?pick('famous '+weather,famous):pick('lines',LINES.filter(it=>!it.after&&!it.before));
     let start=mood==='pannen'&&random()<.6?'forgotStart':pick('start',BEFORE.start),stopLate=random()<(mood==='pannen'?.7:.45);
     const light=pick('light',RUN.light).flatMap(what=>['LIGHT','GREEN'].includes(what)&&random()<.35?[what,'ZEBRA']:[what]);
     const snowEvent=snowy?pick('snow',RUN.snow):['FAR'];
@@ -224,7 +229,7 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
     const add=(i,what)=>{kilometres[i].push('HALF',...what);spots.splice(spots.indexOf(i),1)};
     if(!snowy&&!kilometres.flat().includes('bales')&&spots.length)add(spots[Math.floor(random()*spots.length)],['bales']);
     if(!snowy&&random()<.6&&spots.length)add(spots[Math.floor(random()*spots.length)],[pick('ten',TEN)]);
-    if(hour==='evening'&&spots.includes(lastIdx-1)&&random()<.75)add(lastIdx-1,['haunted']);
+    if(hour==='evening'&&!themeNow?.realistic&&spots.includes(lastIdx-1)&&random()<.75)add(lastIdx-1,['haunted']);
     const extraPool=mood==='genuss'?RUN.extra.filter(it=>['SPAETI','BAKERY','SNACK','GELATO','FLOWERS','SIGNPOST','CHURCH','BRIDGE','phone','withDog','wave'].includes(it[0])):mood==='tempo'?RUN.extra.filter(it=>['LEAP','log','barrier','HILL','FAR','drone','chased','UNDERPASS','DIP','PANE','PANEROLL'].includes(it[0])):RUN.extra;
     for(const i of [...spots]){let what,n=0;do what=choice('extra_'+mood,extraPool.length?extraPool:RUN.extra);while(kilometres.flat().some(it=>it!=='FAR'&&it!=='HILL'&&what.includes(it))&&n++<20);if(n<20)add(i,what)}
     // Puddles where it rains all day, and 1-2 short passing showers in mixed weather.
@@ -270,11 +275,11 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
 
   // ---- The stage ----
   // One unit is a little more than a pixel. The hero stays at the same place, the world passes.
-  const BASE_SCALE=1.05,BASE_HEIGHT=71,VIEW_HEIGHT=BASE_HEIGHT/BASE_SCALE,GROUND=2.6,RISE=66;
+  const BASE_SCALE=1.05,BASE_HEIGHT=71,VIEW_TOP=-60.5-SKY_EXTRA,VIEW_HEIGHT=BASE_HEIGHT/BASE_SCALE+SKY_EXTRA+FRONT_EXTRA,GROUND=2.6,RISE=66;
   let SCALE=BASE_SCALE,HEIGHT=BASE_HEIGHT,width=600,heroX=250;
   const svg=piece('svg',{'aria-hidden':'true'}),clip=piece('clipPath',{id:'strichlaufFloor'}),world=piece('g',{'clip-path':'url(#strichlaufFloor)'}),ground=piece('path',{fill:'#c3c7d0'}),recorded=piece('g',{}),missing=piece('path',{class:'missed',fill:'#d6006e'}),tipDot=piece('circle',{r:4.2,fill:'#d6006e'});
   const stage=piece('g',{'clip-path':'url(#strichlaufFloor)'}),hero=piece('g',{}),effects=piece('g',{}),body=line('#20242f',3.6),head=piece('circle',{r:5,fill:'#d6006e'});
-  const clipRect=piece('rect',{x:-50,y:-90,width:4000,height:92.6});
+  const clipRect=piece('rect',{x:-50,y:-90-SKY_EXTRA,width:4000,height:92.6+SKY_EXTRA+FRONT_EXTRA});
   clip.append(clipRect);
   hero.append(body,head,effects);stage.append(hero);
   // In front of the hero: a bush to sit behind, a hill to run through.
@@ -284,8 +289,8 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
   const flakes=piece('g',{opacity:0,fill:'#8fa3d8'});
   for(let i=0;i<46;i++)flakes.append(piece('circle',{r:1+i%3*.35}));
   const drops=piece('path',{opacity:0,stroke:'#6f86dd','stroke-width':1.5,'stroke-linecap':'round',fill:'none'});
-  const dark=piece('rect',{x:-50,y:-90,width:4000,height:140,fill:'white',opacity:0}),stars=piece('g',{opacity:0,fill:'#f2c230'}),beam=svgPart('path',{fill:'#ffe873',d:'M4-1 74-17V21Z',opacity:0});
-  for(let i=0;i<40;i++)stars.append(piece('circle',{cx:i*61.8%1240,cy:-57+i*23.7%34,r:.6+i%3*.3}));
+  const dark=piece('rect',{x:-50,y:-90-SKY_EXTRA,width:4000,height:140+SKY_EXTRA+FRONT_EXTRA,fill:'white',opacity:0}),stars=piece('g',{opacity:0,fill:'#f2c230'}),beam=svgPart('path',{fill:'#ffe873',d:'M4-1 74-17V21Z',opacity:0});
+  for(let i=0;i<40;i++)stars.append(piece('circle',{cx:i*61.8%1240,cy:-57-SKY_EXTRA+i*23.7%(34+SKY_EXTRA),r:.6+i%3*.3}));
   hero.prepend(beam);
   // A woolly hat in winter, a cap in the sun.
   const hats=piece('g',{opacity:0}),wool=draw('<path d="M-5.6-1Q-5.8-7.4 0-7.6T5.6-1Z" fill="#3640d6"/><path d="M-5.8-1.2H5.8" stroke="white" stroke-width="2.4" stroke-linecap="round"/><circle cx="0" cy="-9" r="2.2" fill="white" stroke="#3640d6" stroke-width="1"/>',piece('g',{})),cap=draw('<path d="M-5.2-1.4Q-5.4-6.8 0-6.8T5.2-1.4H10.5" fill="#f2c230" stroke="#20242f" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>',piece('g',{}));
@@ -407,7 +412,9 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
       const found=COMBOS.CLUSTERS?.find(c=>c.id===wantedId);
       if(found)picked={...found,active:found.items.filter(it=>it.id in STORY_THINGS||it.id in FIGS)};
     }else{
+      const realistic=!!activeTheme()?.realistic;
       const canUse=id=>{
+        if(realistic&&isFictional(id))return false;
         if(id.startsWith('cluster'))return !before_(id);
         if(!(id in STORY_THINGS)&&!(id in FIGS))return false;
         const keys=[id,...ruleKeysFor(id)];
@@ -476,11 +483,11 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
   // What has been met in a passing shower, umbrellas for example.
   const showered=new Set();
   const fitting=(bag,list)=>{
-    const now_=raining&&weather==='mixed'?'rain':weather,later=[],lax=random()<.07;let name,n=0;
+    const now_=raining&&weather==='mixed'?'rain':weather,later=[],lax=random()<.07,realistic=!!activeTheme()?.realistic;let name,n=0;
     for(;;){
       name=choose(bag,list,now_);
       // Not now, but it keeps its turn.
-      if(tooMany(name)||rushes(name,lax)||night&&DAYLIGHT.includes(name)){if(!later.includes(name))later.push(name);continue}
+      if(tooMany(name)||rushes(name,lax)||night&&DAYLIGHT.includes(name)||realistic&&isFictional(name)){if(!later.includes(name))later.push(name);if(++n<120)continue}
       if((before_(name)||resting.has(name)&&bag!=='wide')&&(n++<60||n<400&&(BIG.has(name.toLowerCase())||resting.has(name))))continue;
       break;
     }
@@ -515,8 +522,10 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
       }
       if(h.far){
         // From one depth to the next in waves, nowhere straight: size < 1 rises into the distance, size > 1 sweeps down into the foreground.
+        // In cinema mode (SKY_EXTRA / FRONT_EXTRA > 0), curves use the taller sky and deeper foreground for richer 3D parallax.
         const all=[1,...h.far,1],i=Math.min(all.length-2,Math.floor(d/h.bend)),q=(1-Math.cos((d/h.bend-i)*Math.PI))/2,size=all[i]+(all[i+1]-all[i])*q;
-        return [(1-size)*(size<1?43:18),0,size];
+        const backGain=43+Math.min(54,SKY_EXTRA*.42),frontGain=18+Math.min(26,FRONT_EXTRA*.9);
+        return [(1-size)*(size<1?backGain:frontGain),0,size];
       }
       if(d<56)return [d*.3,1,1];
       if(d<86)return [16.8,0,1];
@@ -1156,21 +1165,28 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
     for(const it of things)if(it.trap&&!it.lives&&X>it.x-46){it.lives=true;it.age=1}
     // Now and then something flies past high above, in one direction or the other. Not in the snow, and not at the finish.
     if(!playlist&&running&&!snowing&&weather!=='rain'&&marks.length<goalKm-1&&(nextFlight-=dt)<0){
-      const name=pick('sky',Object.keys(SKY)),back=random()<.4,v=SKY[name];
-      const top=STORY_RULES[name].deep,html=back?mirrored(STORY_THINGS[name]):STORY_THINGS[name];
-      if(top){
-        // Close by it is large, far away small, pale and slow. The upper edge stays in the picture.
-        const [size,strength,pace,high]=pick('distance',DISTANCES);
-        put(back?X+width-heroX+90:X-heroX-50,`<g transform="translate(0 ${(-high-top*size).toFixed(1)}) scale(${size})" opacity="${strength}">${html}</g>`,{name,sky:true,up:1,hold:true,flat:true,fly:true,v:back?-(v+30)*pace:v*pace});
-      }else put(back?X+width-heroX+90:X-heroX-50,html,{name,sky:true,up:1,hold:true,flat:true,fly:!back,v:back?-v*.6:v});
+      const realistic=!!activeTheme()?.realistic;
+      const skyPool=Object.keys(SKY).filter(k=>(!night||!DAYLIGHT.includes(k))&&(!realistic||!isFictional(k)));
+      if(skyPool.length){
+        const name=skyPool.length===Object.keys(SKY).length?pick('sky',skyPool):skyPool[Math.floor(random()*skyPool.length)],back=random()<.4,v=SKY[name];
+        const top=STORY_RULES[name].deep,html=back?mirrored(STORY_THINGS[name]):STORY_THINGS[name];
+        const liftSky=SKY_EXTRA>0?SKY_EXTRA*(.15+random()*.62):0;
+        if(top){
+          // Close by it is large, far away small, pale and slow. With extra sky, aircraft soar much higher overhead.
+          const [size,strength,pace,high]=pick('distance',DISTANCES);
+          put(back?X+width-heroX+90:X-heroX-50,`<g transform="translate(0 ${(-high-liftSky-top*size).toFixed(1)}) scale(${size})" opacity="${strength}">${html}</g>`,{name,sky:true,up:1,hold:true,flat:true,fly:true,v:back?-(v+30)*pace:v*pace});
+        }else put(back?X+width-heroX+90:X-heroX-50,liftSky?`<g transform="translate(0 ${(-liftSky).toFixed(1)})">${html}</g>`:html,{name,sky:true,up:1,hold:true,flat:true,fly:!back,v:back?-v*.6:v});
+      }
       nextFlight=26000+random()*22000;
     }
     // The landscape behind, piece after piece with a gap in between. Only a town stands close together.
     const edge=X+width-heroX+30;
     if(edge>grove){
       if(!streets.length&&!region.length){
+        const themedLands=activeTheme()?.lands?.filter(n=>n in STORY_THINGS);
         if(playlist?.lands.length)region=[playlist.lands[playlist.nextLand++%playlist.lands.length]];
-        else if(single?.land)region=[single.land];else{
+        else if(single?.land)region=[single.land];
+        else if(themedLands?.length)region=[themedLands[Math.floor(random()*themedLands.length)]];else{
         const kind=weather==='winter'?'WINTER':weather==='rain'||random()<(weather==='sun'?.4:.7)?'REGIONS':'WARM',places={WINTER,REGIONS,WARM}[kind];
         // One group of cities per run at most: the others wait in their own bag for the next runs, and woods and villages keep their place.
         const abroad=!cities&&random()<.25&&places.some(isCity),place=pick(kind+(abroad?' city':''),places.filter(place=>isCity(place)===abroad));
@@ -1241,9 +1257,9 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
     head.setAttribute('cx',pose[0][0].toFixed(1));head.setAttribute('cy',pose[0][1].toFixed(1));
     hero.dataset.role='hero';hero.dataset.motif=react?.upper?react.fig.name:fig.name;
     hero.setAttribute('transform',`translate(${(heroX+aside()).toFixed(1)} ${(-lift+(1-up)**2*RISE).toFixed(1)}) scale(${heightAt(X)[2].toFixed(3)})`);
-    const dip=hills.some(h=>h.dip&&h.x<left+width+40&&h.x+h.length>left-40)?22:hills.some(h=>h.far&&h.far.some(s=>s>1)&&h.x<left+width+40&&h.x+h.length>left-40)?14:0,cam=Math.max(0,-lift);
-    clipRect.setAttribute('height',(92.6+dip).toFixed(1));
-    svg.setAttribute('viewBox',`0 ${(-60.5+cam).toFixed(1)} ${width} ${VIEW_HEIGHT}`);
+    const dip=hills.some(h=>h.dip&&h.x<left+width+40&&h.x+h.length>left-40)?22:hills.some(h=>h.far&&h.far.some(s=>s>1)&&h.x<left+width+40&&h.x+h.length>left-40)?14:0,cam=Math.max(0,-lift-FRONT_EXTRA);
+    clipRect.setAttribute('height',(92.6+SKY_EXTRA+FRONT_EXTRA+dip).toFixed(1));
+    svg.setAttribute('viewBox',`0 ${(VIEW_TOP+cam).toFixed(1)} ${width} ${VIEW_HEIGHT}`);
     hero.style.opacity=visible&&(!logo||opening>=opened&&!closing)?1:0;
     effects.style.opacity=mix;
     animate(effects,pose,time);
@@ -1265,24 +1281,26 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
       const [[hx,hy],[nx,ny]]=pose;wool.style.display=weather==='winter'?'':'none';cap.style.display=weather==='sun'?'':'none';
       hats.setAttribute('transform',`translate(${hx.toFixed(1)} ${hy.toFixed(1)}) rotate(${(Math.atan2(hx-nx,ny-hy)*180/Math.PI*.8).toFixed(1)})`);
     }
+    const sunY=-44-SKY_EXTRA*.58;
     sun.setAttribute('opacity',(sunny*(1-dusk)).toFixed(2));
-    if(sunny)sun.setAttribute('transform',`translate(${(width*.86).toFixed(1)} -44) rotate(${(time/90%360).toFixed(1)})`);
+    if(sunny)sun.setAttribute('transform',`translate(${(width*.86).toFixed(1)} ${sunY.toFixed(1)}) rotate(${(time/90%360).toFixed(1)})`);
     shade.setAttribute('opacity',eclipse?1:0);ring.setAttribute('opacity',cover.toFixed(2));
-    if(eclipse)for(const e of [shade,ring])e.setAttribute('transform',`translate(${(width*.86+(e===shade?44*(.5-part_)*(Math.abs(part_-.5)<.12?.25:1):0)).toFixed(1)} -44)`);
+    if(eclipse)for(const e of [shade,ring])e.setAttribute('transform',`translate(${(width*.86+(e===shade?44*(.5-part_)*(Math.abs(part_-.5)<.12?.25:1):0)).toFixed(1)} ${sunY.toFixed(1)})`);
     drops.setAttribute('opacity',(wet*(weather==='rain'?.72+.28*Math.sin(time/5200):1)).toFixed(2));
     if(wet){
       let d='';
+      const fallH=66+SKY_EXTRA;
       for(let i=0;i<width/13;i++){
         const fall=(time/(620+i%4*90)+i*.618)%1,x=((i*61.7-X-fall*16)%(width+20)+width+20)%(width+20)-10;
-        d+=`M${x.toFixed(1)} ${(fall*66-66).toFixed(1)}l-1.8 6`;
+        d+=`M${x.toFixed(1)} ${(fall*fallH-fallH).toFixed(1)}l-1.8 6`;
       }
       drops.setAttribute('d',d);
     }
     flakes.setAttribute('opacity',(snow*(.7+.3*Math.sin(time/6100))).toFixed(2));
-    if(snow)[...flakes.children].forEach((e,i)=>{
+    if(snow){const snowH=64+SKY_EXTRA;[...flakes.children].forEach((e,i)=>{
       const fall=(time/(2600+i%5*500)+i*.618)%1,x=((i*97.3-X*.8+Math.sin(time/900+i)*5)%(width+20)+width+20)%(width+20)-10;
-      e.setAttribute('cx',x.toFixed(1));e.setAttribute('cy',(fall*64-62).toFixed(1));
-    });
+      e.setAttribute('cx',x.toFixed(1));e.setAttribute('cy',(fall*snowH-snowH+2).toFixed(1));
+    })}
   }
 
   // ---- Playing ----
@@ -1354,7 +1372,7 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
       HEIGHT=strip.clientHeight||BASE_HEIGHT;SCALE=HEIGHT/VIEW_HEIGHT;
       width=strip.clientWidth/SCALE;heroX=width*.42;
       thread.setAttribute('stroke-width',(3.4*SCALE).toFixed(2));
-      svg.setAttribute('viewBox',`0 -60.5 ${width} ${VIEW_HEIGHT}`);
+      svg.setAttribute('viewBox',`0 ${VIEW_TOP} ${width} ${VIEW_HEIGHT}`);
       if(!seen){seen=true;if(playlist)paint();else if(single)show(single.asked);else restart(wanted??Math.floor(Math.random()*1e9));if(calm)advance(15000)}
       paint();
     }
