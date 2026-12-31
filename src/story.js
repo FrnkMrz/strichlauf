@@ -432,7 +432,18 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
     if(now_!==weather)showered.add(name);
     return name;
   };
-  const somebody=x=>somebodyOf(fitting('people '+part,PEOPLE[part]),x),somebodyOf=(name,x)=>{met.push(name);if(STORY_RULES[name].scene)scene_(name,x);else person(x,name,{v:PACE[name]||0,left:FACING.includes(name)})};
+  const somebody=x=>{
+    let name=null;
+    if(part==='run'&&!night&&typeof COMBOS!=='undefined'){
+      const lands=things.filter(o=>o.land&&!o.gone&&o.name in COMBOS.THEMES).map(o=>o.name);
+      if(lands.length){
+        const valid=PEOPLE.run.filter(n=>!UNFIT[weather].has(n)&&(!STORY_RULES[n]?.once||!met.includes(n))&&!resting.has(n));
+        const picked=COMBOS.regional(lands,valid,random);
+        if(picked&&random()<.4)name=picked;
+      }
+    }
+    return somebodyOf(name||fitting('people '+part,PEOPLE[part]),x);
+  },somebodyOf=(name,x)=>{met.push(name);if(STORY_RULES[name].scene)scene_(name,x);else person(x,name,{v:PACE[name]||0,left:FACING.includes(name)})};
   // Height above the ground, the slope and the size: a hill has straight sides, a bridge is an arch, and now and then the way leads into the distance and back.
   const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
   const BEND=[150,230];
