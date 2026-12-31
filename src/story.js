@@ -82,9 +82,9 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
       }
       // The arms of the tower open for the start and close round what comes back.
       else if(what==='arms'){const q=d.part==='ship'?smooth_(t,4300,5300):Math.max(1-smooth_(t,300,1100),smooth_(t,9000,10000));e.setAttribute('transform',`translate(13 0) scale(${(.3+.7*q).toFixed(2)} 1)`)}
-      // Later the ship comes back: flat through the air, upright at the last moment, and into the arms.
+      // Later the ship comes back: flat through the air, upright at the last moment, and caught high in the tower arms.
       else if(what==='return'){
-        const q=Math.min(1,t/5200),fall=q*(2-q),up_=smooth_(t,2500,4200),x=-70*(1-smooth_(t,0,4400)),y=-62*(1-fall)-9*smooth_(t,3600,5200);
+        const q=Math.min(1,t/5200),fall=q*(2-q),up_=smooth_(t,2500,4200),x=-70*(1-smooth_(t,0,4400)),y=-62*(1-fall)-22*smooth_(t,3600,5200);
         e.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(78*(1-up_)).toFixed(1)} 0 -9)`);
       }
       // The yo-yo goes down its string and comes up again.
@@ -971,7 +971,7 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
   }
   // How a motif can be seen: the plan of a short run, its weather and what has to come out of which bag. Null for what is only a part of others.
   let single=null,playlist=null;
-  const ROCKETS=['starship','falcon','ariane6','longMarch','electron'];
+  const ROCKETS=['starship','falcon','falconShip','ariane6','longMarch','electron'];
   const LANDS=[...REGIONS,...WARM,...WINTER,STREETS].flat(),WAYS=Object.values(RUN).flat(),STANDING=[['COFFEE'],['SHOES'],['load'],['shower'],['forgotStop'],['house','kiss'],['house','LAUNDRY'],...AFTER.home.map(what=>['house',what]),...[...Object.values(BEFORE).flat(),...AFTER.cool,...NOTICE,...WEAR].map(what=>[what]),...AFTER.finish,...AFTER.rest,...AFTER.outside];
   function alone_(name){
     const rules=STORY_RULES[name]||{},short=list=>list.filter(what=>what.includes(name)).sort((a,b)=>a.length-b.length)[0];
@@ -1193,13 +1193,13 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
       grove=Math.max(grove,edge+10);
       if(!red&&!things.some(o=>(o.land||o.grove)&&o.x+(o.half||20)>x-45)){ship=pick('rockets',ROCKETS);put(x,STORY_THINGS[ship],{sky:true,flat:true,up:1,hold:true,distant:true,age:950,lives:true});launch=0;rockets++;grove=edge+430;nextFlight=Math.max(nextFlight,14000);
         // The ship needs its time in space. Reusable rockets return later for a landing.
-        const back=(X-marks[0])/KILOMETRE+1.2+random()*.8;if(back<goalKm-.8&&(ship==='starship'||ship==='falcon'))landing=back;
+        const back=(X-marks[0])/KILOMETRE+1.2+random()*.8;if(back<goalKm-.8&&(ship==='starship'||ship==='falcon'||ship==='falconShip'))landing=back;
       }
     }
     if(landing&&running&&X>marks[0]+KILOMETRE*landing){
       const x=X+ahead()-60,edge=X+width-heroX+30;
       grove=Math.max(grove,edge+10);
-      if(!red&&!things.some(o=>(o.land||o.grove)&&o.x+(o.half||20)>x-45)){put(x,STORY_THINGS[ship==='falcon'?'capsule':'catcher'],{sky:true,flat:true,up:1,hold:true,distant:true,age:0,lives:true});landing=0;landings++;grove=edge+(ship==='falcon'?380:330);nextFlight=Math.max(nextFlight,12000)}
+      if(!red&&!things.some(o=>(o.land||o.grove)&&o.x+(o.half||20)>x-45)){const isFalcon=ship==='falcon'||ship==='falconShip';put(x,STORY_THINGS[isFalcon?'capsule':'catcher'],{sky:true,flat:true,up:1,hold:true,distant:true,age:0,lives:true});landing=0;landings++;grove=edge+(isFalcon?380:330);nextFlight=Math.max(nextFlight,12000)}
     }
     // On a sunny day the sun may go dark for a moment, once on a run at most.
     if(eclipseAt&&running&&weather==='sun'&&!night&&X>marks[0]+KILOMETRE*eclipseAt){eclipse=1;eclipseAt=0;eclipses++}

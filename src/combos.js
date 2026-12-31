@@ -244,6 +244,7 @@ const COMBOS=(()=>{
     heli:'lookUpRun',
     starship:'lookUpRun',
     falcon:'lookUpRun',
+    falconShip:'lookUpRun',
     ariane6:'lookUpRun',
     longMarch:'lookUpRun',
     electron:'lookUpRun',

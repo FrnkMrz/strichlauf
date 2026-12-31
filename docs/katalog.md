@@ -10,8 +10,8 @@
 | Am Wegrand | 259 |
 | Landschaft | 288 |
 | Skylines und Heimat-Silhouetten | 113 |
-| Himmel und Raketen | 22 |
-| **Gesamt** | **1098** |
+| Himmel und Raketen | 23 |
+| **Gesamt** | **1099** |
 
 ## Das Männchen
 
@@ -1122,6 +1122,7 @@
 - [Landung der Raumkapsel](../src/motive/himmel/capsule.js): `capsule`
 - [Langer Marsch 5](../src/motive/himmel/longMarch.js): `longMarch`
 - [Modellflugzeug](../src/motive/himmel/modellflugzeug.js): `modellflugzeug`
+- [Rakete mit Drohnenschiff-Landung](../src/motive/himmel/falconShip.js): `falconShip`
 - [Rakete mit landender Stufe](../src/motive/himmel/falcon.js): `falcon`
 - [Schwarze Orbitalrakete](../src/motive/himmel/electron.js): `electron`
 - [Segelflugzeug](../src/motive/himmel/glider.js): `glider`
