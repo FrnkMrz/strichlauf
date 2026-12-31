@@ -363,9 +363,10 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
   const throwing=(x,name,far)=>{
     person(x+8,'judge',{shift:0});
     person(x+32,name,{shift:0});
-    const hit=typeof COMBOS!=='undefined'?COMBOS.pick(name,weather,pick):null;
+    const wanted=typeof COMBOS!=='undefined'&&single?.asked&&COMBOS.THROW[name]?.find(c=>c.id===single.asked);
+    const hit=wanted||(typeof COMBOS!=='undefined'?COMBOS.pick(name,weather,pick):null);
     const span=Math.max(far,hit?hit.at+(hit.room||44)/2:far);
-    if(hit)put(x+32+hit.at,hit.svg,{back:true,shift:0,room:hit.room||44,name:'combo_'+hit.id});
+    if(hit&&STORY_THINGS[hit.id])put(x+32+hit.at,STORY_THINGS[hit.id],{back:true,shift:0,room:hit.room||44,name:hit.id});
     put(x+32+span/2,'',{back:true,minor:true,room:span});
     return span+68;
   };
@@ -373,7 +374,13 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
   const helpers={put,person,behind,throwing,overtaker,oncoming,mirrored,random,pick,some,BUILD,figs:FIGS,things:STORY_THINGS,get edge(){return X-heroX},get close(){return X-heroX*.8},get raining(){return raining}};
   const scene_=(name,x)=>STORY_RULES[name].scene(x,helpers);
   const sight=(x,wide)=>{
-    const name=wide&&!night?fitting('wide',WIDE):night?met.includes('GHOSTS')||halting()?fitting('dark',DARK):'GHOSTS':fitting('sights',SIGHTS);
+    let name=null;
+    if(!wide&&!night&&typeof COMBOS!=='undefined'&&random()<.35){
+      const lands=things.filter(o=>o.land&&!o.gone).map(o=>o.name);
+      const valid=SIGHTS.filter(n=>!UNFIT[weather].has(n)&&(!STORY_RULES[n]?.once||!met.includes(n))&&!resting.has(n));
+      name=COMBOS.regional(lands,valid,pick);
+    }
+    name||=wide&&!night?fitting('wide',WIDE):night?met.includes('GHOSTS')||halting()?fitting('dark',DARK):'GHOSTS':fitting('sights',SIGHTS);
     return sightOf(name,x);
   };
   const sightOf=(name,x)=>{
