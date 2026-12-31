@@ -252,8 +252,8 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
 
   // ---- The stage ----
   // One unit is a little more than a pixel. The hero stays at the same place, the world passes.
-  const SCALE=1.05,HEIGHT=71,GROUND=2.6,RISE=66;
-  let width=600,heroX=250;
+  const BASE_SCALE=1.05,BASE_HEIGHT=71,VIEW_HEIGHT=BASE_HEIGHT/BASE_SCALE,GROUND=2.6,RISE=66;
+  let SCALE=BASE_SCALE,HEIGHT=BASE_HEIGHT,width=600,heroX=250;
   const svg=piece('svg',{'aria-hidden':'true'}),clip=piece('clipPath',{id:'strichlaufFloor'}),world=piece('g',{'clip-path':'url(#strichlaufFloor)'}),ground=piece('path',{fill:'#c3c7d0'}),recorded=piece('g',{}),missing=piece('path',{class:'missed',fill:'#d6006e'}),tipDot=piece('circle',{r:4.2,fill:'#d6006e'});
   const stage=piece('g',{'clip-path':'url(#strichlaufFloor)'}),hero=piece('g',{}),effects=piece('g',{}),body=line('#20242f',3.6),head=piece('circle',{r:5,fill:'#d6006e'});
   const clipRect=piece('rect',{x:-50,y:-90,width:4000,height:92.6});
@@ -1158,7 +1158,7 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
     hero.setAttribute('transform',`translate(${(heroX+aside()).toFixed(1)} ${(-lift+(1-up)**2*RISE).toFixed(1)}) scale(${heightAt(X)[2].toFixed(3)})`);
     const dip=hills.some(h=>h.dip&&h.x<left+width+40&&h.x+h.length>left-40)?22:0,cam=Math.max(0,-lift);
     clipRect.setAttribute('height',(92.6+dip).toFixed(1));
-    svg.setAttribute('viewBox',`0 ${(-60.5+cam).toFixed(1)} ${width} ${HEIGHT/SCALE}`);
+    svg.setAttribute('viewBox',`0 ${(-60.5+cam).toFixed(1)} ${width} ${VIEW_HEIGHT}`);
     hero.style.opacity=visible&&(!logo||opening>=opened&&!closing)?1:0;
     effects.style.opacity=mix;
     animate(effects,pose,time);
@@ -1266,8 +1266,10 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
   // Nothing moves while the page hides the strip.
   new ResizeObserver(()=>{
     if(strip.clientWidth){
+      HEIGHT=strip.clientHeight||BASE_HEIGHT;SCALE=HEIGHT/VIEW_HEIGHT;
       width=strip.clientWidth/SCALE;heroX=width*.42;
-      svg.setAttribute('viewBox',`0 -60.5 ${width} ${HEIGHT/SCALE}`);
+      thread.setAttribute('stroke-width',(3.4*SCALE).toFixed(2));
+      svg.setAttribute('viewBox',`0 -60.5 ${width} ${VIEW_HEIGHT}`);
       if(!seen){seen=true;if(playlist)paint();else if(single)show(single.asked);else restart(wanted??Math.floor(Math.random()*1e9));if(calm)advance(15000)}
       paint();
     }
