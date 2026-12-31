@@ -172,7 +172,7 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
 
   // ---- What may happen when ----
   // There is far more than one round shows, so that there is always something new to discover. Chance decides, but only within what belongs together: a cup needs a water station, whoever drank has to go some time later and then finds a tree, a bush or a toilet at once, and the satellites are looked for before the run only.
-  const DEPTHS=[[.42],[1.42],[1.38,1.15,1.42],[.85,1.42],[1.42,.82,1.38],[.7,1.28],[.26],[.6,1.38],[1.4,.42],[.7,.3,.8],[.4,.8,.28],[1.35,.75,1.42],[.55,.9,.5,1.35],[1.32,.62,1.28,.4],[.34,.62,.3],[.62,1.42],[1.44,.72]],GENTLE=[[1.28],[1.22,.82],[.8,1.32],[1.18,.75,1.28],[.74,1.2],[.66,.95,.72]],SHORT_DEPTHS=[[.78],[.66],[1.26],[1.36],[.76,1.32],[1.32,.74],[.82,.62],[1.28,.82]];
+  const DEPTHS=[[.42],[1.42],[1.38,1.15,1.42],[.85,1.42],[1.42,.82,1.38],[.7,1.28],[.26],[.6,1.38],[1.4,.42],[.7,.3,.8],[.4,.8,.28],[1.35,.75,1.42],[.55,.9,.5,1.35],[1.32,.62,1.28,.4],[.34,.62,.3],[.62,1.42],[1.44,.72]],GENTLE=[[1.28],[1.22,.82],[.8,1.32],[1.18,.75,1.28],[.74,1.2],[.66,.95,.72]],SHORT_DEPTHS=[[.84],[1.18],[.86,1.16],[1.22,.85],[.78],[.66],[1.26],[1.36],[.76,1.32],[1.32,.74],[.82,.62],[1.28,.82]];
   // Every run has its weather from beginning to end, and only what belongs to it happens on the way.
   // Full-rain runs are rare; most wet moments are short passing showers in mixed weather.
   const WEATHER=['sun','rain','winter','mixed'],WEATHER_MIX=['sun','sun','sun','mixed','mixed','mixed','mixed','winter','winter','rain'];
@@ -251,10 +251,10 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
     const vaults=easy.slice(2).filter(i=>kilometres[i+1]?.[0]!=='urgent').slice(0,1+Math.floor(random()*2));
     // Coffee either before the start or at the finish.
     const early=random()<.5;
-    // The way winds into the depth and toward the foreground several times, where nothing urgent is ahead.
+    // At least half the run winds organically forward and backward in 3D depth (mixing small gentle bends with deeper sweeps).
     const windPool=midIdx.filter(i=>i>=2&&kilometres[i+1]?.[0]!=='urgent'&&!kilometres[i].includes('FAR'));
     for(let i=windPool.length;i-->1;){const j=Math.floor(random()*(i+1));[windPool[i],windPool[j]]=[windPool[j],windPool[i]]}
-    const winds=new Set(windPool.slice(0,Math.min(windPool.length,2+Math.floor(random()*2))));
+    const winds=new Set(windPool.slice(0,Math.min(windPool.length,Math.max(4,Math.ceil(goalKm*.55)))));
     if(!winds.size)winds.add(midIdx.find(i=>!kilometres[i].includes('FAR'))??3);
     // Now and then the run begins before sunrise (waking up in bed), or it gets dark towards the end (optionally heading to bed).
     const firstPlan=pick('plan',BEFORE.plan),homeEnd=season==='newyear'&&AFTER.home.includes('toastGlass')&&random()<.55?'toastGlass':hour==='evening'&&random()<.5?'bed':pick('home',AFTER.home);
