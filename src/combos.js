@@ -198,9 +198,9 @@ const COMBOS=(()=>{
     const list=(THROW[kind]||[]).filter(c=>!c.weather||c.weather.includes(weather));
     return list.length?choose('combo_'+kind,list):null;
   };
-  const regional=(lands,pool,choose)=>{
+  const regional=(lands,pool,rnd)=>{
     const hits=[...new Set(lands.flatMap(land=>THEMES[land]||[]))].filter(name=>pool.includes(name));
-    return hits.length?choose('theme_'+hits[0],hits):null;
+    return hits.length?hits[Math.floor(rnd()*hits.length)]:null;
   };
   const all=()=>Object.entries(THROW).flatMap(([kind,list])=>list.map(c=>({kind,...c,svg:STORY_THINGS[c.id]})));
   return {THROW,THEMES,pick,regional,all};

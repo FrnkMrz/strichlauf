@@ -378,7 +378,7 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
     if(!wide&&!night&&typeof COMBOS!=='undefined'&&random()<.35){
       const lands=things.filter(o=>o.land&&!o.gone).map(o=>o.name);
       const valid=SIGHTS.filter(n=>!UNFIT[weather].has(n)&&(!STORY_RULES[n]?.once||!met.includes(n))&&!resting.has(n));
-      name=COMBOS.regional(lands,valid,pick);
+      name=COMBOS.regional(lands,valid,random);
     }
     name||=wide&&!night?fitting('wide',WIDE):night?met.includes('GHOSTS')||halting()?fitting('dark',DARK):'GHOSTS':fitting('sights',SIGHTS);
     return sightOf(name,x);
