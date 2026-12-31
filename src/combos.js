@@ -342,7 +342,7 @@ const COMBOS=(()=>{
     {id:'clusterSchaukelPark',title:'Spielplatz-Nachmittag',weather:['sun','mixed'],day:true,items:[{id:'swing',dx:0,room:60},{id:'slide',dx:59,room:70},{id:'balloons',dx:116,room:36},{id:'grandma',dx:154,room:34,left:true}]},
     // Alltag, Stadt & Nachbarschaft (8)
     {id:'clusterBankPause',title:'Gemütliche Parkbank-Reihe',weather:['sun','mixed'],items:[{id:'benchBook',dx:0,room:34},{id:'benchCrossword',dx:38,room:38},{id:'benchKnit',dx:78,room:36},{id:'benchNap',dx:117,room:44}]},
-    {id:'clusterFensterPutz',title:'Hausputz-Brigade',items:[{id:'fensterputzer',dx:0,room:60},{id:'chimneySweep',dx:51,room:40},{id:'bucket',dx:85,room:32},{id:'trafficCone',dx:110,room:32}]},
+    {id:'clusterFensterPutz',title:'Hausputz-Brigade',items:[{id:'fensterputzer',dx:0,room:76},{id:'chimneySweep',dx:64,room:40},{id:'bucket',dx:98,room:32},{id:'trafficCone',dx:124,room:32}]},
     {id:'clusterBuecherEcke',title:'Offener Bücherschrank',items:[{id:'buecherregal',dx:0,room:38},{id:'benchBook',dx:40,room:34},{id:'newspaper',dx:78,room:44},{id:'kaffeeToGo',dx:121,room:40,left:true}]},
     {id:'clusterGartenTag',title:'Garten-Bewässerung',weather:['sun','mixed'],seasons:['spring','summer'],items:[{id:'gardener',dx:0,room:82},{id:'gartenschlauch',dx:62,room:38},{id:'rasensprenger',dx:118,room:66},{id:'flowerPot',dx:165,room:32}]},
     {id:'clusterHeckenKunst',title:'Hecken-Kunstwerk',weather:['sun','mixed'],items:[{id:'heckeGiraffe',dx:0,room:58},{id:'gardener',dx:50,room:82},{id:'fotograf',dx:112,room:38,left:true},{id:'blumenfahrrad',dx:162,room:56}]},
