@@ -48,7 +48,7 @@ requestAnimationFrame(function tick(now){
 const MAX_LANDS=2,MAX_ACTIONS=5;
 let pickedLands=[],pickedActions=[];
 const isLand=card=>card.kind==='landschaft'||card.kind==='skylines';
-const playableName=motif=>names(motif).find(name=>story.inside.HALF[name]||story.inside.EVENTS[name]||story.inside.FIGS[name]||STORY_RULES[name]);
+const playableName=motif=>names(motif).find(name=>story.inside.canShow(name));
 
 function renderMix(){
   const active=new Set([...pickedLands,...pickedActions]);

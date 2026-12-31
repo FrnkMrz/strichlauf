@@ -1,6 +1,6 @@
 # Neue Motive, Szenen und Landschaften einbauen
 
-Technische Anleitung für Agenten und Menschen. Sie beschreibt den heutigen Aufbau vollständig genug, um ohne weiteres Vorwissen etwas Neues einzubauen. Wer nur eine Idee hat, schreibt ein Issue.
+Technische Anleitung für Agenten und Menschen. Sie beschreibt den heutigen Aufbau vollständig genug, um ohne weiteres Vorwissen etwas Neues einzubauen. Wer nur eine Idee hat, schreibt ein Issue. Fertige Beispiele, Haltungen und Bewegungen zum Übernehmen stehen im Baukasten (Abschnitt 8).
 
 Vorher lesen: [AGENTS.md](../AGENTS.md) (Branch, Pull Request, kein eigener Merge) und [CONTRIBUTING.md](../CONTRIBUTING.md) (was eine gute Szene ausmacht).
 
@@ -10,7 +10,7 @@ Vorher lesen: [AGENTS.md](../AGENTS.md) (Branch, Pull Request, kein eigener Merg
 2. Art des Motivs bestimmen (Abschnitt 4), **eine neue Datei** in `src/motive/` anlegen, zeichnen und die Regeln dazuschreiben.
 3. `npm run motive -- <name>` und `bilder/motive.png` **ansehen**. Verbessern, bis man es ohne Erklärung erkennt.
 4. `npm start`, dann das Motiv im Katalog <http://localhost:8010/demo/katalog.html> anklicken. Für ein Bild aus einem echten Lauf `npm run szenen -- <name>` und `bilder/szenen.png` **ansehen**: Steht es richtig, passt die Größe zu den Figuren, ist etwas davor?
-5. `npm test` in allen drei Browsern, `npm run viele` (Abschnitt 8).
+5. `npm test` in allen drei Browsern, `npm run viele` (Abschnitt 9).
 6. Pull Request gegen `main` mit Bild, Startnummer der gezeigten Szene und Ergebnis der Prüfungen.
 
 Bilder ansehen ist kein Schritt zum Weglassen. Fast jeder Fehler in Zeichnungen fällt nur dort auf.
@@ -21,6 +21,7 @@ Bilder ansehen ist kein Schritt zum Weglassen. Fast jeder Fehler in Zeichnungen 
 | --- | --- |
 | `src/motive/<ordner>/<name>.js` | **Ein Motiv je Datei:** Titel, Zeichnungen, Regeln und Szene. Fast alles Neue entsteht nur hier |
 | `src/regie.js` | Reihenfolgen: welcher Halt auf welchen Ort folgt und welche Landschaften nebeneinanderstehen |
+| `src/combos.js` | Was bei Kugel, Diskus und Speer getroffen wird |
 | `src/story.js` | Technik: Ablauf, Bewegungen, besondere Ereignisse. Für neue Motive meist nicht nötig |
 | `src/motif.js` | Sammelt die Motive ein |
 | `demo/katalog.html` | Alle Motive mit Suche und Vorschau |
@@ -142,6 +143,8 @@ An jedem Element innerhalb eines Motivs. `t` ist die Zeit in Millisekunden, `p` 
 | `ride` mit `data-w` | fährt alle 6,5 s um `w` weiter |
 | `cross` mit `data-w` | fährt von `-w` nach `w` und blendet an den Enden aus |
 | `phase` mit `data-t data-a data-b` | sichtbar von `a` bis `b` in jedem Durchgang von `t` |
+| `sink` mit `data-t data-a` | versinkt ab `a` und bleibt unten bis zum nächsten Durchgang |
+| `wobble` mit `data-t data-a data-b` | wackelt von `a` bis `b` und beruhigt sich |
 | `during` mit `data-a data-b` | einmal sichtbar von `a` bis `b`, nur sinnvoll mit eigener Uhr (`age`) |
 | **`along`** mit `data-t data-path` | allgemeiner Weg, siehe unten |
 
@@ -289,7 +292,16 @@ COFFEE(){
 
 ### H. Am Himmel
 
-Blasse Zeichnung um `y=-30` bis `-50`. Regel `sky` mit dem Tempo. Himmelsdinge warten nie an einer Ampel und kommen nicht bei Regen oder Schnee. Einmalige Ereignisse wie Raketen und die Sonnenfinsternis haben eigene Stellen bei `launch`, `landing` und `eclipse`. Sie sind als Vorbild gedacht, nicht zum Vermehren.
+Blasse Zeichnung um `y=-30` bis `-50`. Regel `sky` mit dem Tempo. Mit `deep` fliegt es mal nah und groß, mal weit weg, dann klein, blass und langsam. Der Wert ist die Oberkante der Zeichnung, etwa `deep:-39`. Himmelsdinge warten nie an einer Ampel und kommen nicht bei Regen oder Schnee. Einmalige Ereignisse wie Raketen und die Sonnenfinsternis haben eigene Stellen bei `launch`, `landing` und `eclipse`. Sie sind als Vorbild gedacht, nicht zum Vermehren.
+
+### I. Start und Ziel
+
+Ein Tor ist ein Ding im Ordner `held`, höchstens 50 zu jeder Seite breit und 59 hoch, in der Mitte offen. Am Start steht „START“, am Ziel hängt nur das Karomuster der Zielflagge, nie das Wort „Ziel“: Das versteht nicht jeder. Es steht in `LINES` in `src/regie.js`, immer als Paar aus Start und Ziel:
+
+- `after`: Landschaft rund um den Start, beginnend mit dem Ort des Tors. `before`: Landschaft auf dem letzten Kilometer vor dem Ziel, etwa sieben Stücke.
+- `weather`: nur Wetter, zu dem die Landschaft passt.
+- Die meisten Läufe haben ein einfaches Start- und Zielzeichen. Paare mit `after` oder `before` gelten als berühmt und kommen nur in etwa jedem fünften Lauf, egal wie viele es sind.
+- Berühmte Tore gibt es nur mit ihrer Landschaft. Eine Stadt darin zählt als die eine Städtegruppe des Laufs. Deshalb hat ein Paar nur an einem Ende ein berühmtes Tor.
 
 ## 5. Regeln, die immer zu prüfen sind
 
@@ -365,7 +377,420 @@ npm run szenen -- picket mailbox
 npm test
 ```
 
-## 8. Prüfen
+## 8. Baukasten
+
+Alles hier ist ausprobiert und darf übernommen und umgebaut werden. Die Beispiele A bis J liefen als echte Dateien durch alle Tests in drei Browsern. Sie sind noch **nicht** eingebaut, wer mag, fängt mit einem davon an.
+
+### 8.1 Von der Idee zur richtigen Form
+
+| Die Idee | Form | Vorlage |
+| --- | --- | --- |
+| Etwas steht einfach da | Ding mit `sights` | Paketkasten, Abschnitt 7 |
+| Etwas bewegt sich an seinem Platz | Ding mit `along` oder `phase` | A Flummi |
+| Mal dies, mal das am selben Platz | Szene mit `pick` | B Fundstück |
+| Es passiert erst, wenn das Männchen vorbeikommt | Szene mit `trap` | C Springteufel |
+| Zwei tun etwas im selben Augenblick | zwei Menschen mit `shift:0` | D Abklatschen |
+| Viele aus vorhandenen Zeichnungen | Szene ohne neue Zeichnung | E Schlange |
+| Jemand überholt oder jagt etwas | Szene mit `moves` und `behind` | F Brief |
+| Das Männchen hält an | Figur mit `halt` und Eintrag in `RUN` | G Pusteblume |
+| Das Männchen tut etwas im Laufen | Figur mit `rush` und Eintrag in `RUN` | H Hopserlauf |
+| Es gehört in die Ferne | Landschaft mit `half` und Gegend | I Hochsitz |
+| Es fliegt | Ding mit `sky`, gern `deep` | J Wildgänse |
+| Erst ein Ort, dann eine Handlung dort | `place` und `beside` | Saftstand, Abschnitt 4 F |
+| Eine weitere Fassung von etwas Vorhandenem | nur eine Regel, keine Regie | Abschnitt 8.5 |
+| Auf dem Wasser | `shore` vor `things.sea` oder `things.stream` | `surfer.js`, `kayak.js` |
+| Ein Wurf trifft etwas | Eintrag in `src/combos.js` | Abschnitt 8.8 |
+| Mehrere Schritte nacheinander mit Umziehen, Verschwinden | eigenes Ereignis | Abschnitt 8.7 |
+
+### 8.2 Haltungen zum Übernehmen
+
+Aus vorhandenen Figuren, alle nach rechts gerichtet. Eine zweite Haltung entsteht, indem man zwei oder drei Punkte um 1 bis 4 verschiebt. Mehr braucht eine ruhige Figur nicht.
+
+| Haltung | aus | elf Punkte |
+| --- | --- | --- |
+| Stehen, zuhören | `listen` | `0,-37 0,-29 0,-15 7,-21 1,-16 -7,-21 -1,-16 -2,-8 -4,0 2,-8 4,0` |
+| Winken | `wave` | `0,-37 0,-29 0,-15 7,-33 11,-42 -5,-22 -5,-14 -2,-8 -4,0 2,-8 4,0` |
+| Jubeln, in der Luft | `cheer` | `0,-41 0,-33 0,-20 -6,-37 -10,-43 6,-37 10,-43 -7,-14 -5,-6 7,-14 5,-6` |
+| Weit in die Ferne zeigen | `pointFar` | `2,-36 0,-29 0,-15 8,-28 16,-32 -5,-22 -7,-16 4,-8 5,0 -4,-8 -5,0` |
+| Sitzen auf einer Bank | `bench` | `-3,-32 -4,-24 -4,-10 2,-19 7,-13 -10,-20 -14,-21 5,-10 6,0 4,-9 2,0` |
+| Sitzen am Tisch | `think` | `-3,-35 -5,-27 -7,-13 2,-18 0,-29 -1,-18 5,-14 4,-13 4,0 6,-13 8,0` |
+| Auf dem Boden sitzen, lesen | `read` | `-1,-30 -4,-22 -5,-8 1,-16 7,-17 0,-15 6,-15 5,-12 9,0 4,-9 7,0` |
+| Hocken | `squat` | `6,-27 3,-20 -7,-9.5 10,-21 17,-22 9,-20 16,-20 3,-9 1,0 1,-9 -3,0` |
+| Knien | `lace` | `4,-23 1,-16 -8,-9 7,-12 10,-3 5,-9 9,-2 7,-11 10,0 -9,0 -17,0` |
+| Liegen | `flat` | `-20,-6 -13,-4 3,-3 -9,-10 -15,-14 -6,-3 0,-1 10,-6 18,-1 10,-2 19,0` |
+| Gehen, erster Schritt | `walk` | `1,-37 0,-29 0,-15 4,-23 8,-18 -4,-23 -6,-17 4,-8 7,0 -2,-7 -7,0` |
+| Laufen, erster Schritt | `jog` | `4,-38 2,-30 0,-16 6,-22 12,-25 -5,-24 -2,-18 7,-10 4,-1 -3,-8 -11,-5` |
+| Schieben | `pram` | `-13,-38 -15,-30 -17,-16 -7,-21 2,-23 -8,-20 1,-22 -10,-10 -13,-1 -20,-8 -28,-5` |
+| Etwas Hohes halten | `sign` | `0,-34 0,-27 0,-13 5,-28 6,-36 -5,-21 -3,-15 -2,-6 -3,0 2,-6 3,0` |
+| Handy am Ohr | `phone` | `0,-37 0,-29 0,-15 8,-27 5,-36 -6,-22 -2,-15 -2,-8 -4,0 2,-8 4,0` |
+| Fotografieren | `photo` | `-1,-37 0,-29 0,-15 6,-23 10,-31 4,-20 11,-28 -2,-8 -5,0 3,-8 5,0` |
+
+- **Kinder** bekommen `size:.55` bis `.7`, keine eigene Zeichnung.
+- **Atmen:** Kopf und Schulter um 0.5 bis 1 heben, `time` um 1900.
+- **Reden:** Kopf um 1.5 vor und zurück, `time` um 900.
+- **Gehen und Laufen** brauchen vier Haltungen: zwei Schritte, danach dieselben mit vertauschten Punktpaaren 3, 4 und 5, 6 sowie 7, 8 und 9, 10. Zu sehen in `walk` und `jog` in `src/figures.js`.
+- **Tempo und Schritt** gehören zusammen: gehen `time` 1100 bei 8 bis 18, laufen 700 bei etwa 62, rennen 420 bei 90 und mehr. Sonst rutschen die Füße.
+- **Hut, Rucksack, Schläger, Glas** hängen mit `follow` an Punkt 0, 1, 4 oder 6 und bewegen sich von selbst mit.
+
+### 8.3 Bewegungen zum Übernehmen
+
+Jede davon steht als Teil in einer Zeichnung. Ein `<g transform="translate(x y)">` außen herum schiebt sie an ihren Platz.
+
+**Blinken**
+
+```html
+<circle data-do="phase" data-t="1000" data-a="0" data-b="500" cy="-30" r="4" fill="#f2c230"/>
+```
+
+**Zwei Bilder im Wechsel, etwa Tür zu und auf**
+
+```html
+<g data-do="phase" data-t="3000" data-a="0" data-b="2000"><path class="w" d="M-7 1V-26H7V1Z"/></g><g data-do="phase" data-t="3000" data-a="2000" data-b="3000"><path class="f" d="M-7 1V-26H7V1Z"/></g>
+```
+
+**Dampf und Rauch, drei Wolken versetzt**
+
+```html
+<circle data-do="pulse" data-p="0" cy="-30" r="3" fill="#8b90a0"/><circle data-do="pulse" data-p="0.3" cx="4" cy="-37" r="4" fill="#8b90a0"/><circle data-do="pulse" data-p="0.6" cx="9" cy="-46" r="5" fill="#8b90a0"/>
+```
+
+**Pendeln, etwa Schaukel oder Glocke**
+
+```html
+<g transform="translate(0 -44)"><g data-do="along" data-t="1600" data-path="0 0 0 -28|400 0 0 0|800 0 0 28|1200 0 0 0|1600 0 0 -28"><path class="x" d="M0 0V24"/><circle cy="27" r="4" fill="#d6006e"/></g></g>
+```
+
+**Auf und ab, etwa Aufzug oder Eimer**
+
+```html
+<g data-do="along" data-t="4000" data-path="0 0 -6 0|1500 0 -40 0|2200 0 -40 0|3700 0 -6 0|4000 0 -6 0"><path class="w" d="M-6-5H6V5H-6Z"/></g>
+```
+
+**Hin und zurück mit Umdrehen, etwa Wachgang**
+
+```html
+<g data-do="along" data-t="4000" data-path="0 -20 -8 0|1900 20 -8 0|2000 20 -8 180|3900 -20 -8 180|4000 -20 -8 360"><path class="f" d="M-6-4 7 0-6 4Z"/></g>
+```
+
+**Steigen und verschwinden, etwa Luftballon**
+
+```html
+<g data-do="along" data-t="3500" data-path="0 0 -20 0|1200 5 -34 6|2400 -2 -50 -6|3400 4 -75 4"><path class="a" d="M0 6V18"/><ellipse rx="5" ry="6" fill="#d6006e"/></g>
+```
+
+**Rad mit Speichen**
+
+```html
+<g data-do="spin" data-x="0" data-y="-8" data-r="8"><circle class="x" r="8"/><path class="x" stroke-width="1.2" d="M-8 0H8M0-8V8"/></g>
+```
+
+**Flamme**
+
+```html
+<path data-do="blaze" data-x="0" data-y="0" data-p="1" d="M-6 0Q-8-9 0-18 8-9 6 0Z" fill="#e8602c"/>
+```
+
+**Tropfen und fallende Blätter**
+
+```html
+<g transform="translate(6 -46)"><circle data-do="fall" data-p="0" data-slow="1" r="2.4" fill="#e8602c"/></g><g transform="translate(-6 -46)"><circle data-do="fall" data-p="0.5" data-slow="1" r="2.4" fill="#f2c230"/></g>
+```
+
+Gut zu wissen:
+
+- Mit `phase` lassen sich beliebig viele Bilder nacheinander zeigen. Die Zeiten müssen lückenlos aneinanderstoßen, sonst blinkt es.
+- Zwei Bewegungen auf einmal: zwei `<g>` ineinander, jedes mit eigenem `data-do`.
+- `along` ist gleichmäßig schnell von Punkt zu Punkt. Ein Wurf wirkt erst mit drei bis fünf Punkten im Bogen echt, oben dichter beieinander.
+- Etwas, das nur einmal passieren soll: `during` zusammen mit `age` und `trap` oder `lives`.
+- Durchgänge von Figur und Ding gleich lang machen (`time` und `data-t`), dann passt die Hand zum Ball. Beide brauchen dazu dieselbe Uhr: am einfachsten gehört das Ding in `air` der Figur.
+
+### 8.4 Zehn fertige Beispiele
+
+**A. Bewegt sich an seinem Platz**
+
+```js
+// src/motive/wegrand/bouncyBall.js
+// A bouncing ball that nobody has picked up yet.
+motif('Flummi',{
+  things:{
+    bouncyBall:'<g data-do="along" data-t="1800" data-path="0 -24 -4 0|300 -14 -30 120|600 -4 -4 240|850 5 -20 340|1100 14 -4 440|1300 20 -11 520|1500 26 -4 600|1800 30 -4 640"><circle r="4" fill="#d6006e" stroke="#20242f" stroke-width="1.4"/><path d="M-3-1Q0-3 3-1" fill="none" stroke="white" stroke-width="1.2"/></g>'
+  },
+  rules:{bouncyBall:{sights:1,weather:['sun','rain','mixed'],day:true}}
+});
+```
+
+**B. Jedes Mal etwas anderes.** `pick` gibt erst alles einmal aus, bevor sich etwas wiederholt. `shown` bringt die einzelnen Dinge in den Katalog.
+
+```js
+// src/motive/wegrand/lostThings.js
+// Somebody has lost something, and somebody else has put it on a post.
+motif('Fundstück am Pfosten',{
+  things:{
+    glove:'<path class="x" d="M0 1V-20"/><path d="M-5-18V-27L-9-31-7-34-4-31V-38H-1V-39H2V-38H5V-18Z" fill="#d6006e" stroke="#20242f" stroke-width="1.8" stroke-linejoin="round"/><path d="M-6-20H6" stroke="white" stroke-width="2.6" stroke-linecap="round"/>',
+    lostHat:'<path class="x" d="M0 1V-26"/><path d="M-6-25Q-6-35 0-35T6-25H13" fill="#f2c230" stroke="#20242f" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>'
+  },
+  rules:{
+    LOST:{sights:1,dark:1,
+      scene(x,{put,pick,things}){const what=pick('lost',['glove','lostHat']);put(x,things[what],{name:what,back:true});return 60}
+    },
+    glove:{shown:'LOST'},lostHat:{shown:'LOST'}
+  }
+});
+```
+
+**C. Passiert, wenn das Männchen vorbeikommt.** `age:0` und `trap:true` gehören zusammen.
+
+```js
+// src/motive/wegrand/jackBox.js
+// The lid flies open as soon as the hero comes past.
+motif('Springteufel',{
+  things:{
+    jackBox:'<g data-do="during" data-a="0" data-b="60000"><path class="x" d="M0-18-5-22 5-26-5-30 5-34 0-38"/><circle cy="-42" r="6" fill="#d6006e" stroke="#20242f" stroke-width="1.8"/><path d="M-5-46-9-53 0-48 9-53 5-46Z" fill="#3a45d6" stroke="#20242f" stroke-width="1.6" stroke-linejoin="round"/></g><path d="M-12 1V-18H12V1Z" fill="#f2c230" stroke="#20242f" stroke-width="2" stroke-linejoin="round"/><circle cy="-8" r="3.4" fill="#d6006e"/>'
+  },
+  rules:{
+    JACKBOX:{sights:1,day:true,once:true,weather:['sun','rain','mixed'],
+      scene(x,{put,things}){put(x+10,things.jackBox,{name:'jackBox',back:true,age:0,trap:true});return 80}
+    },
+    jackBox:{shown:'JACKBOX'}
+  }
+});
+```
+
+**D. Zwei im selben Takt.** Mit `shift:0` beginnen beide zugleich. Treffen sich Hände, ist ihr Abstand gut doppelt so groß wie der x-Wert der Hand.
+
+```js
+// src/motive/menschen/highFive.js
+// Two friends meet: both swing back and clap in the middle at the same moment.
+motif('Abklatschen',{
+  figures:{
+    highFive:{time:1600,poses:[
+      '0,-37 0,-29 0,-15 -4,-34 -7,-41 -6,-23 -5,-16 2,-8 3,0 -2,-8 -3,0',
+      '2,-36 1,-28 0,-15 8,-33 15,-38 -6,-23 -5,-16 3,-8 4,0 -2,-8 -3,0',
+      '0,-37 0,-29 0,-15 6,-23 5,-16 -6,-23 -5,-16 2,-8 3,0 -2,-8 -3,0'
+    ]}
+  },
+  rules:{
+    HIGHFIVE:{people:1,
+      scene(x,{person}){person(x-16,'highFive',{shift:0});person(x+16,'highFive',{shift:0,left:true})}
+    }
+  }
+});
+```
+
+**E. Nur aus Vorhandenem.** So entstehen die meisten Witze: bekannte Leute in einer neuen Lage.
+
+```js
+// src/motive/menschen/wcQueue.js
+// One small house, three who have to wait, and nobody comes out.
+motif('Schlange vor dem WC',{
+  rules:{
+    WCQUEUE:{sights:1,day:true,once:true,wide:true,weather:['sun','mixed'],
+      scene(x,{put,person,things}){
+        put(x+14,things.toilet,{name:'toilet',back:true,room:50});
+        person(x+54,'watchLook',{left:true});person(x+82,'phone',{left:true});person(x+110,'listen',{left:true});
+        return 190;
+      }
+    }
+  }
+});
+```
+
+**F. Eine Verfolgung.** Beide haben dasselbe Tempo, deshalb bleibt der Abstand.
+
+```js
+// src/motive/menschen/letterChase.js
+// The wind has taken a letter. Somebody runs after it and never quite gets it.
+motif('Dem Brief hinterher',{
+  figures:{
+    letterChase:{time:420,poses:[
+      '10,-36 7,-28 0,-16 14,-33 20,-39 0,-24 -6,-20 9,-14 9,-5 -7,-11 -14,-12',
+      '10,-34 7,-26 0,-14 14,-31 21,-36 3,-19 7,-15 4,-7 -1,0 5,-10 -4,-11',
+      '10,-36 7,-28 0,-16 14,-33 20,-39 0,-24 -6,-20 -7,-11 -14,-12 9,-14 9,-5',
+      '10,-34 7,-26 0,-14 14,-31 21,-36 3,-19 7,-15 5,-10 -4,-11 4,-7 -1,0'
+    ]}
+  },
+  things:{
+    letter:'<g data-do="buzz" data-p="0"><path d="M-8-50H8V-39H-8Z" fill="white" stroke="#20242f" stroke-width="1.8" stroke-linejoin="round"/><path d="M-8-50 0-43 8-50" fill="none" stroke="#20242f" stroke-width="1.4" stroke-linejoin="round"/></g>'
+  },
+  rules:{
+    LETTERCHASE:{people:1,moves:true,day:true,once:true,weather:['sun','mixed'],
+      scene(x,{put,behind,edge,things}){behind('letterChase',96);put(edge+8,things.letter,{v:96,name:'letter'})}
+    },
+    letterChase:{foot:true},letter:{shown:'LETTERCHASE'}
+  }
+});
+```
+
+**G. Das Männchen hält an.** Dazu in `src/regie.js` bei `RUN.extra`: `['dandelion']`.
+
+```js
+// src/motive/held/dandelion.js
+// Stops and blows: the seeds fly away.
+motif('Pusteblume',{
+  figures:{
+    dandelion:{time:2400,poses:[
+      '3,-36 1,-28 -1,-15 6,-21 11,-27 -5,-21 -4,-14 2,-8 3,0 -3,-8 -4,0',
+      '6,-34 2,-27 -2,-15 7,-20 12,-27 -4,-20 -3,-14 2,-8 3,0 -3,-8 -4,0'
+    ],
+      air:'<g data-do="follow" data-j="4"><path class="x" d="M0 4V-5"/><circle cy="-8" r="3.6" fill="#dfe2ea" stroke="#20242f" stroke-width="1.2"/></g>'
+        +[0,300,600].map((ms,i)=>`<g data-do="along" data-t="2400" data-path="0 13 -35 0|${ms+400} 13 -35 0|${ms+1300} ${28+i*4} ${-42-i*3} 60|${ms+1750} ${40+i*6} ${-47-i*2} 120"><path d="M0 3V-1M-2.5-3 0-1 2.5-3M0-1V-4" fill="none" stroke="#8b90a0" stroke-width="1.3" stroke-linecap="round"/></g>`).join('')}
+  },
+  rules:{dandelion:{halt:true,ms:2600,weather:['sun','mixed'],day:true}}
+});
+```
+
+**H. Das Männchen im Laufen.** Dazu in `src/regie.js` bei `RUN.extra`: `['skip']`.
+
+```js
+// src/motive/held/skip.js
+// Skips along like a child, for sheer joy.
+motif('Hopserlauf',{
+  figures:{
+    skip:{time:760,poses:[
+      '3,-43 1,-35 0,-21 7,-41 11,-48 -6,-29 -10,-23 8,-20 7,-12 -2,-13 -5,-5',
+      '2,-37 1,-29 0,-15 2,-21 4,-14 -2,-21 0,-14 2,-8 2,0 -3,-8 -9,-4',
+      '3,-43 1,-35 0,-21 -6,-29 -10,-23 7,-41 11,-48 -2,-13 -5,-5 8,-20 7,-12',
+      '2,-37 1,-29 0,-15 -2,-21 0,-14 2,-21 4,-14 -3,-8 -9,-4 2,-8 2,0'
+    ]}
+  },
+  rules:{skip:{rush:3000,speed:74}}
+});
+```
+
+**I. Landschaft.** Dazu in `src/regie.js` in einer Gegend: `['wood','hochsitz','mountains',…]`.
+
+```js
+// src/motive/landschaft/hochsitz.js
+// A raised hide at the edge of the wood.
+motif('Hochsitz',{
+  things:{
+    hochsitz:'<path d="M-10 1-6-26M10 1 6-26M-9-8H9M-8-17H8" fill="none" stroke="#c3c7d0" stroke-width="2.2" stroke-linecap="round"/><path d="M-10-42H10V-26H-10Z" fill="#dfe2ea"/><path d="M-13-41 0-50 13-41Z" fill="#c3c7d0"/><path d="M-6-37H6V-32H-6Z" fill="white"/>'
+  },
+  rules:{hochsitz:{half:16}}
+});
+```
+
+**J. Am Himmel, nah und fern.** Eine Zeichnung darf auch zusammengesetzt werden, solange dabei kein Zufall vorkommt.
+
+```js
+// src/motive/himmel/wildGeese.js
+// Wild geese in formation, sometimes near, sometimes far away.
+motif('Wildgänse',{
+  things:{
+    wildGeese:[[0,-41],[-13,-46],[-13,-36],[-26,-51],[-26,-31]].map(([x,y])=>`<g transform="translate(${x} ${y})"><path d="M5 0Q0 2-5 0" fill="none" stroke="#8b90a0" stroke-width="2" stroke-linecap="round"/><path data-do="phase" data-t="500" data-a="0" data-b="250" d="M0 0-4-6" stroke="#8b90a0" stroke-width="1.6" stroke-linecap="round"/><path data-do="phase" data-t="500" data-a="250" data-b="500" d="M0 0-4 5" stroke="#8b90a0" stroke-width="1.6" stroke-linecap="round"/></g>`).join('')
+  },
+  rules:{wildGeese:{sky:26,deep:-57}}
+});
+```
+
+### 8.5 Eine weitere Fassung ohne Regie
+
+Manches kommt als Platzhalter vor, und der Ablauf wählt jedes Mal eine andere Fassung. Dafür reicht eine Regel beim Namen der Figur, `src/regie.js` bleibt unverändert:
+
+| Regel | Was abgewechselt wird | Braucht außerdem |
+| --- | --- | --- |
+| `runner:true` | gewöhnliche Läufer, die überholen oder entgegenkommen | `foot:true` |
+| `drone:true` | womit die Drohne das Männchen begleitet | `rush`, `speed` |
+| `pram:true` | was das Männchen schiebt | `rush`, `speed` |
+| `notice:true` | wie es merkt, dass die Uhr nicht läuft | nichts |
+| `wear:true` | wo es sich anzieht | ein Ereignis, siehe `CHAIR` |
+| `ten:true` | Disziplinen des Zehnkampfs | ein Ereignis, siehe `HIGHJUMP` |
+| `leap:true` | worüber es springt | ein Ding, höchstens 24 hoch |
+| `vault:true` | wie es über den Kilometerstein kommt | `over`, die Figur mit `once:true` |
+
+Das ist der einfachste Weg zu mehr Abwechslung: ein Läufer mit anderer Frisur, eine neue Art, sich an die Stirn zu schlagen.
+
+### 8.6 Wo im Lauf etwas vorkommen kann
+
+| Liste in `regie.js` | Wann | Wie oft |
+| --- | --- | --- |
+| `BEFORE.plan` | als Erstes zu Hause | eines je Lauf |
+| `BEFORE.warm`, `BEFORE.strong` | vor dem Start | drei oder vier und eines |
+| `BEFORE.start` | direkt vor der Startlinie | eines |
+| `RUN.easy` | zweiter Kilometer, noch ruhig | eines |
+| `RUN.light` | Ampel | eines |
+| `RUN.faster`, `RUN.jump` | Mitte | im Wechsel mit Hügel und Ferne |
+| `RUN.water`, `RUN.relief` | Mitte, `relief` mindestens zwei Kilometer nach dem Trinken | eines, `relief` nur nach `drink` |
+| `RUN.photo`, `RUN.place` | Mitte | je eines, `place` manchmal zwei |
+| `RUN.snow` | Mitte, nur im Winter | eines |
+| `RUN.extra` | zweite Hälfte eines Kilometers | mehrere, füllt die freien Stellen |
+| `AFTER.finish` | gleich hinter dem Ziel | eines |
+| `AFTER.cool`, `AFTER.rest` | danach | zwei Drittel der Läufe, eines |
+| `AFTER.outside`, `AFTER.home` | zum Schluss draußen oder daheim | eines von beiden |
+
+In einer Folge dürfen neben eigenen Namen auch diese Ereignisse stehen:
+
+| Name | Wirkung |
+| --- | --- |
+| `RUN` | ein Stück nur laufen |
+| `HILL`, `FAR`, `BRIDGE`, `DIP`, `UNDERPASS` | Hügel, in die Ferne und zurück, Brücke, Senke, Unterführung |
+| `STOP`, `RECORD` | Uhr anhalten, wieder starten. Immer als Paar und nur nach einem Halt |
+| `GAP`, `forgotStart` | ohne laufende Uhr weiterlaufen, es merken. Nur zwischen `STOP` und `RECORD` |
+
+Beispiel: `['SNACK','sausage','STOP','GAP','forgotStart','RECORD']` heißt Bude, Wurst, Uhr vergessen, gemerkt. Meistens **nicht** selbst hineinschreiben: Der Ablauf hängt das Vergessen von allein an Halte an, zwei- bis fünfmal je Lauf.
+
+**Wetter und Tageszeit.** Von zehn Läufen sind vier wechselhaft, drei sonnig, zwei im Winter und einer im Regen. Je ein Drittel beginnt vor Sonnenaufgang (dunkel bis Kilometer 2 oder 3), endet im Dunkeln (ab Kilometer 7 oder 8) oder bleibt hell. Was es bedeutet:
+
+| Regel | Kommt etwa vor in |
+| --- | --- |
+| kein `weather` | allen Läufen |
+| `weather:['sun','rain','mixed']` | 8 von 10 |
+| `weather:['sun','mixed']` | 7 von 10 |
+| `weather:['sun']` | 3 von 10 |
+| `weather:['winter']` | 2 von 10, dort sind neue Ideen besonders willkommen |
+| `weather:['rain']` | 1 von 10 und in Schauern bei wechselhaftem Wetter |
+| nur `dark`, ohne `sights` | nur auf den dunklen Kilometern |
+
+Jede weitere Bedingung macht ein Motiv seltener. Wer drei davon setzt, sollte `2` statt `1` angeben.
+
+### 8.7 Eigene Ereignisse
+
+Nur nötig, wenn das Männchen selbst mehrere Schritte tut. Die Bausteine in `during(t)`, mit Vorbildern in `src/story.js`:
+
+| Was | Wie | Vorbild |
+| --- | --- | --- |
+| Es wechselt die Haltung | `if(t>900)become(FIGS.coffee,fig!==FIGS.coffee)` | `COFFEE` |
+| Es verschwindet in etwas | `visible=t<500\|\|t>3500` | `TOILET`, `WARDROBE` |
+| Das Ding wackelt | `hut.shake=Math.sin(t/30)`, danach `0` | `TOILET` |
+| Am Ding läuft etwas ab | `put(…,{age:0})` und `box.age=t`, im Ding `during` oder `along` | `LAUNDRY` |
+| Es läuft unter etwas durch | Ding mit `front:true` und `street`, dann `now={pass:…}` | `UNDERPASS` |
+| Es springt über mehrere | `now={over:…,x,range,more:2,gap:82}` | `HURDLES` |
+| Zwei halten etwas, und es geht durch | `pane('…','…')` | `PANE` |
+
+Ein Ereignis steht unter seinem großgeschriebenen Namen in `EVENTS`, dazu eine Folge in `regie.js`. Es gilt alles aus Abschnitt 4 F: `free` oder `makeRoom`, dann `end` setzen, dann genau ein `now`. Danach unbedingt `npm run viele`.
+
+### 8.8 Treffer beim Werfen
+
+Kugel, Diskus und Speer treffen etwas, und jedes Mal etwas anderes. Die Ziele stehen in `src/combos.js`, neue Ideen dafür in [geschichten-und-kombinationen.md](geschichten-und-kombinationen.md). Ein weiteres Ziel ist nur ein Eintrag in `THROW`:
+
+- `at`: Entfernung vom Werfer bis zum Treffer, bei der Kugel etwa 78, beim Diskus 206, beim Speer 240.
+- `room`: Breite des Ziels. `weather`: Pflicht.
+- Im `svg` läuft alles im Takt des Wurfs, also `data-t="6600"`. Die Kugel landet bei 2640, der Speer bei 2720, der Diskus bei 2800. Was sich beim Treffer ändert, beginnt genau dort. Danach hebt der Kampfrichter die Fahne, und es ist Pause.
+
+### 8.9 Was eine Szene lustig macht
+
+- **Eine Erwartung, die nicht aufgeht:** Der Bote mit dem Pizzaturm, der wackelt und doch nie fällt.
+- **Falscher Ort:** jemand bügelt, strickt oder schläft an der Laufstrecke.
+- **Falsche Größe:** kleines Kind mit großer Trommel, großer Hund auf kleinem Rad.
+- **Tiere benehmen sich wie Menschen**, aber nur ein bisschen.
+- **Wiederkehr:** Was am Anfang unbeachtet dastand, spielt später eine Rolle.
+- **Ruhe daneben:** Einer tobt, der andere liest weiter Zeitung.
+
+Ein Witz je Szene. Er muss in zwei Sekunden zu verstehen sein, denn so lange ist sie im Blick, und ohne Text.
+
+### 8.10 Wo noch Platz ist
+
+Vorher `docs/katalog.md` durchsuchen, es gibt schon sehr viel. Gebraucht wird weniger Neues vom Gleichen als das hier:
+
+- **Winter und Regen:** Dort wiederholt sich am ehesten etwas.
+- **Dunkelheit:** Dinge mit eigenem Licht, die nur nachts wirken.
+- **Miteinander:** Leute, die aufeinander reagieren, statt Einzelne nebeneinander.
+- **Kleines:** Motive unter 30 Breite passen fast immer noch dazwischen.
+- **Fassungen** nach Abschnitt 8.5.
+
+Weniger gebraucht werden noch mehr Städte, Stände und Einzelne, die auf der Stelle turnen. Ein schwaches Motiv zu verbessern ist genauso viel wert wie ein neues.
+
+## 9. Prüfen
 
 | Befehl | Wofür |
 | --- | --- |
@@ -397,7 +822,7 @@ Wenn etwas nicht klappt:
 
 **Einen Test nie lockern, damit die eigene Szene durchgeht.** Wenn eine Regel wirklich nicht passt, im Pull Request begründen und Frank März entscheiden lassen.
 
-## 9. Fertig ist es, wenn
+## 10. Fertig ist es, wenn
 
 - [ ] das Motiv ohne Erklärung zu erkennen ist, bei Tag und, falls es dort vorkommt, bei Nacht
 - [ ] alle Fragen aus Abschnitt 5 beantwortet und eingetragen sind
