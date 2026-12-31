@@ -145,7 +145,7 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
         if(what==='XMAS')check(all.slice(go,i).includes('SNOW'),'Weihnachtsbaum ohne Schnee');
         if(what==='GAP')check(notice.includes(all[i+1])&&all[i+2]==='RECORD','vergessene Uhr');
       });
-      check(all.filter(what=>what==='STONE').length===9,'zehn Kilometer');
+      check(all.goalKm>=7&&all.goalKm<=12&&all.filter(what=>what==='STONE').length===all.goalKm-1,'Kilometersteine passen zur Distanz');
       check(all.includes('COFFEE'),'kein Kaffee');
       check(all.filter(what=>['WARDROBE','CHAIR','HAMPER','LINE'].includes(what)).length<2,'zweimal angezogen');
       check(all.filter(what=>['LONGJUMP','HIGHJUMP','POLEVAULT','HURDLES'].includes(what)).length<(all.includes('SNOW')?1:2),'Zehnkampf doppelt oder im Schnee');
@@ -197,11 +197,11 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
   }),[]);
   // Twelve whole runs, watched closely. They are the same in every pass, so once for each browser is enough.
   assert.deepEqual(await page.evaluate(()=>{
-    const wrong=new Set(),big=['bank','atm','workshop','radar','gas','firehouse','recycling','woodpile','camping','easterwell','camper','suv','slurry','nightcall','shotput','discus','javelin','sprintstart','relay','motorbike','simson','lemonade','grandparents','shellgame','yoyo','pramdog','handcart','pramjog','figureskater','windsurfer','fibre','turtle','demo','wedding','beer','fair','works','team','race','band','snack','pizza','doner','xmas','ghosts','family','laola','biketour','peloton','bikefamily','polar','snowmobile','groomer','gelato','pineapple','joggler','ironing','guide','influencer','kindergarten','drums','strings','brass','grill','trex','waiter','unicycle','stilts','bubbles','chess','surfer','kitesurfer','jam','crash','yeti','mower'];let red=0,rockets=0,landings=0,eclipses=0;const ships=new Set();
+    const wrong=new Set(),big=['bank','atm','workshop','radar','gas','firehouse','recycling','woodpile','camping','easterwell','camper','suv','slurry','nightcall','shotput','discus','javelin','sprintstart','relay','motorbike','simson','lemonade','grandparents','shellgame','yoyo','pramdog','handcart','pramjog','figureskater','windsurfer','fibre','turtle','demo','wedding','beer','fair','works','team','race','band','snack','pizza','doner','xmas','ghosts','family','laola','biketour','peloton','bikefamily','polar','snowmobile','groomer','gelato','pineapple','joggler','ironing','guide','influencer','kindergarten','drums','strings','brass','grill','trex','waiter','unicycle','stilts','bubbles','chess','surfer','kitesurfer','jam','crash','yeti','mower'];let red=0,rockets=0,landings=0,eclipses=0,clusters=0;const ships=new Set(),moods=new Set();
     for(let seed=1;seed<=20;seed++){
       const check=(ok,what)=>ok||wrong.add(seed+' '+what);
-      story.restart(seed);let s,alone=0,most=0,after=0,met=[],line=null,held=null,flown={},sights=0,full=0,mixed=0;const whole=!story.round().includes('GAP');story.restart(seed);
-      for(let i=0;i<1500;i++){
+      story.restart(seed);let s,alone=0,most=0,after=0,met=[],line=null,held=null,flown={},sights=0,full=0,mixed=0;const planned=story.round(),whole=!planned.includes('GAP'),goalKm=planned.goalKm||10;moods.add(planned.mood);story.restart(seed);
+      for(let i=0;i<1800;i++){
         s=story.advance(400);
         // Whoever stops does so beside the road: never on the zebra crossing, the tracks, a bridge or a slope.
         check(!s.blocked,'steht im Weg: '+s.now);
@@ -237,16 +237,17 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
       check(most<=8,'allein '+Math.round(most)+' s');
       // A kilometre is a kilometre: equally long to the unit, and about 45 seconds each.
       const far=s.marks.slice(1).map((x,i)=>Math.round(x-s.marks[i]));
-      check(far.length===9&&far.every(d=>d===2200),'Kilometer '+far.join(' '));
-      check(s.laps.length===10&&s.laps.every(t=>t>33&&t<56),'Zeiten '+s.laps.map(Math.round).join(' '));
-      // About six minutes per kilometre, and all ten of them if the watch was never forgotten.
-      check(!whole||Math.abs(line.run-10)<.15,'gezählt '+line.run);
-      check(line.seconds/line.run>300&&line.seconds/line.run<420,'Tempo '+line.seconds/line.run);
+      check(far.length===goalKm-1&&far.every(d=>d===2200),'Kilometer '+far.join(' '));
+      check(s.laps.length===goalKm&&s.laps.every(t=>t>33&&t<56),'Zeiten '+s.laps.map(Math.round).join(' '));
+      // Mood-dependent pace (4:10-7:50 min/km), and all goalKm if the watch was never forgotten.
+      check(!whole||Math.abs(line.run-goalKm)<.15,'gezählt '+line.run);
+      check(line.seconds/line.run>250&&line.seconds/line.run<470,'Tempo '+line.seconds/line.run);
       // The big scenes come once.
       const all=met.map(what=>what.toLowerCase());
+      clusters+=all.filter(it=>it.startsWith('cluster')).length;
       for(const what of big)check(all.filter(it=>it===what).length<2,'doppelt: '+what);
     }
-    if(!red)wrong.add('nie Rot');if(!rockets)wrong.add('nie ein Raketenstart');if(!landings)wrong.add('nie eine Landung');if(!eclipses)wrong.add('nie eine Sonnenfinsternis');if(ships.size<2)wrong.add('immer dieselbe Rakete');
+    if(!red)wrong.add('nie Rot');if(!rockets)wrong.add('nie ein Raketenstart');if(!landings)wrong.add('nie eine Landung');if(!eclipses)wrong.add('nie eine Sonnenfinsternis');if(ships.size<2)wrong.add('immer dieselbe Rakete');if(clusters<10)wrong.add('zu wenig Cluster: '+clusters);if(moods.size<4)wrong.add('nicht alle Moods');
     return [...wrong].slice(0,12);
   }),[]);
   // Changing the unit on the way changes the whole time, not only what is still to come: about six minutes per kilometre, a good nine and a half per mile.
@@ -257,7 +258,7 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
     };
     story.restart(1);let s;do s=story.advance(1000);while(s.run<3);
     const [km,kmPace]=pace('km'),[mi,miPace]=pace('mi');units=before;story.advance(0);
-    return [km,mi,kmPace>300&&kmPace<420,Math.abs(miPace/kmPace-1.61)<.02];
+    return [km,mi,kmPace>250&&kmPace<470,Math.abs(miPace/kmPace-1.61)<.02];
   }),[true,true,true,true]);
   // Running without the watch leaves pink dots.
   assert.deepEqual(await page.evaluate(()=>{
@@ -285,11 +286,11 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
     const wrong=[],code=Object.keys({...STORY_FIGURES,...STORY_THINGS});
     // Many more than one round shows.
     if(code.length<150)wrong.push(code.length+' Motive');
-    // A round takes about nine minutes, never eleven.
+    // A round takes about six to eleven minutes, never thirteen.
     for(const seed of [5]){
       story.restart(seed);
       let s,ends=false,most=0,time=0;
-      for(;time<660&&!ends;time+=.3){s=story.advance(300);most=Math.max(most,s.things);ends=s.told.at(-1)==='END'}
+      for(;time<780&&!ends;time+=.3){s=story.advance(300);most=Math.max(most,s.things);ends=s.told.at(-1)==='END'}
       const seen=new Set([...s.met,...s.told]).size;
       if(!ends||most>70||seen<30||seen>170)wrong.push([seed,time,most,s.told.join(' ')]);
       if(/NaN|undefined/.test($('story').innerHTML+document.querySelector('.strichlauf-start').innerHTML))wrong.push(seed+' NaN');
@@ -351,6 +352,25 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
       const b=box(c.svg);
       say(b.y>=-61&&b.y+b.height<=6,c.id+': Combo ragt hinaus ('+b.y.toFixed(1)+')');
     }
+    // Every ensemble cluster references valid stationary motifs and unique IDs.
+    const clusterIds=new Set(),seasons=['christmas','newyear','easter','spring','summer','autumn','winter'];
+    say(COMBOS.CLUSTERS.length>=50,'zu wenige Ensemble-Cluster: '+COMBOS.CLUSTERS.length);
+    for(const c of COMBOS.CLUSTERS){
+      say(!clusterIds.has(c.id),c.id+': Cluster-ID doppelt');clusterIds.add(c.id);
+      say(!c.weather||c.weather.every(kind=>kinds.includes(kind)),c.id+': Cluster-Wetter ungültig');
+      say(!c.seasons||c.seasons.every(s=>seasons.includes(s)),c.id+': Cluster-Saison ungültig');
+      say(c.items?.length>=2,c.id+': Cluster braucht mindestens 2 Motive');
+      for(const it of c.items){
+        say(it.id in T||it.id in F,c.id+': unbekanntes Motiv '+it.id);
+        const r=R[it.id]||{};
+        say(!r.drive&&!r.walk&&!r.roam,c.id+': bewegtes Motiv im Cluster '+it.id);
+      }
+    }
+    say(COMBOS.seasonOf(new Date(2026,11,24))==='christmas','Weihnachten');
+    say(COMBOS.seasonOf(new Date(2026,11,31))==='newyear','Silvester');
+    say(COMBOS.seasonOf(new Date(2026,3,5))==='easter','Ostern');
+    say(COMBOS.seasonOf(new Date(2026,6,15))==='summer','Sommer');
+    say(COMBOS.seasonOf(new Date(2026,9,15))==='autumn','Herbst');
     svg.remove();
     return wrong;
   }),[]);
@@ -396,7 +416,7 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
       for(let i=0;i<1400&&!s.told.includes('END');i++){
         s=story.advance(500);
         const stones=s.told.filter(what=>what==='STONE').length;
-        if(s.near.includes(city[gate])&&(s.line[1]===gate?stones===9:stones<2))seen=true;
+        if(s.near.includes(city[gate])&&(s.line[1]===gate?stones===s.goalKm-1:stones<2))seen=true;
       }
       if(!seen)wrong.push(gate+': ohne '+city[gate]);
       if(s.weather==='winter')wrong.push(gate+' im Winter');
