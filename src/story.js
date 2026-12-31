@@ -981,7 +981,7 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
     prologue.style.display=on?'':'none';
     if(!on){logo.style.opacity=1;logo.style.transform='';return}
     const box=prologue.parentElement.getBoundingClientRect(),l=logo.parentElement.getBoundingClientRect(),place=strip.getBoundingClientRect(),size=logo.clientWidth||36,left=l.left-box.left+(l.width-size)/2,top=l.top-box.top+(l.height-size)/2;
-    const zero=place.top-box.top+60.5*SCALE,home=left+size/2,goal=place.left-box.left+heroX*SCALE,way=(goal-home)/PACE_OUT,there_=FAREWELL+way;
+    const zero=place.top-box.top+(60.5+SKY_EXTRA)*SCALE,home=left+size/2,goal=place.left-box.left+heroX*SCALE,way=(goal-home)/PACE_OUT,there_=FAREWELL+way;
     opened=OFF+way;closed=there_+TURN+BACK+REST;
     // How far the figure is, how much it is one, how much it runs and which way it looks.
     const x=c?Math.max(home,goal-Math.max(0,c-FAREWELL)*PACE_OUT):Math.min(goal,home+Math.max(0,t-OFF)*PACE_OUT);
@@ -1100,6 +1100,13 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
     for(const it of things)if(it.distant)it.x+=speed*dt/1000*.72;
     // An aeroplane passes the runner at the same pace, whether the runner stands or hurries.
     for(const it of things)if(it.fly)it.x+=speed*dt/1000;
+    // Parachutists, paragliders and hang gliders descend from high up and touch down gently on the ground.
+    for(const it of things)if(it.drop){
+      if(it.dropY>0){
+        it.dropY=Math.max(0,it.dropY-it.dropV*dt/1000);
+        if(it.dropY===0){it.v=0;it.landed=1}
+      }else if(it.landed)it.landed=Math.min(1000,it.landed+dt);
+    }
     // Whoever overtakes really gets past, however fast the hero runs.
     const past=v=>v>60&&v<200?Math.max(v,speed+58):v;
     for(const it of things)if(it.ola)it.busy=smooth(1.25-Math.abs(it.x-X-14)/36);
@@ -1169,9 +1176,16 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
       const skyPool=Object.keys(SKY).filter(k=>(!night||!DAYLIGHT.includes(k))&&(!realistic||!isFictional(k)));
       if(skyPool.length){
         const name=skyPool.length===Object.keys(SKY).length?pick('sky',skyPool):skyPool[Math.floor(random()*skyPool.length)],back=random()<.4,v=SKY[name];
-        const top=STORY_RULES[name].deep,html=back?mirrored(STORY_THINGS[name]):STORY_THINGS[name];
+        const dropMode=STORY_RULES[name].drop,top=STORY_RULES[name].deep,html=back?mirrored(STORY_THINGS[name]):STORY_THINGS[name];
         const liftSky=SKY_EXTRA>0?SKY_EXTRA*(.15+random()*.62):0;
-        if(top){
+        if(dropMode){
+          // Descend from the top of the sky and land gently on the meadow/road ahead of the runner.
+          const startY=64+(SKY_EXTRA>0?SKY_EXTRA*(.7+random()*.24):0);
+          const dropV=dropMode==='balloon'?11+random()*4:dropMode==='chute'?15+random()*5:dropMode==='glide'?13+random()*4:16+random()*5;
+          const drift=dropMode==='chute'||dropMode==='balloon'?(back?-1:1)*(5+random()*6):dropMode==='glide'?(back?-1:1)*(16+random()*8):(back?-1:1)*(32+random()*12);
+          const spawnX=dropMode==='chute'||dropMode==='balloon'?X+width*(.34+random()*.42):dropMode==='glide'?(back?X+width*(.58+random()*.32):X+width*(.06+random()*.24)):(back?X+width*(.68+random()*.28):X-heroX*.35);
+          put(spawnX,html,{name,sky:true,up:1,hold:true,flat:true,drop:dropMode,dropY:startY,dropV,back,landed:0,v:drift,shift:random()*6000});
+        }else if(top){
           // Close by it is large, far away small, pale and slow. With extra sky, aircraft soar much higher overhead.
           const [size,strength,pace,high]=pick('distance',DISTANCES);
           put(back?X+width-heroX+90:X-heroX-50,`<g transform="translate(0 ${(-high-liftSky-top*size).toFixed(1)}) scale(${size})" opacity="${strength}">${html}</g>`,{name,sky:true,up:1,hold:true,flat:true,fly:true,v:back?-(v+30)*pace:v*pace});
@@ -1213,6 +1227,33 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
     const left=X-heroX;
     things=things.filter(it=>{
       if(it.x<left-Math.max(120,it.half||0)||it.v>0&&it.x>left+width+60||it.gone&&it.up<=0){it.g.remove();return false}
+      if(it.drop){
+        const [gh,,gs]=heightAt(it.x),dy=-(gh+it.dropY);
+        const dir=it.back?-1:1;
+        let rot=0;
+        if(it.dropY>0){
+          if(it.drop==='glider'){
+            const flare=it.dropY<18?1-it.dropY/18:0;
+            rot=dir*(7-19*smooth(flare));
+          }else if(it.drop==='balloon'){
+            rot=Math.sin(time/750+(it.shift||0))*2.5*Math.min(1,it.dropY/14);
+          }else{
+            rot=Math.sin(time/480+(it.shift||0))*(it.drop==='chute'?7.5:5)*Math.min(1,it.dropY/14);
+          }
+        }
+        const burner=it.g.querySelector('[data-burner]');
+        if(burner)burner.setAttribute('opacity',it.dropY>4&&Math.sin(time/950+(it.shift||0))>.68?'.92':'0');
+        const sc=it.dropY>0?1:gs;
+        it.g.setAttribute('transform',`translate(${(it.x-left).toFixed(1)} ${dy.toFixed(1)})`+(Math.abs(sc-1)>.001?` scale(${sc.toFixed(3)})`:'')+(Math.abs(rot)>.1?` rotate(${rot.toFixed(1)} 0 -16)`:''));
+        if(it.landed){
+          const q=smooth(it.landed/900);
+          const chute=it.g.querySelector('[data-chute]');
+          if(chute)chute.setAttribute('transform',`translate(${(-10*q).toFixed(1)} ${(22*q).toFixed(1)}) scale(${(1+.12*q).toFixed(2)} ${(1-.78*q).toFixed(2)})`);
+          const wing=it.g.querySelector('[data-wing]');
+          if(wing)wing.setAttribute('transform',`rotate(${(10*q).toFixed(1)} 0 -4)`);
+        }
+        return true;
+      }
       // Everything grows out of the line. Above the ground it cannot come from below, there it gets bigger.
       const [height,,size]=it.flat||it.land||it.name==='senke'?[0,0,1]:heightAt(it.x),high=height>1||FRONT_EXTRA>0,k=size*(high?smooth(it.up):1);
       it.g.setAttribute('transform',`translate(${(it.x-left+(it.shake||0)).toFixed(1)} ${(-height+(high?0:(1-it.up)**2*RISE)).toFixed(1)})`+(Math.abs(k-1)>.001?` scale(${k.toFixed(3)})`:''));
