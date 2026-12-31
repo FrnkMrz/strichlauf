@@ -372,16 +372,28 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
       say(!c.weather||c.weather.every(kind=>kinds.includes(kind)),c.id+': Cluster-Wetter ungültig');
       say(!c.seasons||c.seasons.every(s=>seasons.includes(s)),c.id+': Cluster-Saison ungültig');
       say(c.items?.length>=2,c.id+': Cluster braucht mindestens 2 Motive');
-      let prevRight=-Infinity;
+      say(!c.items[0].keep,c.id+': das erste Motiv hat niemanden vor sich');
       for(const it of c.items){
         say(it.id in T||it.id in F,c.id+': unbekanntes Motiv '+it.id);
         const r=R[it.id]||{};
         say(!r.drive&&!r.walk&&!r.roam,c.id+': bewegtes Motiv im Cluster '+it.id);
         const [lo,hi]=spanOf(it.id);
-        say(it.dx+lo>=prevRight+4,c.id+': Überlappung vor '+it.id);
         say(number(it.room)&&it.room>=2*Math.max(Math.abs(lo),Math.abs(hi)),c.id+': room zu klein bei '+it.id);
-        prevRight=it.dx+hi;
       }
+      // Another order every time, and in none of them does anything overlap or anybody look away from the others.
+      let seed=7;const orders=new Set(),rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+      for(let n=0;n<300;n++){
+        const all=COMBOS.arrange(c.items,rnd);let right=-Infinity;
+        orders.add(all.map(it=>it.id).join());
+        say(all.length===c.items.length&&all[0].dx===0&&!all[0].left,c.id+': falsch aufgestellt');
+        for(const [i,it] of all.entries()){
+          const [lo,hi]=spanOf(it.id),[from,to]=it.left?[-hi,-lo]:[lo,hi];
+          say(it.dx+from>=right+4,c.id+': Überlappung vor '+it.id);right=it.dx+to;
+          say(!it.keep||all[i-1].id===c.items[c.items.findIndex(o=>o.id===it.id)-1].id,c.id+': getrennt bei '+it.id);
+        }
+      }
+      const free=c.items.filter(it=>!it.keep).length;
+      say(orders.size===[1,1,2,6,24,120][free],c.id+': nur '+orders.size+' Anordnungen');
     }
     say(COMBOS.seasonOf(new Date(2026,11,24))==='christmas','Weihnachten');
     say(COMBOS.seasonOf(new Date(2026,11,31))==='newyear','Silvester');

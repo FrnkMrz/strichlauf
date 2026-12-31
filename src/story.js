@@ -419,13 +419,14 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
     }
     if(!picked||!picked.active?.length)return 0;
     met.push(picked.id);
-    for(const it of picked.active){
+    const placed=COMBOS.arrange(picked.active,random);
+    for(const it of placed){
       met.push(it.id);
-      if(it.id in STORY_THINGS)put(x+it.dx,STORY_THINGS[it.id],{back:true,name:it.id,cluster:picked.id,room:it.room||42});
-      else if(it.id in FIGS)person(x+it.dx,it.id,{back:true,left:!!it.left,cluster:picked.id,room:it.room||42});
+      if(it.id in STORY_THINGS)put(x+it.dx,STORY_THINGS[it.id],{back:true,name:it.id,cluster:picked.id,room:it.room});
+      else if(it.id in FIGS)person(x+it.dx,it.id,{back:true,left:it.left,cluster:picked.id,room:it.room});
     }
-    const last=picked.active.at(-1);
-    return (last?.dx||0)+(last?.room||56)/2+16;
+    const last=placed.at(-1);
+    return last.dx+last.room/2+16;
   };
   const sight=(x,wide)=>{
     if(wide&&!night&&random()<.68){const used=placeCluster(x);if(used)return used}

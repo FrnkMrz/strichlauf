@@ -790,6 +790,14 @@ Vorher `docs/katalog.md` durchsuchen, es gibt schon sehr viel. Gebraucht wird we
 
 Weniger gebraucht werden noch mehr Städte, Stände und Einzelne, die auf der Stelle turnen. Ein schwaches Motiv zu verbessern ist genauso viel wert wie ein neues.
 
+### 8.11 Gruppen
+
+Gruppen stehen als `CLUSTERS` in `src/combos.js`: zwei bis vier Motive, die zusammenpassen und an ihrem Platz bleiben. Sie werden bei jedem Auftritt neu gemischt. Die Abstände rechnet `arrange()` aus.
+
+- `room` ist die Breite, die das Motiv braucht, zu beiden Seiten gleich weit von seiner Mitte.
+- `left:true` schaut nach links zu den anderen. Steht das Motiv ganz links, dreht es sich um.
+- `keep:true` bleibt direkt hinter dem Motiv davor. Nur nötig, wenn beide zusammengehören, zum Beispiel Werfer und Fänger.
+
 ## 9. Prüfen
 
 | Befehl | Wofür |
