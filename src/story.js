@@ -147,6 +147,7 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
       else if(what==='spill')e.style.opacity=Math.max(0,d.s*Math.cos(2*Math.PI*t/620)*1.4-.3);
       else if(what==='roll'){const q=t%d.t/d.t,inRoll=q>.35&&q<.65,u=inRoll?(q-.35)/.3:0,y=-38+(inRoll?4*Math.sin(u*Math.PI*2):0),s=inRoll?Math.cos(u*Math.PI*2):1;e.setAttribute('transform',`translate(0 ${y.toFixed(1)}) scale(1 ${(Math.abs(s)<.15?(s<0?-.15:.15):s).toFixed(2)})`)}
       else if(what==='acroShow'){const q=t%d.t/d.t;let x=0,y=-34,rot=0,sy=1;if(q>.18&&q<.42){const a=(q-.18)/.24*Math.PI*2;x=11*Math.sin(a);y=-45+11*Math.cos(a);rot=-a*180/Math.PI}else if(q>.66&&q<.86){const u=(q-.66)/.2;y=-34+4*Math.sin(u*Math.PI*2);sy=Math.cos(u*Math.PI*2);if(Math.abs(sy)<.15)sy=sy<0?-.15:.15}e.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(1 ${sy.toFixed(2)})`)}
+      else if(what==='kickArc'){const u=Math.min(1,t/620);e.setAttribute('transform',`translate(${(u*38).toFixed(1)} ${(-32*u*(1-u)).toFixed(1)}) rotate(${(u*360).toFixed(0)} 0 -3.5)`)}
     }
   };
   // ---- What the motifs say about themselves ----
@@ -225,7 +226,7 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
     if(!snowy&&!kilometres.flat().includes('bales')&&spots.length)add(spots[Math.floor(random()*spots.length)],['bales']);
     if(!snowy&&random()<.6&&spots.length)add(spots[Math.floor(random()*spots.length)],[pick('ten',TEN)]);
     if(hour==='evening'&&spots.includes(lastIdx-1)&&random()<.75)add(lastIdx-1,['haunted']);
-    const extraPool=mood==='genuss'?RUN.extra.filter(it=>['SPAETI','BAKERY','SNACK','GELATO','FLOWERS','SIGNPOST','CHURCH','BRIDGE','phone','withDog','wave'].includes(it[0])):mood==='tempo'?RUN.extra.filter(it=>['LEAP','log','barrier','HILL','FAR','drone','chased','UNDERPASS','DIP','PANE','PANEROLL'].includes(it[0])):RUN.extra;
+    const extraPool=mood==='genuss'?RUN.extra.filter(it=>['SPAETI','BAKERY','SNACK','GELATO','FLOWERS','SIGNPOST','CHURCH','BRIDGE','PHONEBOOTH','HIGHFIVE','SOCCERKICK','GYMJOIN','phone','withDog','wave'].includes(it[0])):mood==='tempo'?RUN.extra.filter(it=>['LEAP','log','barrier','HILL','FAR','drone','chased','UNDERPASS','DIP','PANE','PANEROLL'].includes(it[0])):RUN.extra;
     for(const i of [...spots]){let what,n=0;do what=choice('extra_'+mood,extraPool.length?extraPool:RUN.extra);while(kilometres.flat().some(it=>it!=='FAR'&&it!=='HILL'&&what.includes(it))&&n++<20);if(n<20)add(i,what)}
     // Puddles where it rains all day, and 1-2 short passing showers in mixed weather.
     const dry=midIdx.filter(i=>!kilometres[i].includes('TUNNEL')&&kilometres[i+1][0]!=='urgent');
@@ -729,6 +730,35 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
     // An underpass where the path dips down below the road and climbs back up.
     DIP(){makeRoom(220);const x=end+10,length=180;hills.push({x,length,dip:true});clear(x+15,length-30);put(x+length/2,STORY_THINGS.senke,{front:true,wide:true,street:[-86,86],name:'senke'});now={pass:x+length+6,then(){}};end=x+length+24},
     TOILET(){const x=free(X+110,125),hut=put(x,STORY_THINGS.toilet);end=Math.max(end,x+150);now={stop:FIGS.listen,x,ms:4200,during(t){visible=t<500||t>3500;hut.shake=t>900&&t<3000&&t%900<350?Math.sin(t/30):0}}},
+    // Quick stop inside a phone booth (red British booth in London, yellow German booth elsewhere).
+    PHONEBOOTH(){
+      makeRoom(120);
+      const x=end+48,uk=region.includes('skyLondon')||line_.after?.includes('skyLondon')||line_.before?.includes('skyLondon');
+      put(x,STORY_THINGS[uk?'telefonzelleUk':'telefonzelle'],{front:true,name:uk?'telefonzelleUk':'telefonzelle'});
+      end=x+80;now={stop:FIGS.phoneCall,x,ms:3400};
+    },
+    // Slapping a high five with a cheering spectator without breaking stride.
+    HIGHFIVE(){
+      makeRoom(120);
+      const x=end+46;
+      person(x+10,pick('highFiveWho',['jubelFan','clap','thumbsUp']),{back:true,left:true});
+      end=x+80;now={over:FIGS.highFive,x,range:[-24,26]};
+    },
+    // Kicking a stray soccer ball right back to a roadside juggler.
+    SOCCERKICK(){
+      makeRoom(140);
+      const x=end+44,ball=put(x,STORY_THINGS.ballPass,{front:true,age:0,name:'ballPass'});
+      person(x+44,'soccerJuggle',{back:true,left:true});
+      end=x+95;now={over:FIGS.kickBall,x,range:[-28,22],hit(){ball.lives=true;ball.age=1}};
+    },
+    // Stopping briefly to join a roadside park workout group for a few reps.
+    GYMJOIN(){
+      makeRoom(140);
+      const x=end+56,ex=pick('gymJoin',['jack','squat','arms','lunge']);
+      put(x,STORY_THINGS.gymMat,{back:true,name:'gymMat'});
+      person(x-24,ex,{back:true});person(x+24,ex,{back:true,left:true});
+      end=x+95;now={stop:FIGS[ex],x,ms:3400,during(t){if(t>2850)become(FIGS.cheer,fig!==FIGS.cheer)}};
+    },
     // Into the distance, where everything gets smaller and higher up, or towards the reader, where it sweeps down and grows larger.
     FAR(){
       const x=end+10,first=!told.slice(0,-1).includes('FAR'),short=!first&&random()<.5;
@@ -1076,7 +1106,7 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
       if(react&&(react.left-=dt)<=0)react=null;
       if(!react&&running&&!rise&&Math.abs(lift)<2&&typeof COMBOS!=='undefined'){
         const hit=things.find(o=>!o.reacted&&!o.gone&&!o.land&&o.up>.6&&Math.abs(o.x-X)<(o.sky?90:52)&&COMBOS.react(nameOf(o)));
-        if(hit){hit.reacted=true;const poseName=COMBOS.react(nameOf(hit));if(FIGS[poseName])react={fig:FIGS[poseName],left:850}}
+        if(hit){hit.reacted=true;const poseName=COMBOS.react(nameOf(hit));if(FIGS[poseName])react={fig:FIGS[poseName],left:1050}}
       }
       become(rise>0?FIGS.uphill:rise<0?FIGS.downhill:react?react.fig:gait);
     }else react=null;

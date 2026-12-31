@@ -5,13 +5,13 @@
 
 | Kategorie | Anzahl |
 | --- | ---: |
-| Das Männchen | 188 |
+| Das Männchen | 192 |
 | Menschen | 224 |
 | Am Wegrand | 259 |
 | Landschaft | 236 |
 | Skylines und Heimat-Silhouetten | 113 |
 | Himmel und Raketen | 18 |
-| **Gesamt** | **1038** |
+| **Gesamt** | **1042** |
 
 ## Das Männchen
 
@@ -66,15 +66,18 @@
 - [Flach auf dem Boden](../src/motive/held/flat.js): `flat`
 - [Foto machen](../src/motive/held/photo.js): `photo`
 - [Frieren](../src/motive/held/freeze.js): `freeze`
+- [Fußball mitkicken](../src/motive/held/kickBall.js): `kickBall`, `ballPass`, `SOCCERKICK`
 - [Gehen](../src/motive/held/walk.js): `walk`
 - [Gewonnen](../src/motive/held/won.js): `won`
 - [Gruppen-Umarmung](../src/motive/held/groupHug.js): `groupHug`
+- [Gymnastik mitmachen](../src/motive/held/gymJoin.js): `gymMat`, `GYMJOIN`
 - [Hampelmann](../src/motive/held/jack.js): `jack`
 - [Hand an die Stirn](../src/motive/held/slapHead.js): `slapHead`
 - [Handstand](../src/motive/held/handstand.js): `handstand`
 - [Handyempfang suchen](../src/motive/held/phoneSearch.js): `phoneSearch`
 - [Herabschauender Hund](../src/motive/held/downDog.js): `downDog`
 - [Heuballen](../src/motive/held/bales.js): `bales`
+- [High Five im Lauf](../src/motive/held/highFive.js): `highFive`, `HIGHFIVE`
 - [Hinter dem Baum](../src/motive/held/behindTree.js): `behindTree`
 - [Hinter dem Busch](../src/motive/held/behindBush.js): `behindBush`
 - [Hochsprung](../src/motive/held/highJump.js): `highJump`, `highbar`, `HIGHJUMP`
@@ -190,6 +193,7 @@
 - [Wetter checken](../src/motive/held/windowCheck.js): `windowCheck`
 - [Windmühle (Dehnen)](../src/motive/held/windmillStretch.js): `windmillStretch`
 - [Winken](../src/motive/held/wave.js): `wave`
+- [Winken im Lauf](../src/motive/held/waveRun.js): `waveRun`
 - [Yoga](../src/motive/held/yoga.js): `yoga`
 - [Zähne putzen](../src/motive/held/brushTeeth.js): `brushTeeth`
 - [Zebrastreifen](../src/motive/held/zebra.js): `zebra`
@@ -656,7 +660,7 @@
 - [Taxistand](../src/motive/wegrand/taxistand.js): `taxistand`
 - [Techniker am Kabelverzweiger](../src/motive/wegrand/kabelverzweiger.js): `kabelverzweiger`, `KABELVERZWEIGER`
 - [Teermaschine](../src/motive/wegrand/teermaschine.js): `teermaschine`
-- [Telefonzelle](../src/motive/wegrand/telefonzelle.js): `telefonzelle`
+- [Telefonzelle](../src/motive/wegrand/telefonzelle.js): `telefonzelle`, `PHONEBOOTH`
 - [Tiefe Regenpfütze](../src/motive/wegrand/puddleJump.js): `puddleJump`
 - [Tisch mit Fingerhaklern](../src/motive/wegrand/fingerhakler.js): `fingerhakler`, `FINGERHAKLER`
 - [Trachtentanz](../src/motive/wegrand/trachtentanz.js): `trachtentanz`, `TRACHTENTANZ`
