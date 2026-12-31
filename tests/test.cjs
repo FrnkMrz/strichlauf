@@ -493,7 +493,8 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
     await page.click('#toggleZoom');await page.click('#toggleZoom');
     await page.waitForFunction(()=>story.advance(500).near.includes('rothenberg'));
     await page.fill('#search','quatsch');assert.ok(await page.locator('#none').isVisible());
-    await page.fill('#search','');await page.click('#filters button:last-child');assert.ok(await cards.count()>=8&&await cards.count()<20);
+    await page.fill('#search','');await page.click('#filters button:nth-child(3)');assert.ok(await cards.count()>=40);
+    await page.click('#filters button:last-child');assert.ok(await cards.count()>=8&&await cards.count()<25);
     await page.close();
   }
   // Mix strip: consecutive backgrounds stay spaced, and start/finish gates appear without halting the strip.
