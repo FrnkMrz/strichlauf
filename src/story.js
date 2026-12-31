@@ -733,8 +733,10 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
         single=pickItem;
         applyMixWeather(pickItem);
         for(const [bag,name] of Object.entries(pickItem.bags||{}))bags.set(bag,Array(9).fill(name));
-        const body=pickItem.plan.filter(w=>!['START','RECORD','SUN','WET','SNOW','END'].includes(w));
+        const body=pickItem.plan.filter(w=>!['START','FINISH','RECORD','SUN','WET','SNOW','END'].includes(w));
         plan=body.length?body:['RUN'];
+        if(pickItem.plan.includes('START')&&pickItem.line?.start&&STORY_THINGS[pickItem.line.start]){end=Math.max(end,X+ahead()+12);place(pickItem.line.start,pickItem.line.start==='start'?20:96,{name:pickItem.line.start})}
+        if(pickItem.plan.includes('FINISH')&&pickItem.line?.finish&&STORY_THINGS[pickItem.line.finish]){end=Math.max(end,X+ahead()+12);place(pickItem.line.finish,96,{name:pickItem.line.finish})}
         if(pickItem.name==='eclipse')eclipse=1;
         else if(['starship','falcon'].includes(pickItem.name)){ship=pickItem.name;put(X+ahead()-40,STORY_THINGS[ship],{sky:true,flat:true,up:1,hold:true,distant:true,age:950,lives:true})}
         else if(['catcher','capsule'].includes(pickItem.name)){ship=pickItem.name==='capsule'?'falcon':'starship';put(X+ahead()-40,STORY_THINGS[pickItem.name],{sky:true,flat:true,up:1,hold:true,distant:true,age:0,lives:true})}
@@ -1222,12 +1224,13 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
     if(addedItem)applyMixWeather(addedItem);
     else if(lands.length&&!items.length)applyMixWeather({weather:'sun',night:false});
     if(added&&lands.includes(added)){
-      streets=[];region=[added];
-      const half=HALF[added]||30,nearEdge=X+width-heroX+20;
-      grove=Math.min(grove,nearEdge);
-      if(!things.some(o=>o.land&&o.name===added&&o.x>X-40&&o.x<nearEdge+half*2)){
-        put(nearEdge+half,STORY_THINGS[added],{land:true,half,name:added});
-        grove=nearEdge+half*2+170;
+      streets=[];region=[];
+      const half=HALF[added]||30,nearEdge=X+width-heroX+20,gap=STREETS.includes(added)?0:170;
+      const rightMost=things.reduce((max,o)=>!o.gone&&(o.land||o.grove)?Math.max(max,o.x+(o.land?o.half+(STREETS.includes(o.name)&&STREETS.includes(added)?0:170):24)):max,nearEdge);
+      const at=Math.max(nearEdge,rightMost)+half;
+      if(!things.some(o=>o.land&&o.name===added&&o.x>X-40&&o.x<at+half)){
+        put(at,STORY_THINGS[added],{land:true,half,name:added});
+        grove=Math.max(grove,at+half+gap);
       }
     }else if(addedItem){
       playlist.urgent.unshift(addedItem);
