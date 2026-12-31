@@ -324,10 +324,11 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
     for(const o of mine){o.x+=on;if(o.shore)o.shore=o.shore.map(x=>x+on)}
     return hi+on;
   };
+  const THING_NAMES=new Map(Object.entries(STORY_THINGS).filter(([,v])=>v.length>30).map(([k,v])=>[v,k]));
   const put=(x,html,more={})=>{
     const g=piece('g',{}),thing={x,g,v:0,up:0,scene,src:html,...more};
     draw(html,g);
-    const tag=more.f?.name||more.name||'';
+    const tag=more.f?.name||more.name||THING_NAMES.get(html)||'';
     if(tag)g.dataset.motif=tag;
     if(more.cluster)g.dataset.cluster=more.cluster;
     if(thing.land||thing.sky)land.append(g);else if(thing.back)land.after(g);else(thing.front?front:world).append(g);
