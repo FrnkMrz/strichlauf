@@ -369,7 +369,7 @@
 - [Twist-Tänzer](../src/motive/menschen/twistDance.js): `twistDance`
 - [Überholender Läufer](../src/motive/menschen/overtaker.js): `OVERTAKER`
 - [Ungeduldig auf die Uhr schauen](../src/motive/menschen/watchLook.js): `watchLook`
-- [Vermessungstechniker](../src/motive/menschen/vermesser.js): `vermesser`
+- [Vermessungsteam](../src/motive/menschen/vermesser.js): `vermesser`, `reflektor`, `VERMESSER`
 - [Vogelbeobachter](../src/motive/menschen/vogelBeobachter.js): `vogelBeobachter`
 - [Wanderer](../src/motive/menschen/hike.js): `hike`
 - [Wandergeselle](../src/motive/menschen/wandergeselle.js): `wandergeselle`
