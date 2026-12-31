@@ -1,0 +1,8 @@
+motif("Roboter imitiert Läufer",{
+  things:{
+    roboterNachmacher:'<g transform="translate(-18 0)"><rect x="-7" y="-28" width="14" height="14" rx="2" fill="#dfe2ea" stroke="#20242f" stroke-width="1.6"/><rect x="-5" y="-38" width="10" height="8" rx="1.5" fill="#dfe2ea" stroke="#20242f" stroke-width="1.5"/><path d="M0-38V-43" fill="none" stroke="#20242f" stroke-width="1.4"/><circle cx="0" cy="-44" r="1.8" fill="#d6006e"/><circle cx="-2" cy="-34" r="1.1" fill="#3a45d6"/><circle cx="2" cy="-34" r="1.1" fill="#3a45d6"/><g data-do="phase" data-t="1400" data-a="0" data-b="700"><path d="M-7-24-13-19M7-24 13-29M-4-14-7 0M4-14 8-3" fill="none" stroke="#20242f" stroke-width="2.2" stroke-linecap="round"/></g><g data-do="phase" data-t="1400" data-a="700" data-b="1400"><path d="M-7-24-13-29M7-24 13-19M-4-14-8-3M4-14 7 0" fill="none" stroke="#20242f" stroke-width="2.2" stroke-linecap="round"/></g></g><g transform="translate(20 0)"><circle cx="0" cy="-35" r="3.6" fill="#d6006e"/><path d="M0-31V-15" fill="none" stroke="#20242f" stroke-width="2.3" stroke-linecap="round"/><g data-do="phase" data-t="1400" data-a="0" data-b="700"><path d="M0-24-8-19M0-24 9-29M0-15-6 0M0-15 7-3" fill="none" stroke="#20242f" stroke-width="2.3" stroke-linecap="round"/></g><g data-do="phase" data-t="1400" data-a="700" data-b="1400"><path d="M0-24-9-29M0-24 8-19M0-15-7-3M0-15 6 0" fill="none" stroke="#20242f" stroke-width="2.3" stroke-linecap="round"/></g></g>'
+  },
+  rules:{
+    ROBOTERNACHMACHER:{sights:1,once:true,scene(x,{put,things}){put(x+42,things.roboterNachmacher,{back:true,shift:0,room:84});return 114;}}
+  }
+});

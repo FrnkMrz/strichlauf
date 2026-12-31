@@ -181,18 +181,39 @@ const COMBOS=(()=>{
     }
   ]
 };
-  // Regional theme hints: when a skyline/region is visible, gently favor matching local sights.
+  // Regional theme hints: when a skyline/region is visible, gently favor matching local sights & characters.
   const THEMES={
+    skyVenedig:['gondoliere'],
+    skyTokio:['sumoRinger'],
+    skyKyoto:['sumoRinger'],
+    skyOsaka:['sumoRinger'],
+    fuji:['sumoRinger'],
+    skyMexikoStadt:['mariachi'],
+    skyEdinburgh:['dudelsack'],
+    skyLuzern:['alphorn'],
+    skyBern:['alphorn'],
+    skyZuerich:['alphorn'],
+    skyInnsbruck:['alphorn'],
+    skySalzburg:['alphorn'],
+    alps:['alphorn'],
+    bergweide:['alphorn'],
+    skyLissabon:['fadoGitarre'],
+    skyWien:['kaffeeKellner','maroniRoester'],
+    skyParis:['baeckereiBaguette','kaffeeKellner','strassenmaler','TORTEFLIEGT'],
     skyHongkong:['dingDing'],
     skyLondon:['doppeldeckerBus','telefonzelleUk'],
-    rollhofen:['BREZELSTAND','TRACHTENTANZ','FINGERHAKLER'],
-    rothenberg:['BREZELSTAND','TRACHTENTANZ','FINGERHAKLER'],
-    schnaittach:['BREZELSTAND','TRACHTENTANZ'],
-    skyMuenchen:['BREZELSTAND','TRACHTENTANZ','FINGERHAKLER'],
+    rollhofen:['BREZELSTAND','TRACHTENTANZ','FINGERHAKLER','brezelBaecker','schuhplattler'],
+    rothenberg:['BREZELSTAND','TRACHTENTANZ','FINGERHAKLER','brezelBaecker','schuhplattler'],
+    schnaittach:['BREZELSTAND','TRACHTENTANZ','brezelBaecker'],
+    skyMuenchen:['BREZELSTAND','TRACHTENTANZ','FINGERHAKLER','brezelBaecker','schuhplattler'],
     skySydney:['kaenguru','koalaBaum'],
     skyMelbourne:['kaenguru','koalaBaum'],
+    skyBrisbane:['kaenguru','koalaBaum'],
+    skyPerth:['kaenguru','koalaBaum'],
     skyBangkok:['tuktuk'],
-    skySanFrancisco:['tramAlt','cybercab']
+    skySanFrancisco:['tramAlt','cybercab'],
+    skyAmsterdam:['lastenrad','tandemBike'],
+    skyNewYork:['taxi','TAXIABWINKEN']
   };
   const pick=(kind,weather,choose)=>{
     const list=(THROW[kind]||[]).filter(c=>!c.weather||c.weather.includes(weather));

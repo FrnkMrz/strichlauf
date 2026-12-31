@@ -1,0 +1,8 @@
+motif("Pantomime-Wand-Gag",{
+  things:{
+    pantomimeWand:'<path d="M0 0V-44" fill="none" stroke="#c3c7d0" stroke-width="1.2" stroke-dasharray="3 3"/><g transform="translate(-16 0)"><circle cx="0" cy="-35" r="3.6" fill="#d6006e"/><path d="M0-31V-15M0-15 4-7 5 0M0-15-4-7-5 0" fill="none" stroke="#20242f" stroke-width="2.3" stroke-linecap="round"/><g data-do="phase" data-t="2400" data-a="0" data-b="1200"><path d="M0-25 14-28M0-23 14-18" fill="none" stroke="#20242f" stroke-width="2.2" stroke-linecap="round"/></g><g data-do="phase" data-t="2400" data-a="1200" data-b="2400"><path d="M0-25 14-32M0-23 14-22" fill="none" stroke="#20242f" stroke-width="2.2" stroke-linecap="round"/></g></g><g transform="translate(18 0)"><circle cx="0" cy="-35" r="3.6" fill="#d6006e"/><path d="M0-31V-15M0-24 6-19M0-15 4-7 5 0M0-15-4-7-5 0" fill="none" stroke="#20242f" stroke-width="2.3" stroke-linecap="round"/><g data-do="phase" data-t="2400" data-a="600" data-b="1800"><path d="M0-25-16-26" fill="none" stroke="#20242f" stroke-width="2.2" stroke-linecap="round"/><path d="M-19-29-22-32M-19-23-22-20" fill="none" stroke="#f2c230" stroke-width="1.4" stroke-linecap="round"/></g><g data-do="phase" data-t="2400" data-a="0" data-b="600"><path d="M0-25-7-20" fill="none" stroke="#20242f" stroke-width="2.2" stroke-linecap="round"/></g><g data-do="phase" data-t="2400" data-a="1800" data-b="2400"><path d="M0-25-7-20" fill="none" stroke="#20242f" stroke-width="2.2" stroke-linecap="round"/></g></g>'
+  },
+  rules:{
+    PANTOMIMEWAND:{sights:1,once:true,scene(x,{put,things}){put(x+40,things.pantomimeWand,{back:true,shift:0,room:80});return 110;}}
+  }
+});

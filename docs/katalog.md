@@ -7,11 +7,11 @@
 | --- | ---: |
 | Das Männchen | 184 |
 | Menschen | 224 |
-| Am Wegrand | 253 |
+| Am Wegrand | 259 |
 | Landschaft | 236 |
 | Skylines und Heimat-Silhouetten | 113 |
 | Himmel und Raketen | 17 |
-| **Gesamt** | **1027** |
+| **Gesamt** | **1033** |
 
 ## Das Männchen
 
@@ -447,6 +447,7 @@
 - [Bienenwagen](../src/motive/wegrand/bienenwagen.js): `bienenwagen`, `BIENENWAGEN`
 - [Biergarten](../src/motive/wegrand/beer.js): `toast`, `beer`, `chestnut`, `BEER`
 - [Blechschaden](../src/motive/wegrand/crash.js): `note`, `crash`, `CRASH`
+- [Blitzer-Gag am Wegrand](../src/motive/wegrand/blitzerGag.js): `blitzerGag`, `BLITZERGAG`
 - [Blumenfahrrad](../src/motive/wegrand/blumenfahrrad.js): `blumenfahrrad`, `BLUMENFAHRRAD`
 - [Blumentopf](../src/motive/wegrand/flowerPot.js): `flowerPot`
 - [Brezelstand](../src/motive/wegrand/brezelstand.js): `brezelstand`, `BREZELSTAND`
@@ -479,6 +480,7 @@
 - [Eisstand](../src/motive/wegrand/gelato.js): `gelato`, `GELATO`
 - [Eisstockschießen](../src/motive/wegrand/eisstock.js): `eisstock`, `EISSTOCK`
 - [Eiswagen](../src/motive/wegrand/eiswagen.js): `eiswagen`, `EISWAGEN`
+- [Elefant erfrischt Läufer](../src/motive/wegrand/elefantDusche.js): `elefantDusche`, `ELEFANTDUSCHE`
 - [Elefant mit Wasserfontäne](../src/motive/wegrand/elefantWasser.js): `elefantWasser`
 - [Englische Telefonzelle](../src/motive/wegrand/telefonzelleUk.js): `telefonzelleUk`
 - [Enten](../src/motive/wegrand/ducks.js): `ducks`
@@ -533,6 +535,7 @@
 - [Käse-Roller](../src/motive/wegrand/kaeseroller.js): `kaeseroller`, `KAESEROLLER`
 - [Katze](../src/motive/wegrand/cat.js): `cat`
 - [Kehrmaschine](../src/motive/wegrand/kehrmaschine.js): `kehrmaschine`
+- [Kellner fängt fliegende Torte](../src/motive/wegrand/torteFliegt.js): `torteFliegt`, `TORTEFLIEGT`
 - [Kitesurfer](../src/motive/wegrand/kitesurfer.js): `kitesurfer`, `KITESURFER`
 - [Kleine Holzrampe](../src/motive/wegrand/holzrampe.js): `holzrampe`
 - [Kleiner Findling](../src/motive/wegrand/findling.js): `findling`
@@ -580,6 +583,7 @@
 - [Oldtimer-Cabrio](../src/motive/wegrand/oldtimer.js): `oldtimer`
 - [Omnibus](../src/motive/wegrand/omnibus.js): `omnibus`
 - [Osterbrunnen](../src/motive/wegrand/easterWell.js): `easterWell`
+- [Pantomime-Wand-Gag](../src/motive/wegrand/pantomimeWand.js): `pantomimeWand`, `PANTOMIMEWAND`
 - [Pferd](../src/motive/wegrand/pferdNah.js): `pferdNah`
 - [Picknickkorb](../src/motive/wegrand/picnicBasket.js): `picnicBasket`
 - [Pinguin-Rutsche](../src/motive/wegrand/pinguinRutsche.js): `pinguinRutsche`
@@ -597,6 +601,7 @@
 - [Reiter mit Pferd an Leine](../src/motive/wegrand/reiterLeine.js): `reiterLeine`, `REITERLEINE`
 - [Rettungswagen im Einsatz](../src/motive/wegrand/rettungswagen.js): `rettungswagen`
 - [Ritter als Drachentöter](../src/motive/wegrand/ritterDrache.js): `ritterDrache`
+- [Roboter imitiert Läufer](../src/motive/wegrand/roboterNachmacher.js): `roboterNachmacher`, `ROBOTERNACHMACHER`
 - [Roter Doppeldeckerbus](../src/motive/wegrand/doppeldeckerBus.js): `doppeldeckerBus`
 - [Rucksack](../src/motive/wegrand/backpack.js): `backpack`
 - [Ruder-Skiff](../src/motive/wegrand/ruderSkiff.js): `ruderSkiff`, `RUDERSKIFF`
@@ -643,6 +648,7 @@
 - [Tankstelle](../src/motive/wegrand/gas.js): `gasstation`, `GAS`
 - [Tauziehen](../src/motive/wegrand/tugOfWar.js): `tugOfWar`, `TUGOFWAR`
 - [Taxi](../src/motive/wegrand/taxi.js): `taxi`
+- [Taxi hupt – Ich lauf selbst!](../src/motive/wegrand/taxiAbwinken.js): `taxiAbwinken`, `TAXIABWINKEN`
 - [Taxistand](../src/motive/wegrand/taxistand.js): `taxistand`
 - [Techniker am Kabelverzweiger](../src/motive/wegrand/kabelverzweiger.js): `kabelverzweiger`, `KABELVERZWEIGER`
 - [Teermaschine](../src/motive/wegrand/teermaschine.js): `teermaschine`
