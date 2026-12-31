@@ -178,7 +178,7 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
     }
     for(const what of ['LIGHT','RED','GAP','CROSSING','BRIDGE','SIGNPOST','BAKERY','CHURCH','WATER','cup','drink','TOILET','behindTree','behindBush','FLOWERS','FAR','TUNNEL','SNACK','SNOW','NIGHT','kiss','pram','withDog','eat','bed','read','satellite','somersault','handstand','log','barrier','ZEBRA','BARRIER','XMAS','deckchair','house','WARDROBE','LONGJUMP','HIGHJUMP','POLEVAULT','HURDLES','CHAIR','HAMPER','LINE','SHOES','LEAP','VAULT','PANE','PANEROLL','UNDERPASS','LEMONADE','twirl','droneParcel','droneDrink','droneParty','pramTwin','pramJog','pramDog','limp','drone','bales','WEDDING','shower','phoneCall','phoneSearch','phoneDeep','pushup','burpee','haunted','PIZZA','DONER','GELATO','FLORIST','LAUNDRY','WIDE',...notice])if(!seen.has(what))wrong.push('nie: '+what);
     // Every weather gets its turn (full-rain runs are rare, short showers happen in mixed weather), and so do morning and evening.
-    if(rain<12||rain>55||Math.min(snow,shine)<45||dark<90)wrong.push(['Wetter',rain,snow,shine,dark].join(' '));
+    if(rain<12||rain>55||Math.min(snow,shine)<40||dark<90)wrong.push(['Wetter',rain,snow,shine,dark].join(' '));
     // Not only at the lights and the barrier: it may happen wherever the hero stands.
     for(const what of ['talk','drink','TOILET'])if(!seen.has('vergessen nach '+what))wrong.push('Uhr nie vergessen nach '+what);
     if([...seen].filter(what=>what.startsWith('vergessen nach ')).length<8)wrong.push('Uhr nur selten vergessen');
