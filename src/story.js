@@ -1204,8 +1204,9 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
   const show=name=>{const it=alone_(name);if(!it)return false;seed=1;bags=new Map();playlist=null;single={...it,asked:name};begin();paint();return true};
   // Continuous mix strip: keeps running without restarting from zero, shows newly added motifs right away and loops the active selection.
   const mix_=({lands=[],actions=[],added}={})=>{
-    const items=actions.map(name=>alone_(name)).filter(Boolean);
-    const addedItem=added?alone_(added):null;
+    const resolve=name=>{const it=alone_(name);return it?{...it,asked:name}:null};
+    const items=actions.map(resolve).filter(Boolean);
+    const addedItem=added?resolve(added):null;
     if(added&&!addedItem&&!lands.includes(added))return false;
     if(!lands.length&&!items.length){playlist=null;single=null;restart(1);return true}
     const fresh=!playlist;
@@ -1216,7 +1217,7 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
       opening=opened;running=true;part='run';gait=FIGS.jog;become(gait);up=1;marks=[X-1300];launch=landing=eclipseAt=0;nextFlight=Infinity;
     }else{
       playlist.lands=[...lands];playlist.actions=items;
-      playlist.urgent=playlist.urgent.filter(it=>items.some(a=>a.name===it.name));
+      playlist.urgent=playlist.urgent.filter(it=>items.some(a=>a.asked===it.asked));
     }
     if(addedItem)applyMixWeather(addedItem);
     else if(lands.length&&!items.length)applyMixWeather({weather:'sun',night:false});
