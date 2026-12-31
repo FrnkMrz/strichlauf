@@ -10,7 +10,7 @@ motif('Kellner im Lauf',{
   },
   rules:{
     WAITER:{people:1,weather:['sun','mixed'],once:true,moves:true,
-      scene(x,{behind}){behind('waiter',96)}
+      scene(x,{behind}){behind('waiter',76)}
     },
     waiter:{foot:true}
   }
