@@ -145,7 +145,8 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
       else if(what==='splash'){const q=(t%5200-2620)/600;e.style.opacity=q>0&&q<1?1-q:0}
       else if(what==='tilt')e.setAttribute('transform',`rotate(${(40*Math.cos(2*Math.PI*t/d.t)).toFixed(1)})`);
       else if(what==='spill')e.style.opacity=Math.max(0,d.s*Math.cos(2*Math.PI*t/620)*1.4-.3);
-      else if(what==='roll'){const q=t%d.t/d.t,x=-28+56*q,y=-38+5*Math.sin(q*Math.PI*4),s=Math.cos(q*Math.PI*6);e.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(1 ${(Math.abs(s)<.15?(s<0?-.15:.15):s).toFixed(2)})`)}
+      else if(what==='roll'){const q=t%d.t/d.t,inRoll=q>.35&&q<.65,u=inRoll?(q-.35)/.3:0,y=-38+(inRoll?4*Math.sin(u*Math.PI*2):0),s=inRoll?Math.cos(u*Math.PI*2):1;e.setAttribute('transform',`translate(0 ${y.toFixed(1)}) scale(1 ${(Math.abs(s)<.15?(s<0?-.15:.15):s).toFixed(2)})`)}
+      else if(what==='acroShow'){const q=t%d.t/d.t;let x=0,y=-34,rot=0,sy=1;if(q>.18&&q<.42){const a=(q-.18)/.24*Math.PI*2;x=11*Math.sin(a);y=-45+11*Math.cos(a);rot=-a*180/Math.PI}else if(q>.66&&q<.86){const u=(q-.66)/.2;y=-34+4*Math.sin(u*Math.PI*2);sy=Math.cos(u*Math.PI*2);if(Math.abs(sy)<.15)sy=sy<0?-.15:.15}e.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(1 ${sy.toFixed(2)})`)}
     }
   };
   // ---- What the motifs say about themselves ----
@@ -690,7 +691,7 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
     // Getting changed happens behind closed doors, and not everything fits.
     WARDROBE(){const x=free(X+80,90),box=put(x,STORY_THINGS.wardrobe,{age:0,back:true});end=Math.max(end,x+100);now={stop:FIGS.listen,x,ms:4600,during(t){visible=t<350||t>3900;box.age=t;box.shake=t>500&&t<3700&&t%700<420?Math.sin(t/26)*1.6:0}}},
     // The cup fills, then it is drunk.
-    COFFEE(){const x=free(X+80,90),bar=put(x+32,STORY_THINGS.espresso,{age:0});end=Math.max(end,x+90);now={stop:FIGS.press,x,ms:6400,during(t){bar.age=t;if(t>900)become(t<2700?FIGS.listen:FIGS.coffee,t>=2700&&fig!==FIGS.coffee)}}},
+    COFFEE(){const kind=single?.asked==='teapot'?'teapot':single?.asked==='juicer'?'juicer':single?.asked==='espresso'||single?.asked==='coffee'?'espresso':['espresso','teapot','juicer'][Math.abs(seed)%3],x=free(X+80,90),bar=put(x+32,STORY_THINGS[kind],{age:0,name:kind});end=Math.max(end,x+90);now={stop:FIGS.press,x,ms:6400,during(t){bar.age=t;if(t>900)become(t<2700?FIGS.listen:FIGS.coffee,t>=2700&&fig!==FIGS.coffee)}}},
     // What has been worn goes into the washing machine, gets spun and comes out clean into the basket.
     LAUNDRY(){
       const x=free(X+80,90),box=put(x+38,STORY_THINGS.washer,{age:0});put(x+82,STORY_THINGS.basket);end=Math.max(end,x+140);
@@ -1001,7 +1002,7 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
     time+=dt;figTime+=dt;setStones();
     snowing=Math.max(0,snowing-dt);snow=toward(snow,snowing?1:0,dt/1500);raining=Math.max(0,raining-dt);wet=toward(wet,raining?1:0,dt/900);if(sunny)sunny=Math.min(1,sunny+dt/1500);
     // When a passing shower ends, passersby fold their umbrellas away.
-    if(!wet)for(const it of things)if(it.f&&/Wet$/.test(it.f.name)){it.f=FIGS[it.f.name.replace(/Wet$/,'')];draw(it.f.floor+it.f.air,it.extra)}
+    if(!wet)for(const it of things)if(it.f&&/Wet$/.test(it.f.name)&&FIGS[it.f.name.replace(/Wet$/,'')]){it.f=FIGS[it.f.name.replace(/Wet$/,'')];draw(it.f.floor+it.f.air,it.extra)}
     hatOn=toward(hatOn,(weather==='winter'||weather==='sun')&&(running||part==='before'&&told.slice(0,-1).some(what=>WEAR.includes(what)))?1:0,dt/300);dusk=toward(dusk,night,dt/2600);lamp=toward(lamp,lampOn,dt/260);
     while(!now)next();
     const [,slope,size]=heightAt(X),act=now;
