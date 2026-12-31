@@ -483,11 +483,16 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
   // What has been met in a passing shower, umbrellas for example.
   const showered=new Set();
   const fitting=(bag,list)=>{
-    const now_=raining&&weather==='mixed'?'rain':weather,later=[],lax=random()<.07,realistic=!!activeTheme()?.realistic;let name,n=0;
+    const now_=raining&&weather==='mixed'?'rain':weather,later=[],lax=random()<.07,realistic=!!activeTheme()?.realistic;
+    const allowed=list.filter(item=>!UNFIT[now_].has(item)&&(!night||!DAYLIGHT.includes(item))&&(!realistic||!isFictional(item)));
+    const pool=allowed.length?allowed:list;
+    let name,n=0;
     for(;;){
-      name=choose(bag,list,now_);
+      name=choose(bag,pool,now_);
+      // Hard constraints (daylight & realism) are never relaxed by the retry cap whenever valid candidates exist.
+      if(allowed.length&&(night&&DAYLIGHT.includes(name)||realistic&&isFictional(name))){if(!later.includes(name))later.push(name);continue}
       // Not now, but it keeps its turn.
-      if(tooMany(name)||rushes(name,lax)||night&&DAYLIGHT.includes(name)||realistic&&isFictional(name)){if(!later.includes(name))later.push(name);if(++n<120)continue}
+      if(tooMany(name)||rushes(name,lax)){if(!later.includes(name))later.push(name);if(++n<120)continue}
       if((before_(name)||resting.has(name)&&bag!=='wide')&&(n++<60||n<400&&(BIG.has(name.toLowerCase())||resting.has(name))))continue;
       break;
     }
