@@ -192,14 +192,13 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
     let start=mood==='pannen'&&random()<.6?'forgotStart':pick('start',BEFORE.start),stopLate=random()<(mood==='pannen'?.7:.45);
     const light=pick('light',RUN.light).flatMap(what=>['LIGHT','GREEN'].includes(what)&&random()<.35?[what,'ZEBRA']:[what]);
     const snowEvent=snowy?pick('snow',RUN.snow):['FAR'];
-    const effort=mood==='tempo'?pick('tempoEffort',['faster','jump']):pick('effort',['HILL','faster','jump','FAR']),middle=[light,snowEvent,effort==='HILL'?['HILL',...(random()<.5?['cheer']:[])]:effort==='FAR'?['FAR']:choice(effort,RUN[effort]),choice('photo',RUN.photo),choice('place',RUN.place)];
-    while(middle.length<midCount-2)middle.push(random()<.5?choice('place',RUN.place):['FAR']);
+    const effort=mood==='tempo'?pick('tempoEffort',['faster','jump']):pick('effort',['HILL','faster','jump','FAR']);
+    const required=snowy?[light,snowEvent]:[light];
+    const optional=[...(snowy?[]:[snowEvent]),effort==='HILL'?['HILL',...(random()<.5?['cheer']:[])]:effort==='FAR'?['FAR']:choice(effort,RUN[effort]),choice('photo',RUN.photo),choice('place',RUN.place)];
+    while(required.length+optional.length<midCount-2)optional.push(random()<.5?choice('place',RUN.place):['FAR']);
+    for(let i=optional.length;i-->1;){const j=Math.floor(random()*(i+1));[optional[i],optional[j]]=[optional[j],optional[i]]}
+    const middle=[...required,...optional.slice(0,Math.max(0,midCount-2-required.length))];
     for(let i=middle.length;i-->1;){const j=Math.floor(random()*(i+1));[middle[i],middle[j]]=[middle[j],middle[i]]}
-    // Keep required events (traffic light / snow Xmas) inside the run even on shorter tempo distances.
-    for(const must of snowy?[light,snowEvent]:[light]){
-      if(middle.indexOf(must)>=midCount-2){const pos=Math.floor(random()*Math.max(1,midCount-2));middle.splice(middle.indexOf(must),1);middle.splice(pos,0,must)}
-    }
-    middle.length=midCount-2;
     // Water comes in the first half, what follows from it at least two kilometres later.
     const water=choice('water',RUN.water),at=Math.floor(random()*Math.max(1,Math.min(3,midCount-3)));
     middle.splice(at,0,water);
