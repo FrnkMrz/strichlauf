@@ -299,7 +299,7 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
   prologue.append(thread,letter,letterDot,threadDot);if(logo)strip.before(prologue);
 
   // ---- Things and people ----
-  let things=[],hills=[],X=0,end=0,tip=0,tipOn=1,up=0,upTo=1,now=null,plan=[],record=null,done=[],missed=[],streets=[],region=[],marks=[],lampOn=0,lamp=0,nextFlight=0,ship='starship',eclipse=0,eclipseAt=0,eclipses=0,running=false,gait=FIGS.walk,fig=FIGS.walk,figTime=0,time=0,speed=0,lift=0,mix=1,from=null,pose=poseAt(FIGS.walk,0),grove=0,part='before',visible=true,opening=0,arrived=false,told=[],met=[],react=null,goalKm=10,paceSec=360,runMood='pannen';
+  let things=[],hills=[],X=0,end=0,tip=0,tipOn=1,up=0,upTo=1,now=null,plan=[],record=null,done=[],missed=[],streets=[],region=[],marks=[],lampOn=0,lamp=0,nextFlight=0,ship='starship',eclipse=0,eclipseAt=0,eclipses=0,running=false,gait=FIGS.walk,fig=FIGS.walk,figTime=0,time=0,speed=0,lift=0,mix=1,from=null,pose=poseAt(FIGS.walk,0),grove=0,part='before',visible=true,opening=0,arrived=false,told=[],met=[],react=null,goalKm=10,paceSec=360,runMood='pannen',gag=null;
   // Everything that is put up together is one scene. Each has its own ground, together with the way it still walks while it can be seen.
   let scene=0;
   const FAST=40,stays=o=>!o.gone&&!o.land&&!o.grove&&!o.sky&&!o.air&&!o.stone&&!o.act&&Math.abs(o.v)<=FAST;
@@ -779,10 +779,22 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
     const most=Math.max(end,now?.pass||0)-(plan[0]==='urgent'?260:HALTING.includes(plan[0])?250:90),limit=Math.min(most,X+ahead()+60);
     for(let x=X+170;x<limit;x+=30){
       if(red&&x+30>red.left-170&&x+30<red.right+60||Math.abs(x+30-nearest(x))<100||things.some(o=>company(o)&&Math.abs(o.x-x-30)<(o.stone?75:o.wide?330:180)||o.street&&Math.abs(o.x-x-30)<190)||hills.some(h=>!h.far&&x+90>h.x&&x-30<h.x+h.length))continue;
-      const before=things.length;
-      const seen_=met.length,to=apart(()=>{if(limit-x>220&&!night&&random()<.18&&placeCluster(x+20))return;if(limit-x>120&&random()<.68)sight(x+20);else somebody(x+20)},space());
+      const before=things.length,seen_=met.length;
+      const nowW=raining&&weather==='mixed'?'rain':weather;
+      const wantGag=gag&&gag.seen<2&&!night&&X>marks[0]+KILOMETRE*gag.nextKm&&![gag.id,...ruleKeysFor(gag.id)].some(k=>UNFIT[nowW].has(k)||UNFIT[weather].has(k));
+      const to=apart(()=>{
+        if(wantGag){
+          met.push(gag.id);
+          if(gag.id in STORY_THINGS)put(x+20,STORY_THINGS[gag.id],{back:true,name:gag.id});
+          else if(gag.id in FIGS)person(x+20,gag.id,{back:true,left:true});
+          return;
+        }
+        if(limit-x>220&&!night&&random()<.18&&placeCluster(x+20))return;
+        if(limit-x>120&&random()<.68)sight(x+20);else somebody(x+20);
+      },space());
       // Where there is no room before what is planned next, nobody comes.
       if(to>most+60){for(const it of things)if(it.scene===scene)it.g.remove();things=things.filter(it=>it.scene!==scene);met.length=seen_;lonely=300;return}
+      if(wantGag){gag.seen++;gag.nextKm=(X-marks[0])/KILOMETRE+2.6+random()*1.4}
       end=Math.max(end,to);
       // Whoever only rushes past is no company for long.
       lonely=things.slice(before).some(company)?500:2200;
@@ -815,7 +827,7 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
         else if(pickItem.sky){const v=SKY[pickItem.name];put(X-heroX-30,STORY_THINGS[pickItem.name],{name:pickItem.name,sky:true,up:1,hold:true,flat:true,fly:true,v})}
       }else{single=null;plan=['RUN']}
     }else if(!plan.length&&single)plan=[...single.plan];
-    else if(!plan.length){plan=round();line_=plan.line;goalKm=plan.goalKm||10;paceSec=plan.paceSec||360;runMood=plan.mood||'pannen';if(isCity(line_.after||line_.before||[]))cities=1;if(line_.after)outlook(line_.after);weather=plan.includes('SNOW')?'winter':plan.includes('WET')?'rain':plan.includes('SUN')?'sun':'mixed'}
+    else if(!plan.length){plan=round();line_=plan.line;goalKm=plan.goalKm||10;paceSec=plan.paceSec||360;runMood=plan.mood||'pannen';if(isCity(line_.after||line_.before||[]))cities=1;if(line_.after)outlook(line_.after);weather=plan.includes('SNOW')?'winter':plan.includes('WET')?'rain':plan.includes('SUN')?'sun':'mixed';const g=typeof COMBOS!=='undefined'&&COMBOS.runningGag?COMBOS.runningGag(weather,random):null;gag=g?{...g,seen:0,nextKm:2.1+random()*1.2}:null}
     const what=plan.shift(),f=FIGS[what];
     told.push(what);scene++;
     end=Math.max(end,X+(running?ahead()+12:110));
@@ -905,7 +917,7 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
   function begin(){
     for(const it of things)it.g.remove();
     things=[];hills=[];done=[];missed=[];streets=[];region=[];marks=[];showered.clear();nextFlight=9000+random()*14000;alone=0;lampOn=lamp=0;lonely=0;red=null;launch=random()<.7?2+random()*6:0;eclipse=eclipses=cities=0;eclipseAt=random()<.6?3.2+random()*3:0;rockets=0;landing=landings=0;resting=new Set([...PEOPLE.run,...SIGHTS].filter(name=>(BIG.has(name.toLowerCase())||moves(name)&&!DRIVE[name]&&!ROAM[name])&&random()<.42));run=seconds=0;lost=repaired=false;lap=lapTime=0;laps=[];record=null;plan=[];told=[];met=[];now=null;
-    X=0;end=0;grove=200;tip=-heroX-10;tipOn=1;up=0;upTo=1;speed=0;lift=0;running=false;visible=true;part='before';react=null;goalKm=10;paceSec=360;runMood='pannen';
+    X=0;end=0;grove=200;tip=-heroX-10;tipOn=1;up=0;upTo=1;speed=0;lift=0;running=false;visible=true;part='before';react=null;goalKm=10;paceSec=360;runMood='pannen';gag=null;
     gait=FIGS.walk;become(gait);from=null;opening=0;closing=0;arrived=false;snowing=0;snow=0;raining=0;wet=0;sunny=0;hatOn=0;night=0;
     if(!single)return;
     line_=single.line||LINES[0];

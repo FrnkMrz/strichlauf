@@ -361,7 +361,12 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
       return [lo,hi];
     };
     const clusterIds=new Set(),seasons=['christmas','newyear','easter','spring','summer','autumn','winter'];
-    say(COMBOS.CLUSTERS.length>=50,'zu wenige Ensemble-Cluster: '+COMBOS.CLUSTERS.length);
+    say(COMBOS.CLUSTERS.length>=100,'zu wenige Ensemble-Cluster: '+COMBOS.CLUSTERS.length);
+    for(const g of COMBOS.RUNNING_GAGS){
+      say(g.id in T||g.id in F,'Running-Gag unbekannt: '+g.id);
+      const r=R[g.id]||{};
+      say(!r.once&&!r.drive&&!r.walk&&!r.roam,'Running-Gag ungeeignet: '+g.id);
+    }
     for(const c of COMBOS.CLUSTERS){
       say(!clusterIds.has(c.id),c.id+': Cluster-ID doppelt');clusterIds.add(c.id);
       say(!c.weather||c.weather.every(kind=>kinds.includes(kind)),c.id+': Cluster-Wetter ungültig');
@@ -478,7 +483,7 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
       if(night)await page.click('#toggleNight');
       assert.deepEqual(await page.evaluate(async()=>(await window.axe.run()).violations.map(v=>v.id)),[],width+(night?' Nacht':' Tag'));
     }
-    await page.fill('#search','feuerwehr');assert.equal(await cards.count(),4);
+    await page.fill('#search','feuerwehr');assert.equal(await cards.count(),5);
     await page.fill('#search','rothenberg');assert.equal(await cards.count(),1);
     await cards.first().focus();await page.keyboard.press('Enter');
     assert.equal(await page.locator('#grid .card[aria-pressed=true]').count(),2);assert.match(await page.locator('#about').textContent(),/^Festung Rothenberg/);
