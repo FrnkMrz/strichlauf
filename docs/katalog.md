@@ -5,13 +5,13 @@
 
 | Kategorie | Anzahl |
 | --- | ---: |
-| Das Männchen | 186 |
+| Das Männchen | 188 |
 | Menschen | 224 |
 | Am Wegrand | 259 |
 | Landschaft | 236 |
 | Skylines und Heimat-Silhouetten | 113 |
-| Himmel und Raketen | 17 |
-| **Gesamt** | **1035** |
+| Himmel und Raketen | 18 |
+| **Gesamt** | **1038** |
 
 ## Das Männchen
 
@@ -113,6 +113,7 @@
 - [Nachdenken](../src/motive/held/think.js): `think`
 - [Nacken dehnen](../src/motive/held/neckStretch.js): `neckStretch`
 - [Oberschenkel dehnen](../src/motive/held/thigh.js): `thigh`
+- [Orangensaft-Presse](../src/motive/held/juicePress.js): `juicer`
 - [Partydrohne](../src/motive/held/droneParty.js): `droneParty`
 - [Pasta kochen](../src/motive/held/cookPan.js): `cookPan`
 - [Pfütze](../src/motive/held/puddle.js): `puddle`
@@ -163,6 +164,7 @@
 - [Strecken & Gähnen](../src/motive/held/stretchBed.js): `stretchBed`
 - [Strecksprung](../src/motive/held/tuckJump.js): `tuckJump`
 - [Tanzen](../src/motive/held/dance.js): `dance`
+- [Teekanne](../src/motive/held/teaPot.js): `teapot`
 - [Telefonieren](../src/motive/held/phoneCall.js): `phoneCall`
 - [Toilettenhäuschen](../src/motive/held/toilet.js): `toilet`, `TOILET`
 - [Trinken](../src/motive/held/drink.js): `drink`
@@ -1058,6 +1060,7 @@
 - [Hubschrauber](../src/motive/himmel/heli.js): `heli`
 - [Kunstflug](../src/motive/himmel/aerobat.js): `aerobat`
 - [Kunstflug mit Schrauben](../src/motive/himmel/aerobatRoll.js): `aerobatRoll`
+- [Kunstflug-Show (Looping & Schraube)](../src/motive/himmel/aerobatShow.js): `aerobatShow`
 - [Landung der Raumkapsel](../src/motive/himmel/capsule.js): `capsule`
 - [Modellflugzeug](../src/motive/himmel/modellflugzeug.js): `modellflugzeug`
 - [Rakete mit landender Stufe](../src/motive/himmel/falcon.js): `falcon`
