@@ -1123,7 +1123,7 @@
 - [Langer Marsch 5](../src/motive/himmel/longMarch.js): `longMarch`
 - [Modellflugzeug](../src/motive/himmel/modellflugzeug.js): `modellflugzeug`
 - [Rakete mit landender Stufe](../src/motive/himmel/falcon.js): `falcon`
-- [Rocket Lab Electron](../src/motive/himmel/electron.js): `electron`
+- [Schwarze Orbitalrakete](../src/motive/himmel/electron.js): `electron`
 - [Segelflugzeug](../src/motive/himmel/glider.js): `glider`
 - [Starship](../src/motive/himmel/starship.js): `starship`
 - [Wasserflugzeug](../src/motive/himmel/wasserflugzeug.js): `wasserflugzeug`
