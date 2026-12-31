@@ -82,9 +82,9 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
       }
       // The arms of the tower open for the start and close round what comes back.
       else if(what==='arms'){const q=d.part==='ship'?smooth_(t,4300,5300):Math.max(1-smooth_(t,300,1100),smooth_(t,9000,10000));e.setAttribute('transform',`translate(13 0) scale(${(.3+.7*q).toFixed(2)} 1)`)}
-      // Later the ship comes back: flat through the air, upright at the last moment, and caught high in the tower arms.
+      // Later the ship comes back: flat through the air, upright at the last moment, and caught smoothly from above in the upper tower arms.
       else if(what==='return'){
-        const q=Math.min(1,t/5200),fall=q*(2-q),up_=smooth_(t,2500,4200),x=-70*(1-smooth_(t,0,4400)),y=-62*(1-fall)-22*smooth_(t,3600,5200);
+        const q=Math.min(1,t/5200),fall=q*(2-q),up_=smooth_(t,2500,4200),x=-70*(1-smooth_(t,0,4400)),y=-22-44*(1-fall);
         e.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(78*(1-up_)).toFixed(1)} 0 -9)`);
       }
       // The yo-yo goes down its string and comes up again.
