@@ -8,8 +8,8 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
   const logo=start?.mark;
   const currentSeason=()=>typeof COMBOS!=='undefined'?COMBOS.seasonOf(typeof date==='function'?date():date):'summer';
   const activeTheme=()=>(typeof wantedTheme==='function'?wantedTheme():wantedTheme)||null;
-  const FICTIONAL=new Set(['alien','ufo','ritterDrache','einhorn','nessie','yeti','fliegenderTeppich','roboter','roboterNachmacher','ghost','ghosts','haunted','clusterSciFiTreff','clusterMaerchenWelt']);
-  const isFictional=id=>FICTIONAL.has(id)||FICTIONAL.has(String(id||'').toLowerCase());
+  const FICTIONAL=new Set(['alien','ufo','ritterDrache','einhorn','nessie','yeti','fliegenderTeppich','roboter','roboterNachmacher','ghost','ghosts','haunted','clusterSciFiTreff','clusterMaerchenWelt'].map(s=>s.toLowerCase()));
+  const isFictional=id=>FICTIONAL.has(String(id||'').toLowerCase());
   const SKY_EXTRA=Math.max(0,Number(extraSky)||0),FRONT_EXTRA=Math.max(0,Number(extraFront)||0);
   // The colours have names, so that night can fall. By day everything is as in figures.js.
   const COLOURS={'#20242f':['ink','#eef0ff'],white:['paper','#1c2242'],'#3a45d6':['blue','#97a0ff'],'#d6006e':['pink','#ff5fa8'],'#dfe2ea':['far','#3c456f'],'#c3c7d0':['way','#7780a8'],'#cfd8f7':['water','#2c3a7a']};
@@ -446,7 +446,7 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
         if(picked&&random()<.35)name=picked;
       }
     }
-    name||=wide&&!night?fitting('wide',WIDE):night?met.includes('GHOSTS')||halting()?fitting('dark',DARK):'GHOSTS':fitting('sights',SIGHTS);
+    name||=wide&&!night?fitting('wide',WIDE):night?activeTheme()?.realistic||met.includes('GHOSTS')||halting()?fitting('dark',DARK):'GHOSTS':fitting('sights',SIGHTS);
     return sightOf(name,x);
   };
   const sightOf=(name,x)=>{
