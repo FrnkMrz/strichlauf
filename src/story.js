@@ -723,8 +723,10 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
         single=pickItem;
         applyMixWeather(pickItem);
         for(const [bag,name] of Object.entries(pickItem.bags||{}))bags.set(bag,Array(9).fill(name));
-        const body=pickItem.plan.filter(w=>!['START','RECORD','SUN','WET','SNOW','END'].includes(w));
+        const gate=pickItem.line?.start||pickItem.line?.finish||(pickItem.plan.includes('FINISH')?'finish':null);
+        const body=pickItem.plan.filter(w=>!['START','FINISH','RECORD','SUN','WET','SNOW','END'].includes(w));
         plan=body.length?body:['RUN'];
+        if(gate&&STORY_THINGS[gate])place(gate,44);
         if(pickItem.name==='eclipse')eclipse=1;
         else if(['starship','falcon'].includes(pickItem.name)){ship=pickItem.name;put(X+ahead()-40,STORY_THINGS[ship],{sky:true,flat:true,up:1,hold:true,distant:true,age:950,lives:true})}
         else if(['catcher','capsule'].includes(pickItem.name)){ship=pickItem.name==='capsule'?'falcon':'starship';put(X+ahead()-40,STORY_THINGS[pickItem.name],{sky:true,flat:true,up:1,hold:true,distant:true,age:0,lives:true})}
