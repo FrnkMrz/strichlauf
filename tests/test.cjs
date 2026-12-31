@@ -455,6 +455,23 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
     await page.fill('#search','');await page.click('#filters button:last-child');assert.ok(await cards.count()>=8&&await cards.count()<20);
     await page.close();
   }
+  // Mix strip: consecutive backgrounds stay spaced, and start/finish gates appear without halting the strip.
+  assert.deepEqual(await page.evaluate(()=>{
+    const wrong=[];
+    story.mix({lands:['skyBerlin'],actions:[],added:'skyBerlin'});
+    story.mix({lands:['skyBerlin','skyHamburg'],actions:[],added:'skyHamburg'});
+    if(story.advance(100).packed)wrong.push('Mix-Hintergruende ueberlappen');
+    story.mix({lands:['skyBerlin'],actions:['brandenburg'],added:'brandenburg'});
+    let sawStart=false,sawFinish=false,stopped=false;
+    for(let i=0;i<60;i++){const s=story.advance(400);if(s.near.includes('brandenburg'))sawStart=true}
+    if(!sawStart)wrong.push('Starttor fehlt im Mix');
+    story.mix({lands:['skyBerlin'],actions:['finish'],added:'finish'});
+    for(let i=0;i<60;i++){const s=story.advance(400);if(s.near.includes('finish'))sawFinish=true;if(!s.running||s.part!=='run')stopped=true}
+    if(!sawFinish)wrong.push('Ziel fehlt im Mix');
+    if(stopped)wrong.push('Ziel stoppt Mix dauerhaft');
+    story.mix({lands:[],actions:[]});
+    return wrong;
+  }),[]);
   assert.deepEqual(errors,[]);
   console.log(engine+': Geschichte geprüft');
   }finally{await browser.close();server.close()}
