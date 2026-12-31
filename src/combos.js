@@ -321,8 +321,73 @@ const COMBOS=(()=>{
     {id:'clusterWintermarkt',title:'Weihnachtsmarkt',weather:['winter'],seasons:['christmas','winter'],items:[{id:'xmas',dx:0,room:58},{id:'mulled',dx:70,room:78},{id:'maronistand',dx:146,room:66},{id:'nikolaus',dx:202,room:40,left:true}]},
     {id:'clusterWinterSpass',title:'Winter-Gaudi',weather:['winter'],seasons:['winter','christmas'],items:[{id:'snowman',dx:0,room:34},{id:'schneemannLiege',dx:48,room:54},{id:'eisstock',dx:118,room:90},{id:'snowball',dx:187,room:46,left:true}]},
     {id:'clusterOsterFruehling',title:'Oster- & Frühlingsfest',weather:['sun','mixed'],seasons:['easter','spring'],items:[{id:'easterWell',dx:0,room:64},{id:'osterhase',dx:54,room:40},{id:'blumenfahrrad',dx:105,room:56},{id:'blumenGiesserWeg',dx:154,room:66,left:true}]},
-    {id:'clusterHerbstWind',title:'Herbst- & Kürbisfest',weather:['sun','mixed'],seasons:['autumn'],items:[{id:'kuerbisWeg',dx:0,room:32},{id:'kuerbisLaterne',dx:32,room:32},{id:'herbstDrachen',dx:68,room:54},{id:'laubWind',dx:133,room:68}]}
+    {id:'clusterHerbstWind',title:'Herbst- & Kürbisfest',weather:['sun','mixed'],seasons:['autumn'],items:[{id:'kuerbisWeg',dx:0,room:32},{id:'kuerbisLaterne',dx:32,room:32},{id:'herbstDrachen',dx:68,room:54},{id:'laubWind',dx:133,room:68}]},
+    // Musik, Tanz & Bühne (8)
+    {id:'clusterJazzEcke',title:'Jazz-Trio am Eck',items:[{id:'saxophone',dx:0,room:52},{id:'bass',dx:47,room:52},{id:'bongo',dx:94,room:58},{id:'clap',dx:144,room:42,left:true}]},
+    {id:'clusterStrassenGeige',title:'Straßenmusik-Runde',items:[{id:'strassenGeiger',dx:0,room:46},{id:'accordion',dx:46,room:38},{id:'mundharmonika',dx:86,room:40},{id:'benchBook',dx:127,room:34}]},
+    {id:'clusterBallettPark',title:'Tanz am Springbrunnen',weather:['sun','mixed'],items:[{id:'balletSpin',dx:0,room:34},{id:'fountainJets',dx:58,room:74},{id:'twistDance',dx:121,room:44},{id:'violin',dx:164,room:52,left:true}]},
+    {id:'clusterEinMannShow',title:'Ein-Mann-Orchester',items:[{id:'einMannBand',dx:0,room:42},{id:'drummer',dx:42,room:48},{id:'tambourine',dx:91,room:42},{id:'jubelFan',dx:137,room:50,left:true}]},
+    {id:'clusterCapoeiraKreis',title:'Capoeira-Kreis',weather:['sun','mixed'],items:[{id:'capoeiraDuo',dx:0,room:66},{id:'bongo',dx:50,room:58},{id:'clap',dx:100,room:42,left:true},{id:'thumbsUp',dx:142,room:46,left:true}]},
+    {id:'clusterGitarrenBank',title:'Parkbank-Gitarre',weather:['sun','mixed'],items:[{id:'benchGuitar',dx:0,room:42},{id:'banjoSpieler',dx:42,room:46},{id:'cloudGazer',dx:86,room:34},{id:'dogTree',dx:129,room:96}]},
+    {id:'clusterTrommelWirbel',title:'Trommel-Parade',items:[{id:'drummer',dx:0,room:48},{id:'bigDrum',dx:45,room:56},{id:'bell',dx:94,room:46},{id:'polonaise',dx:158,room:86}]},
+    {id:'clusterKonzertPause',title:'Backstage-Pause',weather:['sun','mixed'],items:[{id:'kleineBuehne',dx:0,room:94},{id:'coffeeBlow',dx:68,room:38},{id:'benchNap',dx:108,room:44},{id:'backpack',dx:144,room:32}]},
+    // Sport, Bewegung & Outdoor (8)
+    {id:'clusterSkaterEck',title:'Skater-Treff',weather:['sun','mixed'],items:[{id:'skateboardPark',dx:0,room:32},{id:'skateboard',dx:42,room:50},{id:'scooter',dx:90,room:44},{id:'thumbsUp',dx:133,room:46,left:true}]},
+    {id:'clusterFechtDuell',title:'Turnier-Wiese',weather:['sun','mixed'],items:[{id:'fencer',dx:0,room:78},{id:'archer',dx:60,room:86},{id:'judge',dx:124,room:38,left:true},{id:'clap',dx:164,room:42,left:true}]},
+    {id:'clusterBungeeSprung',title:'Bungee-Spektakel',weather:['sun','mixed'],items:[{id:'bungee',dx:0,room:50},{id:'fotograf',dx:38,room:38,left:true},{id:'headScratch',dx:78,room:34},{id:'pointFar',dx:116,room:54,left:true}]},
+    {id:'clusterBullRodeo',title:'Rodeo-Arena',weather:['sun','mixed'],items:[{id:'fence',dx:0,room:50},{id:'bullrider',dx:64,room:70},{id:'cowboy',dx:122,room:60},{id:'jubelFan',dx:178,room:50,left:true}]},
+    {id:'clusterBallWiese',title:'Ball-Akrobatik',weather:['sun','mixed'],items:[{id:'soccerJuggle',dx:0,room:38},{id:'bballDribble',dx:40,room:44},{id:'ballWay',dx:75,room:32},{id:'kegelStrike',dx:107,room:78}]},
+    {id:'clusterWanderRast',title:'Wander-Rastplatz',items:[{id:'wanderPause',dx:0,room:40},{id:'mapFold',dx:41,room:48},{id:'backpackDig',dx:86,room:40},{id:'fernglasWanderer',dx:127,room:34,left:true}]},
+    {id:'clusterKaeserollen',title:'Dorfwettkampf',weather:['sun','mixed'],items:[{id:'kaeseroller',dx:0,room:58},{id:'tugOfWar',dx:82,room:98},{id:'eierlaufen',dx:153,room:48},{id:'clap',dx:198,room:42,left:true}]},
+    {id:'clusterSchaukelPark',title:'Spielplatz-Nachmittag',weather:['sun','mixed'],day:true,items:[{id:'swing',dx:0,room:60},{id:'slide',dx:59,room:70},{id:'balloons',dx:116,room:36},{id:'grandma',dx:154,room:34,left:true}]},
+    // Alltag, Stadt & Nachbarschaft (8)
+    {id:'clusterBankPause',title:'Gemütliche Parkbank-Reihe',weather:['sun','mixed'],items:[{id:'benchBook',dx:0,room:34},{id:'benchCrossword',dx:38,room:38},{id:'benchKnit',dx:78,room:36},{id:'benchNap',dx:117,room:44}]},
+    {id:'clusterFensterPutz',title:'Hausputz-Brigade',items:[{id:'fensterputzer',dx:0,room:60},{id:'chimneySweep',dx:51,room:40},{id:'bucket',dx:85,room:32},{id:'trafficCone',dx:110,room:32}]},
+    {id:'clusterBuecherEcke',title:'Offener Bücherschrank',items:[{id:'buecherregal',dx:0,room:38},{id:'benchBook',dx:40,room:34},{id:'newspaper',dx:78,room:44},{id:'kaffeeToGo',dx:121,room:40,left:true}]},
+    {id:'clusterGartenTag',title:'Garten-Bewässerung',weather:['sun','mixed'],seasons:['spring','summer'],items:[{id:'gardener',dx:0,room:82},{id:'gartenschlauch',dx:62,room:38},{id:'rasensprenger',dx:118,room:66},{id:'flowerPot',dx:165,room:32}]},
+    {id:'clusterHeckenKunst',title:'Hecken-Kunstwerk',weather:['sun','mixed'],items:[{id:'heckeGiraffe',dx:0,room:58},{id:'gardener',dx:50,room:82},{id:'fotograf',dx:112,room:38,left:true},{id:'blumenfahrrad',dx:162,room:56}]},
+    {id:'clusterTelefonKult',title:'Nostalgie-Ecke',items:[{id:'telefonzelle',dx:0,room:32},{id:'telefonzelleUk',dx:32,room:32},{id:'postbox',dx:62,room:32},{id:'zeitungWinker',dx:95,room:50,left:true}]},
+    {id:'clusterSchaufenster',title:'Einkaufsbummel',items:[{id:'handyladen',dx:0,room:62},{id:'schaufensterGucker',dx:52,room:58},{id:'watchLook',dx:102,room:38},{id:'kaffeeToGo',dx:142,room:40,left:true}]},
+    {id:'clusterHundeWiese',title:'Hundewiese',weather:['sun','mixed'],items:[{id:'hundStreicheln',dx:0,room:58},{id:'selfieHund',dx:50,room:50},{id:'dogTree',dx:101,room:96},{id:'ballWay',dx:162,room:32}]},
+    // Natur, Tiere & Wetter-Spaß (8)
+    {id:'clusterPinguinParty',title:'Pinguin-Paradies',weather:['winter'],seasons:['winter','christmas'],items:[{id:'penguins',dx:0,room:76},{id:'pinguinRutsche',dx:71,room:62},{id:'igloo',dx:137,room:62},{id:'curling',dx:219,room:94}]},
+    {id:'clusterSchneeEngel',title:'Schneetag',weather:['winter'],seasons:['winter','christmas'],items:[{id:'schneeflockenFanger',dx:0,room:52},{id:'snowman',dx:47,room:34},{id:'sled',dx:102,room:68},{id:'snowball',dx:150,room:46,left:true}]},
+    {id:'clusterMaulwurfGarten',title:'Maulwurf-Alarm',weather:['sun','mixed'],items:[{id:'maulwurfshuegel',dx:0,room:38},{id:'mole',dx:42,room:38},{id:'gardener',dx:82,room:82,left:true},{id:'headScratch',dx:144,room:34,left:true}]},
+    {id:'clusterSchmetterling',title:'Blumenwiese',weather:['sun','mixed'],seasons:['spring','summer'],items:[{id:'butterflies',dx:0,room:48},{id:'flowerSmell',dx:45,room:36},{id:'blumenGiesserWeg',dx:84,room:66},{id:'picnicBasket',dx:135,room:32}]},
+    {id:'clusterEntenTeich',title:'Ententeich',weather:['sun','mixed'],items:[{id:'fountain',dx:0,room:60},{id:'duckFeed',dx:51,room:74},{id:'rubberDuck',dx:104,room:32},{id:'grandpa',dx:140,room:36,left:true}]},
+    {id:'clusterVogelscheuche',title:'Herbst-Acker',weather:['sun','mixed'],seasons:['autumn'],items:[{id:'scarecrow',dx:0,room:46},{id:'pumpkin',dx:39,room:32},{id:'chestnut',dx:86,room:62},{id:'leafPile',dx:138,room:34}]},
+    {id:'clusterLaubSchlacht',title:'Laubbläser vs. Wind',weather:['sun','mixed'],seasons:['autumn'],items:[{id:'laubblaeser',dx:0,room:74},{id:'leafPile',dx:58,room:34},{id:'laubWind',dx:113,room:68},{id:'headScratch',dx:147,room:34,left:true}]},
+    {id:'clusterRegenSpass',title:'Pfützen-Spaß',weather:['rain'],items:[{id:'puddleJump',dx:0,room:42},{id:'umbrellaFlip',dx:42,room:34},{id:'duckFeed',dx:80,room:74},{id:'hydrant',dx:131,room:32}]},
+    // Kurioses, Humor & Fantasie (6)
+    {id:'clusterBumerangGag',title:'Bumerang-Panne',weather:['sun','mixed'],items:[{id:'bumerang',dx:0,room:50},{id:'bumerangHut',dx:56,room:54},{id:'headScratch',dx:102,room:34,left:true},{id:'fotograf',dx:140,room:38,left:true}]},
+    {id:'clusterKonfettiParty',title:'Konfetti-Empfang',items:[{id:'konfettiTor',dx:0,room:70},{id:'ballonSchwebt',dx:56,room:34},{id:'balloons',dx:95,room:36},{id:'jubelFan',dx:138,room:50,left:true}]},
+    {id:'clusterProzession',title:'Feierlicher Umzug',items:[{id:'prozession',dx:0,room:78},{id:'chorgruppe',dx:78,room:86},{id:'bell',dx:142,room:46},{id:'flowerPot',dx:179,room:32}]},
+    {id:'clusterWalkerTreff',title:'Nordic-Walking-Treff',items:[{id:'walkerGruppe',dx:0,room:94},{id:'schuhBindenWeg',dx:68,room:40},{id:'watchLook',dx:109,room:38},{id:'yawnStretch',dx:154,room:44}]},
+    {id:'clusterMauerPause',title:'Chillen auf der Mauer',weather:['sun','mixed'],items:[{id:'wallDangle',dx:0,room:38},{id:'cloudGazer',dx:40,room:34},{id:'appleBite',dx:78,room:36},{id:'cat',dx:117,room:34}]},
+    {id:'clusterLaternenAbend',title:'Laternen-Abend',seasons:['autumn'],items:[{id:'laternenzug',dx:0,room:58},{id:'kuerbisLaterne',dx:43,room:32},{id:'owl',dx:79,room:40},{id:'lamp',dx:114,room:62}]},
+    // Essen, Technik & Reise (6)
+    {id:'clusterZeltPlatz',title:'Camping-Abend',weather:['sun','mixed'],seasons:['summer'],items:[{id:'tent',dx:0,room:88},{id:'grill',dx:66,room:36},{id:'backpack',dx:98,room:32},{id:'benchGuitar',dx:129,room:42}]},
+    {id:'clusterTankeBox',title:'Boxenstopp',items:[{id:'gasstation',dx:0,room:138},{id:'workshop',dx:122,room:98},{id:'toolbox',dx:188,room:32},{id:'trafficCone',dx:216,room:32}]},
+    {id:'clusterRecyclingHof',title:'Wertstoffhof',items:[{id:'recycling',dx:0,room:148},{id:'bin',dx:91,room:32},{id:'kartonStapel',dx:123,room:32},{id:'gabelstapler',dx:169,room:66}]},
+    {id:'clusterKuehlPause',title:'Abkühlung im Sommer',weather:['sun'],seasons:['summer'],items:[{id:'fountainTrough',dx:0,room:66},{id:'elefantWasser',dx:58,room:82},{id:'iceLick',dx:120,room:34},{id:'sunBask',dx:160,room:38}]},
+    {id:'clusterSchornstein',title:'Glücksbringer & Feuerwehr',items:[{id:'chimneySweep',dx:0,room:40},{id:'firehouse',dx:84,room:120},{id:'hydrant',dx:156,room:32},{id:'thumbsUp',dx:187,room:46,left:true}]},
+    {id:'clusterSilvesterNacht',title:'Silvester-Countdown',seasons:['newyear'],items:[{id:'silvesterRakete',dx:0,room:34},{id:'konfettiTor',dx:56,room:70},{id:'jubelFan',dx:117,room:50,left:true},{id:'clap',dx:163,room:42,left:true}]}
   ];
+  // Recurring sidekicks that pop up twice in the same run (~3-4 km apart) as a friendly running gag.
+  const RUNNING_GAGS=[
+    {id:'juggler',title:'Der Jongleur'},
+    {id:'airGuitar',title:'Der Luftgitarrist'},
+    {id:'balloons',title:'Der Ballon-Fan'},
+    {id:'dogTree',title:'Der neugierige Hund'},
+    {id:'blitzerGag',title:'Der Blitzer'},
+    {id:'eiswagen',title:'Der Eiswagen',weather:['sun','mixed']},
+    {id:'blumenfahrrad',title:'Das Blumenfahrrad',weather:['sun','mixed']},
+    {id:'cat',title:'Die neugierige Katze'}
+  ];
+  const runningGag=(weather,rnd)=>{
+    const list=RUNNING_GAGS.filter(g=>!g.weather||g.weather.includes(weather));
+    return list.length?list[Math.floor(rnd()*list.length)]:null;
+  };
   const cluster=(weather,night,season,canUse,rnd)=>{
     const pool=[];
     for(const c of CLUSTERS){
@@ -346,5 +411,5 @@ const COMBOS=(()=>{
     return hits.length?hits[Math.floor(rnd()*hits.length)]:null;
   };
   const all=()=>Object.entries(THROW).flatMap(([kind,list])=>list.map(c=>({kind,...c,svg:STORY_THINGS[c.id]})));
-  return {THROW,THEMES,REACT,CLUSTERS,seasonOf,cluster,react,pick,regional,all};
+  return {THROW,THEMES,REACT,CLUSTERS,RUNNING_GAGS,seasonOf,cluster,runningGag,react,pick,regional,all};
 })();

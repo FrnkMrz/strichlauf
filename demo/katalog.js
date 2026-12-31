@@ -72,6 +72,7 @@ $('toggleZoom').onclick=()=>{zoom=zoom%3+1;$('story').parentElement.dataset.zoom
 const startFreshRun=()=>{
   pickedLands=[];pickedActions=[];renderMix();syncHash();
   story.restart(Math.floor(Math.random()*1e9));
+  if(!story.playing)story.advance(15000);
   const moodLabel=$('pickMood').selectedOptions[0]?.textContent||'Lauf: Zufall';
   const seasonLabel=$('pickSeason').selectedOptions[0]?.textContent||'Zeit: Heute';
   $('about').textContent=`Neuer Lauf gestartet (${moodLabel} · ${seasonLabel}). Fahre oben über Figuren für Details.`;
