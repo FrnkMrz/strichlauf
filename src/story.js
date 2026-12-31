@@ -991,15 +991,20 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
     else if(missed.at(-1)?.open){missed.at(-1).b=X;missed.at(-1).open=false}
     const [height,rise]=heightAt(X);
     if(!own){
-      if(react&&(react.left-=dt)<=0)react=null;
+      if(react){react.at+=dt;if((react.left-=dt)<=0)react=null}
       if(!react&&running&&!rise&&Math.abs(lift)<2&&typeof COMBOS!=='undefined'){
         const hit=things.find(o=>!o.reacted&&!o.gone&&!o.land&&o.up>.6&&Math.abs(o.x-X)<(o.sky?90:52)&&COMBOS.react(nameOf(o)));
-        if(hit){hit.reacted=true;const poseName=COMBOS.react(nameOf(hit));if(FIGS[poseName])react={fig:FIGS[poseName],left:850}}
+        if(hit){hit.reacted=true;const poseName=COMBOS.react(nameOf(hit));if(FIGS[poseName])react={fig:FIGS[poseName],at:0,left:850,upper:FIGS[poseName].keys.length<4}}
       }
-      become(rise>0?FIGS.uphill:rise<0?FIGS.downhill:react?react.fig:gait);
+      become(rise>0?FIGS.uphill:rise<0?FIGS.downhill:react&&!react.upper?react.fig:gait);
     }else react=null;
     mix=Math.min(1,mix+dt/(now?.slow||280));
-    const q=smooth(mix),next_=poseAt(fig,figTime);
+    const q=smooth(mix);let next_=poseAt(fig,figTime);
+    if(react?.upper&&!rise&&fig===gait){
+      const rp=poseAt(react.fig,react.at),k=smooth(Math.min(react.at/180,react.left/180));
+      const dx=next_[2][0]-rp[2][0],dy=next_[2][1]-rp[2][1];
+      next_=next_.map((p,i)=>i<7&&i!==2?[p[0]+(rp[i][0]+dx-p[0])*k,p[1]+(rp[i][1]+dy-p[1])*k]:p);
+    }
     pose=from&&mix<1?next_.map((p,i)=>p.map((v,d)=>from[i][d]+(v-from[i][d])*q)):next_;
     // The poses for up and down bring half a step of height themselves.
     lift+=((height<0?height:Math.max(0,height-(rise?8.5:0)))-lift)*Math.min(1,dt/90);
