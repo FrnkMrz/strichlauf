@@ -1179,11 +1179,11 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
         const dropMode=STORY_RULES[name].drop,top=STORY_RULES[name].deep,html=back?mirrored(STORY_THINGS[name]):STORY_THINGS[name];
         const liftSky=SKY_EXTRA>0?SKY_EXTRA*(.15+random()*.62):0;
         if(dropMode){
-          // Descend from the top of the sky and land gently on the meadow/road ahead of the runner.
-          const startY=64+(SKY_EXTRA>0?SKY_EXTRA*(.7+random()*.24):0);
+          // Descend from the top of the sky and land gently on the meadow/road inside the visible viewport.
+          const startY=64+(SKY_EXTRA>0?SKY_EXTRA*(.7+random()*.24):0),span=Math.max(120,width-heroX);
           const dropV=dropMode==='balloon'?11+random()*4:dropMode==='chute'?15+random()*5:dropMode==='glide'?13+random()*4:16+random()*5;
           const drift=dropMode==='chute'||dropMode==='balloon'?(back?-1:1)*(5+random()*6):dropMode==='glide'?(back?-1:1)*(16+random()*8):(back?-1:1)*(32+random()*12);
-          const spawnX=dropMode==='chute'||dropMode==='balloon'?X+width*(.34+random()*.42):dropMode==='glide'?(back?X+width*(.58+random()*.32):X+width*(.06+random()*.24)):(back?X+width*(.68+random()*.28):X-heroX*.35);
+          const spawnX=dropMode==='chute'||dropMode==='balloon'?X+span*(.22+random()*.52):dropMode==='glide'?(back?X+span*(.48+random()*.42):X+span*(.06+random()*.32)):(back?X+span*(.62+random()*.32):X-heroX*.35);
           put(spawnX,html,{name,sky:true,up:1,hold:true,flat:true,drop:dropMode,dropY:startY,dropV,back,landed:0,v:drift,shift:random()*6000});
         }else if(top){
           // Close by it is large, far away small, pale and slow. With extra sky, aircraft soar much higher overhead.
@@ -1243,7 +1243,7 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
         }
         const burner=it.g.querySelector('[data-burner]');
         if(burner)burner.setAttribute('opacity',it.dropY>4&&Math.sin(time/950+(it.shift||0))>.68?'.92':'0');
-        const sc=it.dropY>0?1:gs;
+        const sc=gs+(1-gs)*smooth(Math.min(1,it.dropY/48));
         it.g.setAttribute('transform',`translate(${(it.x-left).toFixed(1)} ${dy.toFixed(1)})`+(Math.abs(sc-1)>.001?` scale(${sc.toFixed(3)})`:'')+(Math.abs(rot)>.1?` rotate(${rot.toFixed(1)} 0 -16)`:''));
         if(it.landed){
           const q=smooth(it.landed/900);
