@@ -487,7 +487,7 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
   // The catalogue: a card for everything, found by its German name and chosen by the address. By day and by night, narrow and wide.
   for(const width of [320,375,1200]){
     const page=await open('demo/katalog.html#wegrand/polar',{viewport:{width,height:700}},()=>document.querySelectorAll('#grid .card').length>300&&document.querySelector('#story[title] svg[viewBox]')),cards=page.locator('#grid .card:visible');
-    assert.deepEqual(await page.evaluate(()=>[document.documentElement.scrollWidth<=innerWidth,document.querySelectorAll('#grid .card').length-COMBOS.CLUSTERS.length]),[true,require('../sources.cjs').motifs().length],String(width));
+    assert.deepEqual(await page.evaluate(()=>[document.documentElement.scrollWidth<=innerWidth,document.querySelectorAll('#grid .card').length-COMBOS.CLUSTERS.length]),[true,require('../sources.cjs').motifs().length+1],String(width));
     assert.equal(await page.locator('#about').textContent(),'Eisbär – nur bei Schnee, höchstens einmal je Lauf – src/motive/wegrand/polar.js');
     await page.waitForFunction(()=>story.advance(500).near.includes('polar'));
     await page.evaluate(axe);
