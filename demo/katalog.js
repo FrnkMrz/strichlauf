@@ -37,7 +37,7 @@ const CLUSTER_MOTIFS=(typeof COMBOS!=='undefined'?COMBOS.CLUSTERS||[]:[]).map(c=
 }));
 const GAG_IDS=new Set([
   ...(typeof COMBOS!=='undefined'?[...Object.values(COMBOS.THROW||{}).flat().map(c=>c.id),...(COMBOS.RUNNING_GAGS||[]).map(g=>g.id),...Object.keys(COMBOS.REACT||{})]:[]),
-  ...(story.inside.NOTICE||[]),'forgotStop','pantomimeWand','laubWind'
+  ...(story.inside.NOTICE||[]),'forgotStop','pantomimeWand','laubWind','PHONEBOOTH','HIGHFIVE','SOCCERKICK','GYMJOIN','highFive','kickBall','waveRun'
 ]);
 const ALL_MOTIFS=[...CLUSTER_MOTIFS,...STORY_MOTIFS];
 const cards=ALL_MOTIFS.map(motif=>{
