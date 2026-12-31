@@ -209,8 +209,8 @@ function toggle(card,removeOnly=false){
     if(list.length>limit)list.shift();
     added=name;
     // Without motion there is a picture of the right moment instead.
-    if(!story.playing)for(let i=0;i<80;i++)if(story.advance(400).near.some(n=>card.motif.figures.includes(n)||card.motif.things.includes(n))){story.advance(1200);break}
-    const sourceNote=card.motif.cluster?`Ensemble (${card.motif.cluster.id})`:`src/motive/${card.motif.file}.js`;
+    if(!story.playing)for(let i=0;i<80;i++)if(story.advance(400).near.some(n=>card.motif.figures.includes(n)||card.motif.things.includes(n)||card.motif.rules.includes(n))){story.advance(1200);break}
+    const sourceNote=card.motif.cluster?`Ensemble (${card.motif.cluster.id})`:card.motif.specialSvg?'src/story.js':`src/motive/${card.motif.file}.js`;
     $('about').textContent=`${card.motif.title}${more?' – '+more:''} – ${sourceNote}`;
     renderMix();
     syncHash();
