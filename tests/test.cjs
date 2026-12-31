@@ -352,7 +352,14 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
       const b=box(c.svg);
       say(b.y>=-61&&b.y+b.height<=6,c.id+': Combo ragt hinaus ('+b.y.toFixed(1)+')');
     }
-    // Every ensemble cluster references valid stationary motifs and unique IDs.
+    // Every ensemble cluster references valid stationary motifs, unique IDs, and non-overlapping measured widths.
+    const spanOf=id=>{
+      if(id in T){const b=box(T[id]);return [b.x,b.x+b.width]}
+      const f=I.FIGS[id];let lo=-14,hi=14;
+      for(const k of f.keys)for(const [x] of k){lo=Math.min(lo,x-6);hi=Math.max(hi,x+6)}
+      if(f.floor||f.air){const b=box((f.floor||'')+(f.air||''));if(b.width>0){lo=Math.min(lo,b.x);hi=Math.max(hi,b.x+b.width)}}
+      return [lo,hi];
+    };
     const clusterIds=new Set(),seasons=['christmas','newyear','easter','spring','summer','autumn','winter'];
     say(COMBOS.CLUSTERS.length>=50,'zu wenige Ensemble-Cluster: '+COMBOS.CLUSTERS.length);
     for(const c of COMBOS.CLUSTERS){
@@ -360,10 +367,15 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
       say(!c.weather||c.weather.every(kind=>kinds.includes(kind)),c.id+': Cluster-Wetter ungültig');
       say(!c.seasons||c.seasons.every(s=>seasons.includes(s)),c.id+': Cluster-Saison ungültig');
       say(c.items?.length>=2,c.id+': Cluster braucht mindestens 2 Motive');
+      let prevRight=-Infinity;
       for(const it of c.items){
         say(it.id in T||it.id in F,c.id+': unbekanntes Motiv '+it.id);
         const r=R[it.id]||{};
         say(!r.drive&&!r.walk&&!r.roam,c.id+': bewegtes Motiv im Cluster '+it.id);
+        const [lo,hi]=spanOf(it.id);
+        say(it.dx+lo>=prevRight+4,c.id+': Überlappung vor '+it.id);
+        say(number(it.room)&&it.room>=2*Math.max(Math.abs(lo),Math.abs(hi)),c.id+': room zu klein bei '+it.id);
+        prevRight=it.dx+hi;
       }
     }
     say(COMBOS.seasonOf(new Date(2026,11,24))==='christmas','Weihnachten');

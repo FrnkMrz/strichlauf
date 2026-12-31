@@ -392,14 +392,16 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
   const helpers={put,person,behind,throwing,overtaker,oncoming,mirrored,random,pick,some,BUILD,figs:FIGS,things:STORY_THINGS,get edge(){return X-heroX},get close(){return X-heroX*.8},get raining(){return raining}};
   const scene_=(name,x)=>STORY_RULES[name].scene(x,helpers);
   // Places a multi-motif themed ensemble cluster (all items share one scene ID, so apart() shifts them together).
+  const ruleKeysFor=id=>NAMES.filter(k=>k.toLowerCase()===id.toLowerCase());
   const placeCluster=x=>{
     if(typeof COMBOS==='undefined'||!COMBOS.cluster)return 0;
     const now_=raining&&weather==='mixed'?'rain':weather;
     const canUse=id=>{
       if(id.startsWith('cluster'))return !before_(id);
       if(!(id in STORY_THINGS)&&!(id in FIGS))return false;
-      if(UNFIT[now_].has(id)||UNFIT[weather].has(id))return false;
-      if(night&&DAYLIGHT.includes(id))return false;
+      const keys=[id,...ruleKeysFor(id)];
+      if(keys.some(k=>UNFIT[now_].has(k)||UNFIT[weather].has(k)))return false;
+      if(night&&keys.some(k=>DAYLIGHT.includes(k)))return false;
       return !before_(id);
     };
     const picked=COMBOS.cluster(now_,!!night,currentSeason(),canUse,random);
@@ -408,9 +410,10 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
     for(const it of picked.active){
       met.push(it.id);
       if(it.id in STORY_THINGS)put(x+it.dx,STORY_THINGS[it.id],{back:true,name:it.id,room:it.room||42});
-      else if(it.id in FIGS)person(x+it.dx,it.id,{back:true,left:!!it.left});
+      else if(it.id in FIGS)person(x+it.dx,it.id,{back:true,left:!!it.left,room:it.room||42});
     }
-    return (picked.active.at(-1)?.dx||0)+56;
+    const last=picked.active.at(-1);
+    return (last?.dx||0)+(last?.room||56)/2+16;
   };
   const sight=(x,wide)=>{
     if(wide&&!night&&random()<.68){const used=placeCluster(x);if(used)return used}
