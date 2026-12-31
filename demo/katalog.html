@@ -12,9 +12,31 @@
   <header class="top">
     <div>
       <h1>Strichlauf – Motivkatalog</h1>
-      <p class="lead">Motive anklicken zum Kombinieren (bis zu 2 Hintergründe + 5 Aktionen laufen durchgehend im Band). <a href="../index.html">Zurück zum Lauf</a></p>
+      <p class="lead">Klicke Motive oder Ensembles an (bis zu 2 Hintergründe + 5 Aktionen im Band) oder fahre oben mit der Maus über eine Figur, um zu sehen, wer sie ist und was sie macht. <a href="../index.html">Zurück zum Lauf</a></p>
     </div>
-    <div class="toggles" role="group" aria-label="Ansicht">
+    <div class="toggles" role="group" aria-label="Ansicht und Laufsteuerung">
+      <label class="select-wrap" for="pickMood">
+        <span class="sr-only">Lauf-Charakter</span>
+        <select id="pickMood" aria-label="Lauf-Charakter">
+          <option value="">Lauf: Zufall</option>
+          <option value="genuss">Lauf: Genuss (11–12 km)</option>
+          <option value="tempo">Lauf: Tempo (7–8 km)</option>
+          <option value="pannen">Lauf: Pannen (10 km)</option>
+          <option value="welt">Lauf: Welt (10–11 km)</option>
+        </select>
+      </label>
+      <label class="select-wrap" for="pickSeason">
+        <span class="sr-only">Jahreszeit</span>
+        <select id="pickSeason" aria-label="Jahreszeit">
+          <option value="">Zeit: Heute</option>
+          <option value="christmas">Zeit: Weihnachten</option>
+          <option value="newyear">Zeit: Silvester</option>
+          <option value="easter">Zeit: Ostern</option>
+          <option value="summer">Zeit: Sommer</option>
+          <option value="autumn">Zeit: Herbst</option>
+        </select>
+      </label>
+      <button type="button" id="newRun">Neuer Lauf</button>
       <button type="button" id="toggleZoom">Größe: 1×</button>
       <button type="button" id="toggleMotion" aria-pressed="false">Anhalten</button>
       <button type="button" id="toggleNight" aria-pressed="false">Nachtansicht</button>
@@ -22,8 +44,11 @@
   </header>
 
   <section class="show" aria-label="Vorschau">
-    <div class="stage"><button type="button" class="strichlauf" id="story"></button></div>
-    <p id="about" role="status">Noch nichts ausgewählt.</p>
+    <div class="stage">
+      <button type="button" class="strichlauf" id="story"></button>
+      <div class="hover-tip" id="hoverTip" role="tooltip" hidden></div>
+    </div>
+    <p id="about" role="status">Noch nichts ausgewählt – es läuft ein ganzer Lauf. Fahre mit der Maus über eine Figur oben oder wähle unten Motive aus.</p>
     <div class="mixbar" id="mixbar" hidden aria-label="Aktive Auswahl"></div>
   </section>
 
