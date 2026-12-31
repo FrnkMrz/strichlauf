@@ -357,7 +357,7 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
   const TAKES={come:6000,ride:500,wheelie:1700,stoppie:1300,hop:1100,flip:1100,turn:3200,spin:1000};
   const behind=(name,v,size=1,back=0)=>person(X-heroX-30-back,name,{v,size});
   const BUILD=[1,.95,1.05,.92,1.02,.98];
-  const overtaker=()=>behind(pick('runners',RUNNERS),88+random()*28,pick('build',BUILD)),oncoming=x=>person(x+90,pick('runners',RUNNERS),{v:-42-random()*26,left:true,size:pick('build',BUILD)});
+  const overtaker=()=>behind(pick('runners',RUNNERS),Math.max(88+random()*28,speed+35),pick('build',BUILD)),oncoming=x=>person(x+90,pick('runners',RUNNERS),{v:-42-random()*26,left:true,size:pick('build',BUILD)});
   const mirrored=html=>'<g transform="scale(-1 1)">'+html+'</g>';
   // Whoever throws and whoever judges behind the thrower, with the same clock. Reserve the full flight & landing zone, plus a synchronized slapstick target.
   const throwing=(x,name,far)=>{
@@ -375,10 +375,13 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
   const scene_=(name,x)=>STORY_RULES[name].scene(x,helpers);
   const sight=(x,wide)=>{
     let name=null;
-    if(!wide&&!night&&typeof COMBOS!=='undefined'&&random()<.35){
-      const lands=things.filter(o=>o.land&&!o.gone).map(o=>o.name);
-      const valid=SIGHTS.filter(n=>!UNFIT[weather].has(n)&&(!STORY_RULES[n]?.once||!met.includes(n))&&!resting.has(n));
-      name=COMBOS.regional(lands,valid,random);
+    if(!wide&&!night&&typeof COMBOS!=='undefined'){
+      const lands=things.filter(o=>o.land&&!o.gone&&o.name in COMBOS.THEMES).map(o=>o.name);
+      if(lands.length){
+        const valid=SIGHTS.filter(n=>!UNFIT[weather].has(n)&&(!STORY_RULES[n]?.once||!met.includes(n))&&!resting.has(n));
+        const picked=COMBOS.regional(lands,valid,random);
+        if(picked&&random()<.35)name=picked;
+      }
     }
     name||=wide&&!night?fitting('wide',WIDE):night?met.includes('GHOSTS')||halting()?fitting('dark',DARK):'GHOSTS':fitting('sights',SIGHTS);
     return sightOf(name,x);
@@ -692,7 +695,7 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
   const met_=()=>!!now?.t&&now.pass===undefined||things.some(o=>!o.land&&!o.sky&&!o.grove&&!o.stone&&!o.flat&&!o.gone&&Math.abs(o.x-X)<240);
   const visit=dt=>{
     if(single||playlist||!running||!marks.length||X<marks[0]+KILOMETRE*1.5||told.at(-1)==='urgent'||told.includes('FINISH')||met_()){alone=0;return}
-    if((alone+=dt)>3000){alone=-4000;scene++;overtaker()}
+    if((alone+=dt)>2200){alone=-2200;scene++;overtaker()}
   };
   const isCity=place=>place.some(name=>/^sky[A-Z]/.test(name));
   // How large, how strong and how fast something in the sky is, and how high its upper edge: close by, in the middle, far away and very far.
