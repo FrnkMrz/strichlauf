@@ -401,7 +401,7 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
     await page.fill('#search','feuerwehr');assert.equal(await cards.count(),4);
     await page.fill('#search','rothenberg');assert.equal(await cards.count(),1);
     await cards.first().focus();await page.keyboard.press('Enter');
-    assert.equal(await page.locator('#grid .card[aria-pressed=true]').count(),1);assert.match(await page.locator('#about').textContent(),/^Festung Rothenberg/);
+    assert.equal(await page.locator('#grid .card[aria-pressed=true]').count(),2);assert.match(await page.locator('#about').textContent(),/^Festung Rothenberg/);
     await page.waitForFunction(()=>story.advance(500).near.includes('rothenberg'));
     await page.fill('#search','quatsch');assert.ok(await page.locator('#none').isVisible());
     await page.fill('#search','');await page.click('#filters button:last-child');assert.ok(await cards.count()>=8&&await cards.count()<20);

@@ -535,7 +535,7 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
     WIDE(){if(!roomy()){now={pass:X+20,then(){}};return}makeRoom(330);end=Math.max(end+30,apart(()=>sight(end+30,true),space())+70)},
     SIGHT(){if(!roomy())return;makeRoom(130);end=Math.max(end+30,apart(()=>sight(end+30),space())+70)},
     // The one motif somebody wants to see.
-    SHOW(){end+=30;end=apart(()=>(PEOPLE.run.includes(single.name)||!SIGHTS.includes(single.name)&&!DARK.includes(single.name)?somebodyOf:sightOf)(single.name,end),space())+70},
+    SHOW(){end+=30;const target=single?.name;end=apart(()=>(PEOPLE.run.includes(target)||!SIGHTS.includes(target)&&!DARK.includes(target)?somebodyOf:sightOf)(target,end),space())+70},
     // The couple stands in front of the church, so that there is a picture to take.
     WEDDING(){makeRoom(170);spot=end+50;person(spot,'bride');person(spot+30,'groom',{left:true});put(spot+15,STORY_THINGS.heart);put(spot+74,STORY_THINGS.church,{back:true});end+=180},
     XMAS(){makeRoom(90);put(end+30,STORY_THINGS.xmas);end+=78},
@@ -655,14 +655,14 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
   let alone=0;
   const met_=()=>!!now?.t&&now.pass===undefined||things.some(o=>!o.land&&!o.sky&&!o.grove&&!o.stone&&!o.flat&&!o.gone&&Math.abs(o.x-X)<240);
   const visit=dt=>{
-    if(single||!running||!marks.length||X<marks[0]+KILOMETRE*1.5||told.at(-1)==='urgent'||told.includes('FINISH')||met_()){alone=0;return}
+    if(single||playlist||!running||!marks.length||X<marks[0]+KILOMETRE*1.5||told.at(-1)==='urgent'||told.includes('FINISH')||met_()){alone=0;return}
     if((alone+=dt)>3000){alone=-4000;scene++;overtaker()}
   };
   const isCity=place=>place.some(name=>/^sky[A-Z]/.test(name));
   let cities=0,lonely=0,launch=0,rockets=0,flights=0,landing=0,landings=0;
   const company=o=>!o.land&&!o.sky&&!o.grove&&!o.flat&&Math.abs(o.v)<40;
   function fill(dt){
-    if(single||(lonely-=dt)>0||crowd(-60,330)>2||!running||!marks.length||X<marks[0]+KILOMETRE*.55||told.at(-1)==='urgent'||told.includes('FINISH'))return;
+    if(single||playlist||(lonely-=dt)>0||crowd(-60,330)>2||!running||!marks.length||X<marks[0]+KILOMETRE*.55||told.at(-1)==='urgent'||told.includes('FINISH'))return;
     const most=Math.max(end,now?.pass||0)-(plan[0]==='urgent'?260:HALTING.includes(plan[0])?250:90),limit=Math.min(most,X+ahead()+60);
     for(let x=X+170;x<limit;x+=30){
       if(red&&x+30>red.left-170&&x+30<red.right+60||Math.abs(x+30-nearest(x))<100||things.some(o=>company(o)&&Math.abs(o.x-x-30)<(o.stone?75:o.wide?330:180)||o.street&&Math.abs(o.x-x-30)<190)||hills.some(h=>!h.far&&x+90>h.x&&x-30<h.x+h.length))continue;
@@ -678,7 +678,19 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
     lonely=300;
   }
   function next(){
-    if(!plan.length&&single)plan=[...single.plan];
+    if(!plan.length&&playlist){
+      const pickItem=playlist.urgent.shift()||(playlist.actions.length?playlist.actions[playlist.nextAction++%playlist.actions.length]:null);
+      if(pickItem){
+        single=pickItem;
+        for(const [bag,name] of Object.entries(pickItem.bags||{}))bags.set(bag,Array(9).fill(name));
+        const body=pickItem.plan.filter(w=>!['START','RECORD','SUN','WET','SNOW','END'].includes(w));
+        plan=body.length?body:['RUN'];
+        if(pickItem.name==='eclipse')eclipse=1;
+        else if(['starship','falcon'].includes(pickItem.name)){ship=pickItem.name;put(X+ahead()-40,STORY_THINGS[ship],{sky:true,flat:true,up:1,hold:true,distant:true,age:950,lives:true})}
+        else if(['catcher','capsule'].includes(pickItem.name)){ship=pickItem.name==='capsule'?'falcon':'starship';put(X+ahead()-40,STORY_THINGS[pickItem.name],{sky:true,flat:true,up:1,hold:true,distant:true,age:0,lives:true})}
+        else if(pickItem.sky){const v=SKY[pickItem.name];put(X-heroX-30,STORY_THINGS[pickItem.name],{name:pickItem.name,sky:true,up:1,hold:true,flat:true,fly:true,v})}
+      }else{single=null;plan=['RUN']}
+    }else if(!plan.length&&single)plan=[...single.plan];
     else if(!plan.length){plan=round();weather=plan.includes('SNOW')?'winter':plan.includes('WET')?'rain':plan.includes('SUN')?'sun':'mixed'}
     const what=plan.shift(),f=FIGS[what];
     told.push(what);scene++;
@@ -773,7 +785,7 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
     if(single.name==='eclipse')eclipseAt=.62;else if(['starship','falcon'].includes(single.name))launch=.62;else if(['catcher','capsule'].includes(single.name)){landing=.62;ship=single.name==='capsule'?'falcon':'starship'}
   }
   // How a motif can be seen: the plan of a short run, its weather and what has to come out of which bag. Null for what is only a part of others.
-  let single=null;
+  let single=null,playlist=null;
   const LANDS=[...REGIONS,...WARM,...WINTER,STREETS].flat(),WAYS=Object.values(RUN).flat(),STANDING=[['COFFEE'],['SHOES'],['load'],['shower'],['forgotStop'],['house','kiss'],['house','LAUNDRY'],...AFTER.home.map(what=>['house',what]),...[...Object.values(BEFORE).flat(),...AFTER.cool,...NOTICE,...WEAR].map(what=>[what]),...AFTER.finish,...AFTER.rest,...AFTER.outside];
   function alone_(name){
     const rules=STORY_RULES[name]||{},short=list=>list.filter(what=>what.includes(name)).sort((a,b)=>a.length-b.length)[0];
@@ -985,7 +997,7 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
     // Flashes once somebody comes past.
     for(const it of things)if(it.trap&&!it.lives&&X>it.x-46){it.lives=true;it.age=1}
     // Now and then something flies past high above, in one direction or the other. Not in the snow, and not at the finish.
-    if(running&&!snowing&&weather!=='rain'&&marks.length<9&&(nextFlight-=dt)<0){
+    if(!playlist&&running&&!snowing&&weather!=='rain'&&marks.length<9&&(nextFlight-=dt)<0){
       const name=pick('sky',Object.keys(SKY)),back=random()<.4,v=SKY[name];
       put(back?X+width-heroX+90:X-heroX-50,back?mirrored(STORY_THINGS[name]):STORY_THINGS[name],{name,sky:true,up:1,hold:true,flat:true,fly:!back,v:back?-v*.6:v});
       nextFlight=26000+random()*22000;
@@ -994,7 +1006,8 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
     const edge=X+width-heroX+30;
     if(edge>grove){
       if(!streets.length&&!region.length){
-        if(single?.land)region=[single.land];else{
+        if(playlist?.lands.length)region=[playlist.lands[playlist.nextLand++%playlist.lands.length]];
+        else if(single?.land)region=[single.land];else{
         const kind=weather==='winter'?'WINTER':weather==='rain'||random()<(weather==='sun'?.4:.7)?'REGIONS':'WARM',places={WINTER,REGIONS,WARM}[kind];
         // One group of cities per run at most: the others wait in their own bag for the next runs, and woods and villages keep their place.
         const abroad=!cities&&random()<.25&&places.some(isCity),place=pick(kind+(abroad?' city':''),places.filter(place=>isCity(place)===abroad));
@@ -1126,21 +1139,59 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
   }
   // A number asked for before the strip has its size counts from then on.
   let wanted;
-  const restart=number=>{if(!seen)wanted=number;seed=number;bags=new Map();single=null;begin();paint()};
+  const restart=number=>{if(!seen)wanted=number;seed=number;bags=new Map();single=null;playlist=null;begin();paint()};
   // Plays one motif again and again, until restart. Says whether there is anything to be seen of it.
-  const show=name=>{const it=alone_(name);if(!it)return false;seed=1;bags=new Map();single={...it,asked:name};begin();paint();return true};
+  const show=name=>{const it=alone_(name);if(!it)return false;seed=1;bags=new Map();playlist=null;single={...it,asked:name};begin();paint();return true};
+  // Continuous mix strip: keeps running without restarting from zero, shows newly added motifs right away and loops the active selection.
+  const mix_=({lands=[],actions=[],added}={})=>{
+    const items=actions.map(name=>alone_(name)).filter(Boolean);
+    const addedItem=added?alone_(added):null;
+    if(added&&!addedItem&&!lands.includes(added))return false;
+    if(!lands.length&&!items.length){playlist=null;single=null;restart(1);return true}
+    const fresh=!playlist;
+    if(fresh){
+      seed=1;bags=new Map();single=null;
+      playlist={lands:[...lands],actions:items,nextLand:0,nextAction:0,urgent:[]};
+      begin();
+      opening=opened;running=true;part='run';gait=FIGS.jog;become(gait);up=1;marks=[X-1300];launch=landing=eclipseAt=0;nextFlight=Infinity;
+    }else{
+      playlist.lands=[...lands];playlist.actions=items;
+      playlist.urgent=playlist.urgent.filter(it=>items.some(a=>a.name===it.name));
+    }
+    const w=addedItem?.weather||(lands.length&&!items.length?'sun':null);
+    if(w==='winter'){weather='winter';snowing=Infinity;raining=0;sunny=0}
+    else if(w==='rain'){weather='rain';raining=Infinity;snowing=0;sunny=0}
+    else if(w){weather=w;snowing=0;raining=0;if(w==='sun')sunny=1}
+    if(addedItem?.night)night=1;else if(added)night=0;
+    if(added&&lands.includes(added)){
+      streets=[];region=[added];
+      const half=HALF[added]||30,nearEdge=X+width-heroX+20;
+      grove=Math.min(grove,nearEdge);
+      if(!things.some(o=>o.land&&o.name===added&&o.x>X-40&&o.x<nearEdge+half*2)){
+        put(nearEdge+half,STORY_THINGS[added],{land:true,half,name:added});
+        grove=nearEdge+half*2+170;
+      }
+    }else if(addedItem){
+      playlist.urgent.unshift(addedItem);
+      plan=[];
+      if(now?.pass&&now.pass>X+24)now.pass=X+16;
+      end=Math.min(end,X+ahead()+12);
+    }
+    paint();
+    return true;
+  };
   strip.onclick=()=>{playing=!playing;play()};
   // Nothing moves while the page hides the strip.
   new ResizeObserver(()=>{
     if(strip.clientWidth){
       width=strip.clientWidth/SCALE;heroX=width*.42;
       svg.setAttribute('viewBox',`0 -60.5 ${width} ${HEIGHT/SCALE}`);
-      if(!seen){seen=true;if(single)show(single.asked);else restart(wanted??Math.floor(Math.random()*1e9));if(calm)advance(15000)}
+      if(!seen){seen=true;if(playlist)paint();else if(single)show(single.asked);else restart(wanted??Math.floor(Math.random()*1e9));if(calm)advance(15000)}
       paint();
     }
     play();
   }).observe(strip);
   // Only for the tests and tools of this repository, not for pages.
   const inside={FIGS,poseAt,bodyPath,draw,animate,piece,line,EVENTS,REGIE,PEOPLE,SIGHTS,DARK,WIDE,HALF,LEAPS,JUMPS,VAULTS,NOTICE,WEAR,TEN,DRONES,PRAMS};
-  return {inside,advance,restart,show,round,get playing(){return playing},get moving(){return !!frame}};
+  return {inside,advance,restart,show,mix:mix_,round,get playing(){return playing},get moving(){return !!frame}};
 }
