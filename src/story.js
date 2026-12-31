@@ -73,15 +73,25 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
       else if(what==='lifted')e.setAttribute('transform',`translate(0 ${(-13*smooth((t-1150)/700)*smooth((3050-t)/700)).toFixed(1)}) rotate(${(7*Math.sin(t/260)*smooth((t-1150)/700)*smooth((3050-t)/700)).toFixed(1)} 0 -8)`);
       // Thrown out of the wardrobe in an arc, and there it lies.
       // Into the washing machine and round and round in there.
-      // A start with the big booster: both rise, part, the ship flies on and the booster comes back to its tower.
+      // A start with the big booster: both rise, part, the ship flies on, and the booster climbs high out of view before falling back into the tower arms.
       else if(what==='stack'){
         const rise=25*smooth_(t,1200,5200)**1.6;let x=0,y=-rise,turn=0;
         if(d.part==='ship'&&t>5200){const q=(t-5200)/3400;x=60*q*q;y-=6*q+44*q*q;turn=Math.min(42,46*q)}
-        if(d.part==='booster'&&t>5200){const q=Math.min(1,(t-5200)/4800),back=q*q*(3-2*q);x=-16*Math.sin(q*Math.PI);y=-25*(1-back)-5*Math.sin(Math.min(1,q*3)*Math.PI);turn=-46*Math.sin(Math.min(1,q*1.25)*Math.PI);y-=9*back}
+        if(d.part==='booster'&&t>5200){
+          if(t<8400){const u=smooth_(t,5200,8400);x=-18*u;y=-25-43*u;turn=-32*u}
+          else if(t<10400){x=-18;y=-68;turn=-32}
+          else{const u=smooth_(t,10400,15400);x=-18*(1-u);y=-68+59*u;turn=-32*(1-u)}
+        }
         e.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${turn.toFixed(1)} 0 ${d.part==='ship'?-22:-9})`);
       }
-      // The arms of the tower open for the start and close round what comes back.
-      else if(what==='arms'){const q=d.part==='ship'?smooth_(t,4300,5300):Math.max(1-smooth_(t,300,1100),smooth_(t,9000,10000));e.setAttribute('transform',`translate(13 0) scale(${(.3+.7*q).toFixed(2)} 1)`)}
+      // The tower chopsticks open wide outward while waiting, then clamp smoothly inward around the returning rocket.
+      else if(what==='arms'){
+        const q=d.part==='ship'?smooth_(t,4200,5300):Math.max(1-smooth_(t,300,1100),smooth_(t,14400,15500));
+        if(d.side){
+          const y0=+d.y||-22,open=(d.side==='top'?26:-26)*(1-q);
+          e.setAttribute('transform',`translate(13 ${y0}) rotate(${open.toFixed(1)}) scale(${(.55+.45*q).toFixed(2)} 1)`);
+        }else e.setAttribute('transform',`translate(13 0) scale(${(.3+.7*q).toFixed(2)} 1)`);
+      }
       // Later the ship comes back: flat through the air, upright at the last moment, and caught smoothly from above in the upper tower arms.
       else if(what==='return'){
         const q=Math.min(1,t/5200),fall=q*(2-q),up_=smooth_(t,2500,4200),x=-70*(1-smooth_(t,0,4400)),y=-22-44*(1-fall);
@@ -124,8 +134,8 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
         e.style.opacity=gone?0:1;e.setAttribute('transform',`translate(${(+d.x+(x-d.x)*there).toFixed(1)} ${(+d.y+(y-d.y)*there-44*there*(1-there)).toFixed(1)}) rotate(${(360*there*(d.low?0:1)).toFixed(0)})`);
       }
       else if(what==='relight')e.style.opacity=t>2700&&t<5250?.7+.3*Math.sin(t/35):0;
-      else if(what==='flame'){const on=d.part==='ship'?t>5350:t>900&&t<5200||t>8300&&t<10050;e.style.opacity=on?.7+.3*Math.sin(t/35):0}
-      else if(what==='smoke'){const q=Math.max(smooth_(t,700,2600)*(1-smooth_(t,3800,6500)),.6*smooth_(t,9000,9900)*(1-smooth_(t,10300,12000)));e.style.opacity=q.toFixed(2);e.setAttribute('transform',`scale(${(.4+.6*q).toFixed(2)})`)}
+      else if(what==='flame'){const on=d.part==='ship'?t>5350:t>900&&t<5200||t>13400&&t<15450;e.style.opacity=on?.7+.3*Math.sin(t/35):0}
+      else if(what==='smoke'){const q=Math.max(smooth_(t,700,2600)*(1-smooth_(t,3800,6500)),.6*smooth_(t,14300,15300)*(1-smooth_(t,15700,17400)));e.style.opacity=q.toFixed(2);e.setAttribute('transform',`scale(${(.4+.6*q).toFixed(2)})`)}
       else if(what==='flicker')e.setAttribute('transform',`translate(51 -36) scale(${(1+.12*Math.sin(t/90)).toFixed(2)} ${(1+.2*Math.sin(t/70)).toFixed(2)}) translate(-51 36)`);
       else if(what==='during')e.style.opacity=t>+d.a&&t<+d.b?1:0;
       else if(what==='stuff'){const u=(t-p)/650;e.style.opacity=u>0&&u<1?1:0;e.setAttribute('transform',`translate(${(-36+36*u).toFixed(1)} ${(-24+8*u-66*u*(1-u)).toFixed(1)}) rotate(${(300*u).toFixed(0)}) scale(${(1-.35*u).toFixed(2)})`)}
@@ -866,7 +876,7 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
         if(pickItem.plan.includes('FINISH')&&pickItem.line?.finish&&STORY_THINGS[pickItem.line.finish]){end=Math.max(end,X+ahead()+12);place(pickItem.line.finish,96,{name:pickItem.line.finish})}
         if(pickItem.name==='eclipse')eclipse=1;
         else if(ROCKETS.includes(pickItem.name)){ship=pickItem.name;put(X+ahead()-40,STORY_THINGS[ship],{sky:true,flat:true,up:1,hold:true,distant:true,age:950,lives:true})}
-        else if(['catcher','capsule'].includes(pickItem.name)){ship=pickItem.name==='capsule'?'falcon':'starship';put(X+ahead()-40,STORY_THINGS[pickItem.name],{sky:true,flat:true,up:1,hold:true,distant:true,age:0,lives:true})}
+        else if(['catcher',...CAPSULES].includes(pickItem.name)){ship=CAPSULES.includes(pickItem.name)?'falcon':'starship';put(X+ahead()-40,STORY_THINGS[pickItem.name],{sky:true,flat:true,up:1,hold:true,distant:true,age:0,lives:true})}
         else if(pickItem.sky){const v=SKY[pickItem.name];put(X-heroX-30,STORY_THINGS[pickItem.name],{name:pickItem.name,sky:true,up:1,hold:true,flat:true,fly:true,v})}
       }else{single=null;plan=['RUN']}
     }else if(!plan.length&&single)plan=[...single.plan];
@@ -967,11 +977,12 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
     // One motif alone: no opening, no rockets but the one that is wanted, and the right one on top of every bag.
     weather=single.weather;opening=opened;nextFlight=single.sky?3000:Infinity;launch=landing=eclipseAt=0;
     for(const [bag,name] of Object.entries(single.bags||{}))bags.set(bag,Array(9).fill(name));
-    if(single.name==='eclipse')eclipseAt=.62;else if(ROCKETS.includes(single.name))launch=.62;else if(['catcher','capsule'].includes(single.name)){landing=.62;ship=single.name==='capsule'?'falcon':'starship'}
+    if(single.name==='eclipse')eclipseAt=.62;else if(ROCKETS.includes(single.name))launch=.62;else if(['catcher',...CAPSULES].includes(single.name)){landing=.62;ship=CAPSULES.includes(single.name)?'falcon':'starship';if(CAPSULES.includes(single.name))bags.set('capsules',[single.name])}
   }
   // How a motif can be seen: the plan of a short run, its weather and what has to come out of which bag. Null for what is only a part of others.
   let single=null,playlist=null;
   const ROCKETS=['starship','falcon','falconShip','ariane6','longMarch','electron'];
+  const CAPSULES=['capsule','capsuleRot','capsuleRuhig','capsuleBergung'];
   const LANDS=[...REGIONS,...WARM,...WINTER,STREETS].flat(),WAYS=Object.values(RUN).flat(),STANDING=[['COFFEE'],['SHOES'],['load'],['shower'],['forgotStop'],['house','kiss'],['house','LAUNDRY'],...AFTER.home.map(what=>['house',what]),...[...Object.values(BEFORE).flat(),...AFTER.cool,...NOTICE,...WEAR].map(what=>[what]),...AFTER.finish,...AFTER.rest,...AFTER.outside];
   function alone_(name){
     const rules=STORY_RULES[name]||{},short=list=>list.filter(what=>what.includes(name)).sort((a,b)=>a.length-b.length)[0];
@@ -984,7 +995,7 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
       const c=COMBOS.CLUSTERS.find(it=>it.id===name);
       return run(['SHOW'],{cluster:c.id,weather:c.weather?.[0]||'sun'});
     }
-    if([...ROCKETS,'catcher','capsule'].includes(name))return run(['RUN','RUN','RUN','RUN'],{bags:{rockets:name}});
+    if([...ROCKETS,'catcher',...CAPSULES].includes(name))return run(['RUN','RUN','RUN','RUN'],{bags:{rockets:name}});
     const line=LINES.find(it=>it.start!=='start'&&it.start===name||it.finish===name);
     if(line)return run(line.start===name?['RUN']:['FINISH'],{line});
     if(rules.sky)return run(['RUN'],{sky:true,bags:{sky:name}});
@@ -1199,7 +1210,7 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
     if(landing&&running&&X>marks[0]+KILOMETRE*landing){
       const x=X+ahead()-60,edge=X+width-heroX+30;
       grove=Math.max(grove,edge+10);
-      if(!red&&!things.some(o=>(o.land||o.grove)&&o.x+(o.half||20)>x-45)){const isFalcon=ship==='falcon'||ship==='falconShip';put(x,STORY_THINGS[isFalcon?'capsule':'catcher'],{sky:true,flat:true,up:1,hold:true,distant:true,age:0,lives:true});landing=0;landings++;grove=edge+(isFalcon?380:330);nextFlight=Math.max(nextFlight,12000)}
+      if(!red&&!things.some(o=>(o.land||o.grove)&&o.x+(o.half||20)>x-45)){const isFalcon=ship==='falcon'||ship==='falconShip',cap=isFalcon?pick('capsules',CAPSULES):'catcher';put(x,STORY_THINGS[cap],{sky:true,flat:true,up:1,hold:true,distant:true,age:0,lives:true});landing=0;landings++;grove=edge+(isFalcon?380:330);nextFlight=Math.max(nextFlight,12000)}
     }
     // On a sunny day the sun may go dark for a moment, once on a run at most.
     if(eclipseAt&&running&&weather==='sun'&&!night&&X>marks[0]+KILOMETRE*eclipseAt){eclipse=1;eclipseAt=0;eclipses++}
