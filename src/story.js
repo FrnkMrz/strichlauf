@@ -156,7 +156,7 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
   };
   // ---- What the motifs say about themselves ----
   // In alphabetical order, so that it does not matter in which order the files come.
-  const {LINES,BEFORE,RUN,AFTER,REGIONS,WARM,WINTER,STREETS}=REGIE,NAMES=Object.keys(STORY_RULES).sort();
+  const {LINES,BEFORE,RUN,AFTER,REGIONS,PLACES,WARM,WINTER,STREETS}=REGIE,NAMES=Object.keys(STORY_RULES).sort();
   // Everybody with that rule: as a table with its value, or as a list. A number says how often somebody is in the bag.
   const table=rule=>Object.fromEntries(NAMES.filter(name=>STORY_RULES[name][rule]!==undefined).map(name=>[name,STORY_RULES[name][rule]]));
   const having=rule=>NAMES.flatMap(name=>Array(+STORY_RULES[name][rule]||0).fill(name));
@@ -818,7 +818,7 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
   const isCity=place=>place.some(name=>/^sky[A-Z]/.test(name));
   // How large, how strong and how fast something in the sky is, and how high its upper edge: close by, in the middle, far away and very far.
   const DISTANCES=[[1.3,1,1.15,57],[.85,.9,.9,55],[.55,.7,.75,57],[.36,.5,.65,54]];
-  let line_=LINES[0],cities=0,lonely=0,launch=0,rockets=0,flights=0,landing=0,landings=0;
+  let line_=LINES[0],cities=0,place_=false,lonely=0,launch=0,rockets=0,flights=0,landing=0,landings=0;
   const company=o=>!o.land&&!o.sky&&!o.grove&&!o.flat&&Math.abs(o.v)<40;
   function fill(dt){
     if(single||playlist||(lonely-=dt)>0||crowd(-60,330)>2||!running||!marks.length||X<marks[0]+KILOMETRE*.55||told.at(-1)==='urgent'||told.includes('FINISH'))return;
@@ -966,7 +966,7 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
   };
   function begin(){
     for(const it of things)it.g.remove();
-    things=[];hills=[];done=[];missed=[];streets=[];region=[];marks=[];showered.clear();nextFlight=9000+random()*14000;alone=0;lampOn=lamp=0;lonely=0;red=null;launch=random()<.7?2+random()*6:0;eclipse=eclipses=cities=0;eclipseAt=random()<.6?3.2+random()*3:0;rockets=0;landing=landings=0;resting=new Set([...PEOPLE.run,...SIGHTS].filter(name=>(BIG.has(name.toLowerCase())||moves(name)&&!DRIVE[name]&&!ROAM[name])&&random()<.42));run=seconds=0;lost=repaired=false;lap=lapTime=0;laps=[];record=null;plan=[];told=[];met=[];now=null;
+    things=[];hills=[];done=[];missed=[];streets=[];region=[];marks=[];showered.clear();nextFlight=9000+random()*14000;alone=0;lampOn=lamp=0;lonely=0;red=null;launch=random()<.7?2+random()*6:0;eclipse=eclipses=cities=0;place_=false;eclipseAt=random()<.6?3.2+random()*3:0;rockets=0;landing=landings=0;resting=new Set([...PEOPLE.run,...SIGHTS].filter(name=>(BIG.has(name.toLowerCase())||moves(name)&&!DRIVE[name]&&!ROAM[name])&&random()<.42));run=seconds=0;lost=repaired=false;lap=lapTime=0;laps=[];record=null;plan=[];told=[];met=[];now=null;
     X=0;end=0;grove=200;tip=-heroX-10;tipOn=1;up=0;upTo=1;speed=0;lift=0;running=false;visible=true;part='before';react=null;goalKm=10;paceSec=360;runMood='pannen';gag=null;
     gait=FIGS.walk;become(gait);from=null;opening=0;closing=0;arrived=false;snowing=0;snow=0;raining=0;wet=0;sunny=0;hatOn=0;night=0;
     if(!single)return;
@@ -979,7 +979,7 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
   // How a motif can be seen: the plan of a short run, its weather and what has to come out of which bag. Null for what is only a part of others.
   let single=null,playlist=null;
   const ROCKETS=['starship','falcon','falconShip','ariane6','longMarch','electron'];
-  const LANDS=[...REGIONS,...WARM,...WINTER,STREETS].flat(),WAYS=Object.values(RUN).flat(),STANDING=[['COFFEE'],['SHOES'],['load'],['shower'],['showerOpen'],['showerGarden'],['forgotStop'],['house','kiss'],['house','LAUNDRY'],...AFTER.home.map(what=>['house',what]),...[...Object.values(BEFORE).flat(),...AFTER.cool,...NOTICE,...WEAR].map(what=>[what]),...AFTER.finish,...AFTER.rest,...AFTER.outside];
+  const LANDS=[...REGIONS,...WARM,...WINTER,...Object.values(PLACES),STREETS].flat(),WAYS=Object.values(RUN).flat(),STANDING=[['COFFEE'],['SHOES'],['load'],['shower'],['showerOpen'],['showerGarden'],['forgotStop'],['house','kiss'],['house','LAUNDRY'],...AFTER.home.map(what=>['house',what]),...[...Object.values(BEFORE).flat(),...AFTER.cool,...NOTICE,...WEAR].map(what=>[what]),...AFTER.finish,...AFTER.rest,...AFTER.outside];
   function alone_(name){
     const rules=STORY_RULES[name]||{},short=list=>list.filter(what=>what.includes(name)).sort((a,b)=>a.length-b.length)[0];
     if(rules.shown)return alone_(rules.shown);
@@ -1243,7 +1243,10 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
         const themedLands=activeTheme()?.lands?.filter(n=>n in STORY_THINGS);
         if(playlist?.lands.length)region=[playlist.lands[playlist.nextLand++%playlist.lands.length]];
         else if(single?.land)region=[single.land];
-        else if(themedLands?.length)region=[themedLands[Math.floor(random()*themedLands.length)]];else{
+        else if(themedLands?.length)region=[themedLands[Math.floor(random()*themedLands.length)]];
+        // Now and then one famous place on its own, and then a whole region before the next one.
+        else if(place_=!place_&&random()<.3){const group=pick('places',Object.keys(PLACES));region=[choose('places '+group,PLACES[group],weather)]}
+        else{
         const kind=weather==='winter'?'WINTER':weather==='rain'||random()<(weather==='sun'?.4:.7)?'REGIONS':'WARM',places={WINTER,REGIONS,WARM}[kind];
         // One group of cities per run at most: the others wait in their own bag for the next runs, and woods and villages keep their place.
         const abroad=!cities&&random()<.25&&places.some(isCity),place=pick(kind+(abroad?' city':''),places.filter(place=>isCity(place)===abroad));

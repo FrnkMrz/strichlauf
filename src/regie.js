@@ -46,6 +46,10 @@ const REGIE=(()=>{
     stadt:['stadtAltstadt','stadtGruenderzeit','stadtMarktplatz','stadtParkAllee','stadtEinkauf','stadtRathaus','stadtBruecke','stadtKrankenhaus','stadtUni','stadtStadion','stadtStrassenbahn','stadtBibliothek'],
     grossstadt:['metroHochhaus','metroGlasTurm','metroBueropark','metroViadukt','metroMesse','metroHafenKran','metroFernsehturm','metroBrueckeSeil','metroWohnblock','metroKuppel','metroBahnhofHalle','metroSkylineMix']
   },WARM=[['cottage','washday','apple'],['beach','volleyball','palms'],['delfine','freizeitpark','fallschirmGruppe','golfplatz'],['sonnenblumenfeld','hopfenfeld','springreiten','basketballFeld'],['lavendelfeld','zypressenAllee','santorin','flamingos','biergarten'],['skyMiami','palms','beach','skyHonolulu'],['skyRio','skySydney','skyKapstadt','palms'],['campsite','festival'],['bonfire','birches'],['beach','palms','oilrig'],['billboard','soccer','billboard','beach'],['palms','pool','cactus','palm'],['soccer','tennis','padel','pingpong','skatepark']],WINTER=[['hotel','alps'],['berghuette','gebirge','wolfsrudel','pine'],['weihnachtsmarkt','fachwerkStadt','maerchenschloss','pine'],['dolomiten','seilbahnBerg','fuji','pine'],['rothenberg','pine','rollhofen','schnaittach','glatzenstein','wood'],['hohenstein','moritzberg','pine','lauf','nuernberg'],['skyInnsbruck','pine','skySalzburg','skyWien','skyZuerich'],['skyBerlin','skyMuenchen','skyPrag','skyStockholm','skyOslo','skyHelsinki','skyReykjavik','skyMoskau'],['skyNewYork','skyChicago','skyToronto','skyMontreal','skyVancouver','skyTokio'],['sawmill','pine','brewery'],['trickSki','pine','snowboard'],['skiJump','pine'],['biathlon','snowboard'],['skiJump','trickSki'],['forest','lumberjack'],['village','cemetery','pine'],['alps','pine','alps','lowlands'],['factory','billboard','stadium'],['pine','cottage','mountains','wood','cloud'],['village','birches','mobile','pine','barn','cloud'],['mountains','pine','wood'],['railway','pine','cottage'],['CITY']];
+  // Famous places, each of them alone between two regions: only now and then, never two in a row. First a group is drawn, then one place of it.
+  const PLACES={
+    stadien:['stadionMuenchen','stadionDortmund','stadionGelsenkirchen','stadionStuttgart','stadionHamburg','stadionBerlinKoepenick','stadionBremen','stadionKoeln','stadionFrankfurt','stadionLeipzig','stadionLeverkusen','stadionMoenchengladbach','stadionAugsburg','stadionFreiburg','stadionMainz','stadionSinsheim','stadionPaderborn','stadionElversberg','sportplatzDorfklub']
+  };
   // Where a run begins and where it ends. What stands at the start belongs to what stands at the finish.
   // `after` is the landscape around the start, `before` the one of the last kilometre. A city in it is the one group of cities of the run.
   const LINES=[
@@ -60,5 +64,5 @@ const REGIE=(()=>{
     {start:'startBalloon',finish:'goldrahmen',weather:['sun','mixed'],before:['pyramiden','sandduenen','skyDubai','palms','segelMarina','beach','cactus']},
     {start:'startBunting',finish:'baliTor',weather:['sun','mixed'],before:['reisterrassen','palms','vulkan','korallenLagune','seerosenteich','beach','palms']}
   ];
-  return {LINES,BEFORE,RUN,AFTER,REGIONS,ZONES,WARM,WINTER,STREETS};
+  return {LINES,BEFORE,RUN,AFTER,REGIONS,PLACES,ZONES,WARM,WINTER,STREETS};
 })();
