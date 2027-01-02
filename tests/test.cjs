@@ -323,7 +323,7 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
       if(rules.place)say(name===name.toUpperCase()&&name.toLowerCase() in T,name+': place braucht ein Ding mit demselben Namen in kleinen Buchstaben');
     }
     // The order of things only names what exists.
-    const G=REGIE,land=[...new Set([G.REGIONS,G.WARM,G.WINTER].flat(2).filter(n=>n!=='CITY'))];
+    const G=REGIE,land=[...new Set([G.REGIONS,G.WARM,G.WINTER,Object.values(G.PLACES)].flat(2).filter(n=>n!=='CITY'))];
     for(const name of [G.BEFORE,G.RUN,G.AFTER].flatMap(part=>Object.values(part)).flat(3))say(name in I.EVENTS||name in F,name+': steht in regie.js, gibt es aber nicht');
     for(const name of [...land,...G.STREETS]){
       if(!(name in T)){say(false,name+': Landschaft ohne Zeichnung');continue}
@@ -495,6 +495,23 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
     }
     return wrong;
   }),[]);
+  // Famous places are rare: a few per run at most, none of them twice, never two in a row, and in the long run every group gets its turn.
+  {
+    const places=await page.evaluate(()=>{
+      const all=Object.values(REGIE.PLACES).flat(),land=new Set([REGIE.REGIONS,REGIE.WARM,REGIE.WINTER,REGIE.STREETS].flat(2)),runs=[];
+      for(let seed=1;seed<=24;seed++){
+        story.restart(seed);const order=[];
+        for(let i=0,s;i<700&&!s?.told.includes('END');i++){s=story.advance(500);for(const name of s.scene.split(' ').filter(Boolean))if((land.has(name)||all.includes(name))&&order.at(-1)!==name&&!order.slice(-5).includes(name))order.push(name)}
+        const seen=order.filter(name=>all.includes(name));
+        runs.push({seed,seen,twice:new Set(seen).size<seen.length,row:order.some((name,i)=>i&&all.includes(name)&&all.includes(order[i-1]))});
+      }
+      return runs;
+    });
+    assert.deepEqual(places.filter(run=>run.seen.length>9||run.twice||run.row),[]);
+    const seen=new Set(places.flatMap(run=>run.seen));
+    for(const [group,names] of Object.entries(await page.evaluate(()=>REGIE.PLACES)))assert.ok(names.some(name=>seen.has(name)),'nie zu sehen: '+group);
+    console.log('berühmte Orte je Lauf',places.map(run=>run.seen.length).join(' '));
+  }
   // At most one group of cities per run, so that woods and villages keep their place. In the long run there are several.
   {
     const cities=await page.evaluate(()=>{

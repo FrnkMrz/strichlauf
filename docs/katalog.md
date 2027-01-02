@@ -8,10 +8,10 @@
 | Das Männchen | 195 |
 | Menschen | 224 |
 | Am Wegrand | 277 |
-| Landschaft | 288 |
+| Landschaft | 307 |
 | Skylines und Heimat-Silhouetten | 113 |
 | Himmel und Raketen | 23 |
-| **Gesamt** | **1120** |
+| **Gesamt** | **1139** |
 
 ## Das Männchen
 
@@ -778,6 +778,7 @@
 - [Dorfkirche im Grünen](../src/motive/landschaft/dorfKirchturm.js): `dorfKirchturm`
 - [Dorfschmiede](../src/motive/landschaft/schmiede.js): `schmiede`
 - [Dorfsportplatz mit Flutlicht](../src/motive/landschaft/sportplatzDorf.js): `sportplatzDorf`
+- [Dorfverein](../src/motive/landschaft/sportplatzDorfklub.js): `sportplatzDorfklub`
 - [Drei Flaggen](../src/motive/landschaft/dreiFlaggen.js): `dreiFlaggen`
 - [E-Ladepark mit Solar](../src/motive/landschaft/solarCarport.js): `solarCarport`
 - [Eiche](../src/motive/landschaft/oak.js): `oak`
@@ -949,6 +950,24 @@
 - [Spargelfeld](../src/motive/landschaft/spargelfeld.js): `spargelfeld`
 - [Springreitturnier](../src/motive/landschaft/springreiten.js): `springreiten`
 - [Stadion](../src/motive/landschaft/stadium.js): `stadium`
+- [Stadion Augsburg](../src/motive/landschaft/stadionAugsburg.js): `stadionAugsburg`
+- [Stadion Berlin-Köpenick](../src/motive/landschaft/stadionBerlinKoepenick.js): `stadionBerlinKoepenick`
+- [Stadion Bremen](../src/motive/landschaft/stadionBremen.js): `stadionBremen`
+- [Stadion Dortmund](../src/motive/landschaft/stadionDortmund.js): `stadionDortmund`
+- [Stadion Elversberg](../src/motive/landschaft/stadionElversberg.js): `stadionElversberg`
+- [Stadion Frankfurt](../src/motive/landschaft/stadionFrankfurt.js): `stadionFrankfurt`
+- [Stadion Freiburg](../src/motive/landschaft/stadionFreiburg.js): `stadionFreiburg`
+- [Stadion Gelsenkirchen](../src/motive/landschaft/stadionGelsenkirchen.js): `stadionGelsenkirchen`
+- [Stadion Hamburg](../src/motive/landschaft/stadionHamburg.js): `stadionHamburg`
+- [Stadion Köln](../src/motive/landschaft/stadionKoeln.js): `stadionKoeln`
+- [Stadion Leipzig](../src/motive/landschaft/stadionLeipzig.js): `stadionLeipzig`
+- [Stadion Leverkusen](../src/motive/landschaft/stadionLeverkusen.js): `stadionLeverkusen`
+- [Stadion Mainz](../src/motive/landschaft/stadionMainz.js): `stadionMainz`
+- [Stadion Mönchengladbach](../src/motive/landschaft/stadionMoenchengladbach.js): `stadionMoenchengladbach`
+- [Stadion München](../src/motive/landschaft/stadionMuenchen.js): `stadionMuenchen`
+- [Stadion Paderborn](../src/motive/landschaft/stadionPaderborn.js): `stadionPaderborn`
+- [Stadion Sinsheim](../src/motive/landschaft/stadionSinsheim.js): `stadionSinsheim`
+- [Stadion Stuttgart](../src/motive/landschaft/stadionStuttgart.js): `stadionStuttgart`
 - [Stadtboulevard mit Oberleitung](../src/motive/landschaft/stadtStrassenbahn.js): `stadtStrassenbahn`
 - [Städtische Flussbrücke](../src/motive/landschaft/stadtBruecke.js): `stadtBruecke`
 - [Stadtmauer mit Turm](../src/motive/landschaft/stadtmauer.js): `stadtmauer`

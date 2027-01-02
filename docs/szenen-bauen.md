@@ -172,6 +172,7 @@ Blass, weit weg, niemand geht hin. Ordner `landschaft`.
    - `REGIONS`: geht bei jedem Wetter außer Winter
    - `WARM`: nur bei Sonne oder wechselhaftem Wetter, etwa Strand und Palmen
    - `WINTER`: nur bei Schnee. Was im Winter passt, muss hier **zusätzlich** stehen
+   - `PLACES`: berühmte Orte wie Stadien. Jeder steht allein zwischen zwei Gegenden, nur ab und zu und nie zwei hintereinander. Zuerst wird eine Gruppe gezogen, dann ein Ort daraus. Vereinsfarben sind blass erlaubt, Wappen, Sponsoren und Schrift nicht. Jeder Ort hat eine kleine Bewegung, die zu ihm passt.
 
    Eine Gegend ist eine Liste von Stücken, die zusammenpassen. Aus Gegenden mit mehr als drei Stücken werden drei oder vier ausgelost, kürzere kommen ganz und in dieser Reihenfolge. Lieber eine vorhandene ergänzen oder ein kurzes neues Paar anlegen: `['greenhouse','fields']`.
 
