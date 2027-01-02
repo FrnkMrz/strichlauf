@@ -354,7 +354,7 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
       say(b.y>=-61&&b.y+b.height<=6,c.id+': Combo ragt hinaus ('+b.y.toFixed(1)+')');
     }
     // Every ensemble cluster references valid stationary motifs, unique IDs, and non-overlapping measured widths.
-    const spanOf=id=>{
+    const spans={},spanOf=id=>spans[id]??=measure(id),measure=id=>{
       if(id in T){const b=box(T[id]);return [b.x,b.x+b.width]}
       const f=I.FIGS[id];let lo=-14,hi=14;
       for(const k of f.keys)for(const [x] of k){lo=Math.min(lo,x-6);hi=Math.max(hi,x+6)}
@@ -372,7 +372,8 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
       say(!clusterIds.has(c.id),c.id+': Cluster-ID doppelt');clusterIds.add(c.id);
       say(!c.weather||c.weather.every(kind=>kinds.includes(kind)),c.id+': Cluster-Wetter ungültig');
       say(!c.seasons||c.seasons.every(s=>seasons.includes(s)),c.id+': Cluster-Saison ungültig');
-      say(c.items?.length>=2,c.id+': Cluster braucht mindestens 2 Motive');
+      say(c.items?.length>=6,c.id+': Cluster braucht mindestens 6 Motive');
+      say(new Set(c.items.map(it=>it.id)).size===c.items.length,c.id+': Motiv doppelt');
       say(!c.items[0].keep,c.id+': das erste Motiv hat niemanden vor sich');
       for(const it of c.items){
         say(it.id in T||it.id in F,c.id+': unbekanntes Motiv '+it.id);
@@ -381,21 +382,45 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
         const [lo,hi]=spanOf(it.id);
         say(number(it.room)&&it.room>=2*Math.max(Math.abs(lo),Math.abs(hi)),c.id+': room zu klein bei '+it.id);
       }
-      // Another order every time, and in none of them does anything overlap or anybody look away from the others.
-      let seed=7;const orders=new Set(),rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+      // Two to six come, each number about equally often, others every time and in another order. In none of them does anything overlap or anybody look away from the others.
+      let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647,groupOf=it=>{let i=c.items.findIndex(o=>o.id===it.id);while(c.items[i].keep)i--;return i};
+      const counts={},came=new Set();
       for(let n=0;n<300;n++){
-        const all=COMBOS.arrange(c.items,rnd);let right=-Infinity;
-        orders.add(all.map(it=>it.id).join());
-        say(all.length===c.items.length&&all[0].dx===0&&!all[0].left,c.id+': falsch aufgestellt');
+        const wanted=COMBOS.howMany(rnd),taken=COMBOS.take(c.items,wanted,rnd),all=COMBOS.arrange(taken,rnd);let right=-Infinity;
+        counts[all.length]=(counts[all.length]||0)+1;
+        say(all.length===wanted&&new Set(all.map(it=>it.id)).size===wanted,c.id+': '+all.length+' statt '+wanted+' Motive');
+        say(all[0].dx===0&&!all[0].left,c.id+': falsch aufgestellt');
+        say(all.at(-1).dx+(all[0].room+all.at(-1).room)/2<=COMBOS.WIDEST,c.id+': zu breit');
         for(const [i,it] of all.entries()){
+          came.add(it.id);
           const [lo,hi]=spanOf(it.id),[from,to]=it.left?[-hi,-lo]:[lo,hi];
           say(it.dx+from>=right+4,c.id+': Überlappung vor '+it.id);right=it.dx+to;
-          say(!it.keep||all[i-1].id===c.items[c.items.findIndex(o=>o.id===it.id)-1].id,c.id+': getrennt bei '+it.id);
+          say(!it.keep||all[i-1]?.id===c.items[c.items.findIndex(o=>o.id===it.id)-1].id,c.id+': getrennt bei '+it.id);
+          say(c.items.filter(o=>groupOf(o)===groupOf(it)).every(o=>all.some(q=>q.id===o.id)),c.id+': nur halb da bei '+it.id);
         }
       }
-      const free=c.items.filter(it=>!it.keep).length;
-      say(orders.size===[1,1,2,6,24,120][free],c.id+': nur '+orders.size+' Anordnungen');
+      // 60 of each are expected, 30 would be more than four deviations away.
+      say([2,3,4,5,6].every(n=>counts[n]>=30),c.id+': Anzahl ungleich '+JSON.stringify(counts));
+      say(came.size===c.items.length,c.id+': nie dabei '+c.items.filter(it=>!came.has(it.id)).map(it=>it.id));
+      // All orders of the same four come up.
+      const four=c.items.filter(it=>!it.keep&&!c.items[c.items.indexOf(it)+1]?.keep).slice(0,4),orders=new Set();
+      for(let n=0;n<300;n++)orders.add(COMBOS.arrange(four,rnd).map(it=>it.id).join());
+      say(orders.size===24,c.id+': nur '+orders.size+' Anordnungen');
+      // In every weather it is made for there are six to choose from, by day.
+      for(const kind of c.weather||kinds){
+        const fits=id=>Object.keys(R).filter(k=>k.toLowerCase()===id.toLowerCase()).every(k=>!R[k].weather||R[k].weather.includes(kind));
+        say(COMBOS.take(c.items.filter(it=>fits(it.id)),6,rnd).length===6,c.id+': bei '+kind+' keine sechs Motive');
+      }
     }
+    // The choice during a run: as often two as six, whatever the weather.
+    for(const kind of kinds){
+      let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647,counts={};
+      const can=id=>Object.keys(R).filter(k=>k.toLowerCase()===id.toLowerCase()).every(k=>!R[k].weather||R[k].weather.includes(kind));
+      for(let n=0;n<1000;n++){const k=COMBOS.cluster(kind,false,'summer',can,rnd).active.length;counts[k]=(counts[k]||0)+1}
+      say(Object.keys(counts).join()==='2,3,4,5,6'&&Object.values(counts).every(n=>n>=150&&n<=250),kind+': Anzahl ungleich '+JSON.stringify(counts));
+    }
+    // Whoever only looks on never stands there alone.
+    say(COMBOS.take([{id:'clap',room:42},{id:'trafficCone',room:32},{id:'fotograf',room:38}],2,Math.random).length===0,'nur Zuschauer');
     say(COMBOS.seasonOf(new Date(2026,11,24))==='christmas','Weihnachten');
     say(COMBOS.seasonOf(new Date(2026,11,31))==='newyear','Silvester');
     say(COMBOS.seasonOf(new Date(2026,3,5))==='easter','Ostern');

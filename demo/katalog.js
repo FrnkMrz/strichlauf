@@ -16,7 +16,7 @@ const rules=motif=>{
   if(motif.specialRule)return motif.specialRule;
   if(motif.cluster){
     const w=motif.cluster.weather;
-    return [w&&'nur bei '+w.map(kind=>WEATHER[kind]).join(' oder '),`${motif.cluster.items.length} kombinierte Motive`].filter(Boolean).join(' · ');
+    return [w&&'nur bei '+w.map(kind=>WEATHER[kind]).join(' oder '),`jedes Mal 2 bis 6 von ${motif.cluster.items.length} Motiven`].filter(Boolean).join(' · ');
   }
   const all=motif.rules.map(name=>STORY_RULES[name]).filter(Boolean),has=key=>all.some(rule=>rule[key]),weather=all.find(rule=>rule.weather)?.weather;
   return [weather&&'nur bei '+weather.map(kind=>WEATHER[kind]).join(' oder '),has('dark')&&!has('sights')&&!has('people')&&'nur nachts',has('day')&&'nicht im Dunkeln',has('once')&&'höchstens einmal je Lauf'].filter(Boolean).join(', ');

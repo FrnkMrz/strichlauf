@@ -258,7 +258,8 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
     // Coffee either before the start or at the finish.
     const early=random()<.5;
     // At least half the run winds organically forward and backward in 3D depth (mixing small gentle bends with deeper sweeps).
-    const windPool=midIdx.filter(i=>i>=2&&kilometres[i+1]?.[0]!=='urgent'&&!kilometres[i].includes('FAR'));
+    // The last kilometre has no time for it when somebody still stops for a chat there.
+    const windPool=midIdx.filter(i=>i>=2&&kilometres[i+1]?.[0]!=='urgent'&&!(i===lastIdx-1&&kilometres[lastIdx].includes('GAP'))&&!kilometres[i].includes('FAR'));
     for(let i=windPool.length;i-->1;){const j=Math.floor(random()*(i+1));[windPool[i],windPool[j]]=[windPool[j],windPool[i]]}
     const winds=new Set(windPool.slice(0,Math.min(windPool.length,Math.max(4,Math.ceil(goalKm*.55)))));
     if(!winds.size)winds.add(midIdx.find(i=>!kilometres[i].includes('FAR'))??3);
@@ -413,7 +414,7 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
     let picked=null;
     if(wantedId){
       const found=COMBOS.CLUSTERS?.find(c=>c.id===wantedId);
-      if(found)picked={...found,active:found.items.filter(it=>it.id in STORY_THINGS||it.id in FIGS)};
+      if(found)picked={...found,active:COMBOS.take(found.items,COMBOS.howMany(random),random)};
     }else{
       const realistic=!!activeTheme()?.realistic;
       const canUse=id=>{
@@ -834,7 +835,8 @@ function strichlauf({strip,watch,start,units=()=>'km',language=()=>document.docu
           else if(gag.id in FIGS)person(x+20,gag.id,{back:true,left:true});
           return;
         }
-        if(limit-x>220&&!night&&random()<.18&&placeCluster(x+20))return;
+        // Only where six have room as well as two, otherwise the large ones would be taken away again and the small ones would stay.
+        if(limit-x>220&&most-x>COMBOS.WIDEST+40&&!night&&random()<.18&&placeCluster(x+20))return;
         if(limit-x>120&&random()<.68)sight(x+20);else somebody(x+20);
       },space());
       // Where there is no room before what is planned next, nobody comes.
