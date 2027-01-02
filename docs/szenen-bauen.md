@@ -792,11 +792,14 @@ Weniger gebraucht werden noch mehr Städte, Stände und Einzelne, die auf der St
 
 ### 8.11 Gruppen
 
-Gruppen stehen als `CLUSTERS` in `src/combos.js`: zwei bis vier Motive, die zusammenpassen und an ihrem Platz bleiben. Sie werden bei jedem Auftritt neu gemischt. Die Abstände rechnet `arrange()` aus.
+Gruppen stehen als `CLUSTERS` in `src/combos.js`: mindestens sechs, besser acht Motive, die zusammenpassen und an ihrem Platz bleiben. Bei jedem Auftritt wird ausgelost, wie viele kommen (zwei bis sechs, alle Anzahlen gleich oft), welche es sind und in welcher Reihenfolge sie stehen. `take()` wählt aus, `arrange()` rechnet die Abstände.
 
 - `room` ist die Breite, die das Motiv braucht, zu beiden Seiten gleich weit von seiner Mitte.
 - `left:true` schaut nach links zu den anderen. Steht das Motiv ganz links, dreht es sich um.
-- `keep:true` bleibt direkt hinter dem Motiv davor. Nur nötig, wenn beide zusammengehören, zum Beispiel Werfer und Fänger.
+- `keep:true` bleibt direkt hinter dem Motiv davor. Nur nötig, wenn beide zusammengehören, zum Beispiel Werfer und Fänger. Solche Paare kommen ganz oder gar nicht.
+- In jedem Wetter, das für die Gruppe erlaubt ist, müssen sechs Motive übrig bleiben, die dazu passen.
+- Keine Gruppe wird breiter als `WIDEST`. Deshalb immer auch schmale Motive dazunehmen.
+- Wer nur zuschaut oder herumliegt (Klatschende, Leitkegel, Eimer), steht in `ASIDE`. Mindestens ein Motiv der Auswahl ist nicht daraus.
 
 ## 9. Prüfen
 
