@@ -361,6 +361,8 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
       if(f.floor||f.air){const b=box((f.floor||'')+(f.air||''));if(b.width>0){lo=Math.min(lo,b.x);hi=Math.max(hi,b.x+b.width)}}
       return [lo,hi];
     };
+    const rulesOf={};for(const k of Object.keys(R))(rulesOf[k.toLowerCase()]??=[]).push(R[k]);
+    const fits=(id,kind)=>(rulesOf[id.toLowerCase()]||[]).every(r=>!r.weather||r.weather.includes(kind));
     const clusterIds=new Set(),seasons=['christmas','newyear','easter','spring','summer','autumn','winter'];
     say(COMBOS.CLUSTERS.length>=100,'zu wenige Ensemble-Cluster: '+COMBOS.CLUSTERS.length);
     for(const g of COMBOS.RUNNING_GAGS){
@@ -408,15 +410,13 @@ const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
       say(orders.size===24,c.id+': nur '+orders.size+' Anordnungen');
       // In every weather it is made for there are six to choose from, by day.
       for(const kind of c.weather||kinds){
-        const fits=id=>Object.keys(R).filter(k=>k.toLowerCase()===id.toLowerCase()).every(k=>!R[k].weather||R[k].weather.includes(kind));
-        say(COMBOS.take(c.items.filter(it=>fits(it.id)),6,rnd).length===6,c.id+': bei '+kind+' keine sechs Motive');
+        say(COMBOS.take(c.items.filter(it=>fits(it.id,kind)),6,rnd).length===6,c.id+': bei '+kind+' keine sechs Motive');
       }
     }
     // The choice during a run: as often two as six, whatever the weather.
     for(const kind of kinds){
       let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647,counts={};
-      const can=id=>Object.keys(R).filter(k=>k.toLowerCase()===id.toLowerCase()).every(k=>!R[k].weather||R[k].weather.includes(kind));
-      for(let n=0;n<1000;n++){const k=COMBOS.cluster(kind,false,'summer',can,rnd).active.length;counts[k]=(counts[k]||0)+1}
+      for(let n=0;n<1000;n++){const k=COMBOS.cluster(kind,false,'summer',id=>fits(id,kind),rnd).active.length;counts[k]=(counts[k]||0)+1}
       say(Object.keys(counts).join()==='2,3,4,5,6'&&Object.values(counts).every(n=>n>=150&&n<=250),kind+': Anzahl ungleich '+JSON.stringify(counts));
     }
     // Whoever only looks on never stands there alone.
