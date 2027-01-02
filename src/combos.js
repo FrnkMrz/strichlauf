@@ -227,6 +227,13 @@ const COMBOS=(()=>{
     snowball:'duckRun',
     comboHutBeule:'duckRun',
     comboBallonPlatzt:'duckRun',
+    // Some road signs are taken seriously
+    schildHexe:'duckRun',
+    schildUfo:'lookUpRun',
+    schildSaurier:'sprint',
+    schildKrake:'sprint',
+    schildKaenguru:'cheer',
+    schildKuss:'waveRun',
     // Looking up at sky flyers & kites
     jet:'lookUpRun',
     aerobat:'lookUpRun',

@@ -7,11 +7,11 @@
 | --- | ---: |
 | Das Männchen | 195 |
 | Menschen | 224 |
-| Am Wegrand | 259 |
+| Am Wegrand | 277 |
 | Landschaft | 288 |
 | Skylines und Heimat-Silhouetten | 113 |
 | Himmel und Raketen | 23 |
-| **Gesamt** | **1102** |
+| **Gesamt** | **1120** |
 
 ## Das Männchen
 
@@ -617,6 +617,24 @@
 - [Rucksack](../src/motive/wegrand/backpack.js): `backpack`
 - [Ruder-Skiff](../src/motive/wegrand/ruderSkiff.js): `ruderSkiff`, `RUDERSKIFF`
 - [Schaf](../src/motive/wegrand/sheep.js): `sheep`
+- [Schild: Bananenschale](../src/motive/wegrand/schildBanane.js): `schildBanane`
+- [Schild: Elch zu groß](../src/motive/wegrand/schildElch.js): `schildElch`
+- [Schild: Elefant hat sich angelehnt](../src/motive/wegrand/schildElefant.js): `schildElefant`
+- [Schild: Entlein fällt heraus](../src/motive/wegrand/schildEnten.js): `schildEnten`
+- [Schild: Handy vor Laterne](../src/motive/wegrand/schildHandy.js): `schildHandy`
+- [Schild: Hexe im Tiefflug](../src/motive/wegrand/schildHexe.js): `schildHexe`
+- [Schild: Hier wird geküsst](../src/motive/wegrand/schildKuss.js): `schildKuss`
+- [Schild: Känguru auf Feder](../src/motive/wegrand/schildKaenguru.js): `schildKaenguru`
+- [Schild: Katze wartet auf Maus](../src/motive/wegrand/schildKatzeMaus.js): `schildKatzeMaus`
+- [Schild: Kellner rennt](../src/motive/wegrand/schildKellner.js): `schildKellner`
+- [Schild: Krake greift zu](../src/motive/wegrand/schildKrake.js): `schildKrake`
+- [Schild: Parkplatz für Hunde](../src/motive/wegrand/schildHundParkplatz.js): `schildHundParkplatz`
+- [Schild: Pinguin auf Rollbrett](../src/motive/wegrand/schildPinguin.js): `schildPinguin`
+- [Schild: Saurier jagt Läufer](../src/motive/wegrand/schildSaurier.js): `schildSaurier`
+- [Schild: Schildkröte mit Düse](../src/motive/wegrand/schildSchildkroete.js): `schildSchildkroete`
+- [Schild: Schneckentempo](../src/motive/wegrand/schildSchnecke.js): `schildSchnecke`
+- [Schild: Taucher kreuzt](../src/motive/wegrand/schildTaucher.js): `schildTaucher`
+- [Schild: Ufo holt Kuh](../src/motive/wegrand/schildUfo.js): `schildUfo`
 - [Schildkröte](../src/motive/wegrand/turtle.js): `turtle`
 - [Schmetterlinge](../src/motive/wegrand/butterflies.js): `butterflies`
 - [Schnecke](../src/motive/wegrand/snail.js): `snail`
